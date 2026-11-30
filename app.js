@@ -18,8 +18,8 @@
       soon: el.hasAttribute('data-soon'), comp: el.dataset.component || '', tag: el.hasAttribute('data-soon') ? 'Soon' : (el.dataset.tag || '') };
   });
   pages.forEach(function (p) { if (p.comp && C[p.comp]) p.desc = C[p.comp].desc; });
-  var groups = ['Get started', 'Brand', 'Skills', 'Components', 'Micro Interactions', 'Interface', 'Backgrounds', 'Blocks', 'Products', 'Library'];
-  var compGroups = ['Components', 'Micro Interactions', 'Interface', 'Backgrounds', 'Blocks'];
+  var groups = ['Get started', 'Brand', 'Skills', 'Components', 'Text Animations', 'Animations', 'Micro Interactions', 'Interface', 'Backgrounds', 'Blocks', 'Products', 'Library'];
+  var compGroups = ['Components', 'Text Animations', 'Animations', 'Micro Interactions', 'Interface', 'Backgrounds', 'Blocks'];
   var top = [['Docs', 'intro', ['Get started']], ['Brand', 'colors', ['Brand']], ['Skills', 'skills', ['Skills']], ['Components', 'components', compGroups], ['Products', 'products', ['Products']]];
   pages = pages.map(function (p, i) { p.n = i; return p; })
     .sort(function (a, b) { return (groups.indexOf(a.group) - groups.indexOf(b.group)) || (a.n - b.n); });

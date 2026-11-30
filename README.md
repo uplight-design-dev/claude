@@ -5,7 +5,7 @@ Central, internal home for what the corporate marketing team builds with Claude:
 ## Structure
 
 - `index.html`, `styles.css`, `app.js` — the static site shell (no build step).
-- `components.js`, `components-micro.js`, `components-interface.js`, `components-blocks.js` — source for every component. The live preview and the code shown on each page both come from these files.
+- `components.js`, `components-micro.js`, `components-interface.js`, `components-blocks.js`, `components-more.js`, `components-scenes.js` — source for every component. The live preview and the code shown on each page both come from these files.
 - `assets/fonts/` — MarkOT Book, Medium and Bold.
 - `labs/` — the original Claude Design source of the shell (reference only).
 
