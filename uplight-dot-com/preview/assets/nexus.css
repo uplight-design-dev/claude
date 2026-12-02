@@ -1,0 +1,29 @@
+/* Additions for the rebuilt uplight.com design. The theme's own CSS is tailwind.css + theme.css (copied from the live site). */
+
+/* The live theme uses the web-font family names "Mark W01 *". Uplight owns Mark OT (same typeface), so alias them to the OT files. */
+@font-face{font-family:"Mark W01 Ultra";src:url("./fonts/MarkOT/MarkOT-Ultra.otf") format("opentype")}
+@font-face{font-family:"Mark W01 Black";src:url("./fonts/MarkOT/MarkOT-Black.otf") format("opentype")}
+
+@font-face{font-family:"Mark W01 Heavy";src:url("./fonts/MarkOT/MarkOT-Heavy.otf") format("opentype")}
+
+@font-face{font-family:"Mark W01 Bold";src:url("./fonts/MarkOT/MarkOT-Bold.otf") format("opentype")}
+
+@font-face{font-family:"Mark W01 Medium";src:url("./fonts/MarkOT/MarkOT-Medium.otf") format("opentype")}
+
+@font-face{font-family:"Mark W01 Regular";src:url("./fonts/MarkOT/MarkOT.otf") format("opentype")}
+
+@font-face{font-family:"Mark W01 Book";src:url("./fonts/MarkOT/MarkOT-Book.otf") format("opentype")}
+
+@font-face{font-family:"Mark W01 Light";src:url("./fonts/MarkOT/MarkOT-Light.otf") format("opentype")}
+
+@font-face{font-family:"Mark W01 Extlight";src:url("./fonts/MarkOT/MarkOT-Extlight.otf") format("opentype")}
+
+
+/* The live theme sets these backgrounds with inline style attributes, which the strict CSP forbids.
+   Background images are now <img class="nx-cover"> (object-fit: cover is identical to background-size: cover). */
+.nx-cover{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center}
+.nx-logo-fade{background:linear-gradient(180deg,rgba(0,71,255,0) 0%,#0047FF 100%)}
+
+/* Skip link: invisible until focused */
+.nx-skip{position:absolute;left:-9999px;top:0;z-index:3000;background:#fff;color:#0047ff;padding:12px 16px;font-weight:700}
+.nx-skip:focus{left:0}

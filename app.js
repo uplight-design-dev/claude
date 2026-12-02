@@ -18,7 +18,7 @@
       soon: el.hasAttribute('data-soon'), comp: el.dataset.component || '', tag: el.hasAttribute('data-soon') ? 'Soon' : (el.dataset.tag || '') };
   });
   pages.forEach(function (p) { if (p.comp && C[p.comp]) p.desc = C[p.comp].desc; });
-  var groups = ['Get started', 'Brand', 'Skills', 'Components', 'Text Animations', 'Animations', 'Micro Interactions', 'Interface', 'Backgrounds', 'Blocks', 'Products', 'Library'];
+  var groups = ['Get started', 'Brand', 'Skills', 'Websites', 'Components', 'Text Animations', 'Animations', 'Micro Interactions', 'Interface', 'Backgrounds', 'Blocks', 'Products', 'Library'];
   var compGroups = ['Components', 'Text Animations', 'Animations', 'Micro Interactions', 'Interface', 'Backgrounds', 'Blocks'];
   var top = [['Docs', 'intro', ['Get started']], ['Brand', 'colors', ['Brand']], ['Skills', 'skills', ['Skills']], ['Components', 'components', compGroups], ['Products', 'products', ['Products']]];
   pages = pages.map(function (p, i) { p.n = i; return p; })
@@ -119,6 +119,7 @@
     var id = (location.hash.match(/^#\/([^?#]+)/) || [])[1] || 'intro';
     cur = pages.filter(function (p) { return p.id === id; })[0] || pages[0];
     var i = pages.indexOf(cur);
+    $('article').classList.toggle('wide', cur.el.hasAttribute('data-wide'));
     pages.forEach(function (p) {
       p.el.classList.toggle('on', p === cur);
       if (p.comp && p !== cur) { var s = $('[data-stage]', p.el); if (s) s.innerHTML = ''; }

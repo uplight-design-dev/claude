@@ -1,0 +1,43 @@
+/* Uplight Dot Com page: wide layout, live mockup frame, admin tour. Uses the Labs tokens from /styles.css. */
+article.wide{max-width:none}
+article.wide .lead{max-width:720px}
+.page[data-wide]>:not(.full){max-width:720px}
+
+.partlabel{display:flex;align-items:center;gap:14px;margin:56px 0 0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.partlabel::after{content:"";flex:1;height:1px;background:var(--border)}
+.partlabel+h2{margin-top:20px}
+
+/* live mockup */
+.mock{margin:20px 0 8px;border:1px solid var(--borderStrong);border-radius:14px;overflow:hidden;background:var(--bg)}
+.mock-bar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--border);background:var(--surface);flex-wrap:wrap}
+.mock-dots{display:flex;gap:6px}.mock-dots i{width:10px;height:10px;border-radius:99px;background:var(--border);border:1px solid var(--borderStrong)}
+.mock-url{flex:1 1 160px;min-width:0;height:30px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:9px;background:var(--bg);border:1px solid var(--border);font-size:12.5px;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mock-url b{font-weight:500;color:var(--text)}
+.mock-dev{display:flex;gap:2px;padding:2px;border-radius:10px;background:var(--ctl)}
+.mock-dev button{height:26px;padding:0 10px;border-radius:8px;font-size:12.5px;font-weight:500;color:var(--muted);transition:background .15s,color .15s}
+.mock-dev button:hover{color:var(--text)}
+.mock-dev button[aria-pressed=true]{background:var(--bg);color:var(--text);box-shadow:0 1px 2px rgba(10,10,20,.12)}
+.mock-view{position:relative;overflow:hidden;height:640px;background:var(--surface)}
+.mock-view iframe{position:absolute;top:0;left:0;border:0;background:#fff;transform-origin:0 0}
+.mock-note{margin:10px 2px 0;font-size:13px;line-height:1.55;color:var(--dim)}
+.mock-note a{color:var(--accent)}
+
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 0}
+.facts .card{gap:6px}.facts .card small{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+
+.cmp{min-width:0}
+.cmp .tr{grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1.6fr);min-width:640px;align-items:start}
+.cmp .tr.th{align-items:center}
+.cmp .tr b{font-size:14px}
+.gap .tr{grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);min-width:0;align-items:start}
+
+.tour-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 14px}
+.tour-tabs .ctl[aria-pressed=true]{background:var(--text);color:var(--bg)}
+.tour figure{margin:0}
+.tour figure[hidden]{display:none}
+.tour .shot{border:1px solid var(--borderStrong);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 10px 34px rgba(10,10,20,.08)}
+.tour img{display:block;width:100%;height:auto}
+.tour figcaption{max-width:720px;margin-top:12px;font-size:15px;line-height:1.65;color:var(--muted)}
+.tour figcaption b{display:block;margin-bottom:2px;font-size:16px;font-weight:500;color:var(--text)}
+
+@media(max-width:639px){.facts{grid-template-columns:1fr}.mock-view{height:560px}.mock-dev button{padding:0 8px}.partlabel{margin-top:44px}}
