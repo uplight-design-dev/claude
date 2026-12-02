@@ -7,6 +7,7 @@ Central, internal home for what the corporate marketing team builds with Claude:
 - `index.html`, `styles.css`, `app.js` — the static site shell (no build step).
 - `components.js`, `components-micro.js`, `components-interface.js`, `components-blocks.js`, `components-more.js`, `components-scenes.js` — source for every component. The live preview and the code shown on each page both come from these files.
 - `assets/fonts/` — MarkOT Book, Medium and Bold.
+- `uplight-dot-com/` — the Uplight Dot Com page: `preview/` is a static copy of the rebuilt uplight.com homepage shown in the live mockup, `admin/` holds the CMS screenshots, `page.css` and `page.js` style and run the page. The page text is in `index.html` (section `uplight-dot-com`). To refresh the mockup, rebuild the homepage in the site project and copy its output into `preview/`.
 - `labs/` — the original Claude Design source of the shell (reference only).
 
 ## Deploy

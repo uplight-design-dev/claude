@@ -9,6 +9,7 @@
 <link rel="preload" href="/assets/fonts/MarkOT-Medium.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="/assets/fonts/MarkOT-Bold.otf" as="font" type="font/otf" crossorigin>
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/uplight-dot-com/page.css">
 </head>
 <body>
 <header><div class="hwrap">
@@ -135,6 +136,142 @@
       </div>
     </section>
 
+    <section class="page" data-id="uplight-dot-com" data-group="Websites" data-title="Uplight Dot Com" data-tag="New" data-wide data-desc="uplight.com rebuilt off WordPress as a Claude-managed site: the live mockup, what changed and why, and the admin that runs it.">
+      <div class="callout"><strong>Status: working prototype for leadership review.</strong> The homepage is an exact copy of the live page. The other pages are an earlier, looser rebuild and are not word for word yet. The gaps are listed under <a href="#not-finished" data-anchor="not-finished" style="color:var(--accent)">Not finished yet</a>.</div>
+
+      <div class="partlabel">Part 1 · The site</div>
+      <h2 id="mockup">Live mockup</h2>
+      <p>This is the uplight.com homepage as the new site renders it. It is built from the live site's own markup, styles, fonts and images, with the text, links and image paths pulled from a capture of the live page instead of retyped. Scroll it, open the menus and switch the tabs. Use the device buttons to see the tablet and phone layouts.</p>
+
+      <div class="mock full" id="mock">
+        <div class="mock-bar">
+          <div class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="mock-url"><b>uplight.com</b><span>Rebuilt homepage · <span id="mock-w">1440 px</span> wide</span></div>
+          <div class="mock-dev" role="group" aria-label="Preview size">
+            <button type="button" data-mode="desktop" aria-pressed="true">Desktop</button>
+            <button type="button" data-mode="tablet" aria-pressed="false">Tablet</button>
+            <button type="button" data-mode="phone" aria-pressed="false">Phone</button>
+          </div>
+          <a class="ctl sm" href="/uplight-dot-com/preview/" target="_blank" rel="noopener">Open full size ↗</a>
+        </div>
+        <div class="mock-view"><iframe src="/uplight-dot-com/preview/" title="Rebuilt uplight.com homepage" loading="lazy"></iframe></div>
+      </div>
+      <p class="mock-note full">Links to other pages open the current uplight.com in a new tab, because only the homepage has been converted to an exact copy so far.</p>
+
+      <h3 class="subhead" style="margin:32px 0 0;font-size:16px;font-weight:600">How close to the live page is it?</h3>
+      <div class="facts full">
+        <div class="card"><small>Markup</small><b>Matches section by section</b><span>The main content, header, mobile menu, sticky header and footer are compared with the captured live HTML by an automated test on every build.</span></div>
+        <div class="card"><small>Layout</small><b>136 of 136 elements identical</b><span>Measured at 1440 px. Also compared at 1024, 768 and 390 px; the only difference is the cookie button.</span></div>
+        <div class="card"><small>Look</small><b>0 style differences</b><span>19 computed style signatures (font, size, weight, colour, spacing) compared with the live page.</span></div>
+        <div class="card"><small>Behaviour</small><b>Tested in a real browser</b><span>Tabs and the mobile selector, hover menus, hamburger menu with sub-menus, footer accordion and the sticky header, with no script errors.</span></div>
+      </div>
+      <h3 class="subhead" style="margin:28px 0 12px;font-size:16px;font-weight:600">What is not identical yet</h3>
+      <div class="box">
+        <div class="row"><span>The cookie settings button is on the page but does nothing, because the consent tool is not added. This must be done before launch.</span></div>
+        <div class="row"><span>Analytics and tag manager are not loaded.</span></div>
+        <div class="row"><span>Four small icon files (three favicons and the cookie-button icon) still load from uplight.com.</span></div>
+        <div class="row"><span>Hero backgrounds are image elements instead of CSS backgrounds. They look the same; the change keeps inline styles off the page, which the security policy forbids.</span></div>
+      </div>
+
+      <div class="partlabel">Part 2 · Documentation</div>
+      <h2 id="why">Why move off WordPress</h2>
+      <p>uplight.com runs on WordPress with a custom theme. A WordPress site is a running application: PHP, a database, a theme and a set of plugins. Each part needs updates, and each is a way in for an attacker. Most WordPress compromises come through plugins and themes, or through stolen logins to the admin area.</p>
+      <p>The rebuild takes the running application out of the public site. Visitors receive pre-built static files, the same way they would receive a PDF. The tool used to edit the site is a separate admin that only staff can reach. Claude can make changes to the content, but only inside rules that the system enforces.</p>
+
+      <h2 id="changes">What changes</h2>
+      <div class="table cmp full">
+        <div class="tr th"><span>Area</span><span>WordPress today</span><span>Claude-managed site</span></div>
+        <div class="tr"><b>What visitors reach</b><span>PHP application, database, theme and plugins.</span><span>Pre-built HTML, CSS, fonts and images served from a CDN. No database or server code on the public site.</span></div>
+        <div class="tr"><b>What needs patching</b><span>WordPress core, PHP, the theme and every plugin.</span><span>Nothing on the public site. The admin has no third-party packages, so there is nothing to patch or poison in the supply chain.</span></div>
+        <div class="tr"><b>What an editor can enter</b><span>Rich text and HTML fields, shortcodes and page builders can carry scripts.</span><span>Fixed fields and blocks only. There is no raw-HTML field. Links and image sources are pattern-checked and everything is escaped when the page is built.</span></div>
+        <div class="tr"><b>Who can publish</b><span>Depends on role and plugin setup.</span><span>Editors save drafts. Only admins publish, delete, or manage users and settings. Drafts are never built.</span></div>
+        <div class="tr"><b>History and audit</b><span>Post revisions are built in. A log of sign-ins and changes needs an added plugin.</span><span>The last 25 versions of every page and post can be restored. Every sign-in, failed sign-in, edit, publish, upload and user change is logged with user, time and IP.</span></div>
+        <div class="tr"><b>How Claude helps</b><span>Not part of the system.</span><span>Claude edits the content files directly, or through the admin. The schema rejects anything outside the allowlist, and a build, a test run and a human publish stand between a change and the live site.</span></div>
+        <div class="tr"><b>Ownership and hosting</b><span>WordPress host and database.</span><span>Plain files that any static host can serve. No platform lock-in.</span></div>
+        <div class="tr"><b>Editing experience</b><span>Mature visual editor.</span><span>A simpler block editor. This is the main trade-off.</span></div>
+      </div>
+
+      <h2 id="how-built">How the site was rebuilt</h2>
+      <p>The goal was an exact copy of the live site, not a redesign. The method is the same for every page.</p>
+      <div class="box">
+        <div class="step"><i>1</i><div><b>Capture the live site</b><p>A browser session on uplight.com saved the HTML, CSS, fonts and images of 89 pages and 1,271 images. Uplight owns this code and the MarkOT fonts.</p></div></div>
+        <div class="step"><i>2</i><div><b>Extract the content</b><p>A script reads the captured HTML and writes the headings, text, links and image paths into structured content files. Nothing is retyped, so nothing can be reworded by accident.</p></div></div>
+        <div class="step"><i>3</i><div><b>Render with the original markup</b><p>Each block type produces the same markup and Tailwind classes as the live theme. The structure lives in code. Editors only supply content, which keeps the page exact and keeps code out of the CMS.</p></div></div>
+        <div class="step"><i>4</i><div><b>Prove it matches</b><p>Automated checks compare the markup, measure layout at four screen widths, compare computed styles and test every interaction. The markup check runs with the rest of the test suite on every build.</p></div></div>
+      </div>
+
+      <h2 id="security">Security and privacy</h2>
+      <p>These controls are built into the admin and are checked by the test suite (23 tests), which attacks the running server with path traversal, forged requests, script payloads, repeated bad sign-ins and fake uploads. The same list appears live inside the admin on its Security screen.</p>
+      <div class="grid2 full">
+        <div class="card"><b>Nothing to attack publicly</b><span>Visitors only receive static files. No database, PHP or plugins run on the public site, which removes the usual WordPress routes: plugin vulnerabilities, XML-RPC, login brute force and SQL injection.</span></div>
+        <div class="card"><b>Locked-down pages</b><span>A strict Content Security Policy (no inline script or style), HSTS, frame denial, no content sniffing, and referrer and permissions policies on every page.</span></div>
+        <div class="card"><b>Safe sign-in</b><span>Passwords hashed with scrypt and a per-user salt. Five failures on an account or ten from one address lock sign-in for 15 minutes. Unknown users cost the same as real ones.</span></div>
+        <div class="card"><b>Safe sessions</b><span>Random 256-bit ids in HttpOnly, SameSite=Strict cookies, with a 30 minute idle and 8 hour absolute limit. Secure and the __Host- prefix switch on behind HTTPS.</span></div>
+        <div class="card"><b>Forged requests blocked</b><span>A per-session token and an Origin check on every change, and the API accepts JSON only.</span></div>
+        <div class="card"><b>Safe uploads</b><span>PNG, JPEG, GIF and WebP only, verified by the file's signature, 5 MB cap, random file names. SVG is refused because it can carry scripts.</span></div>
+        <div class="card"><b>Privacy for visitors</b><span>The public pages set no cookies and run only Uplight's own script. Analytics and the consent tool are not added yet. When they are, each goes through a reviewed change to the security policy.</span></div>
+        <div class="card"><b>Privacy for data held</b><span>Contact messages and staff accounts live in a data folder outside the public site and outside git. The audit log records staff email and IP address. Retention rules still need to be decided.</span></div>
+      </div>
+
+      <h2 id="publishing">How a change gets published</h2>
+      <p>The same path applies whether a person or Claude makes the change.</p>
+      <div class="box">
+        <div class="step"><i>1</i><div><b>Edit</b><p>In the admin, or by Claude changing the content files on a branch. The content is JSON, so every change is a readable diff.</p></div></div>
+        <div class="step"><i>2</i><div><b>Validate</b><p>The build checks every field against the schema and reports internal links that point nowhere.</p></div></div>
+        <div class="step"><i>3</i><div><b>Test</b><p>The test suite must pass, including the check that the homepage still matches the live markup.</p></div></div>
+        <div class="step"><i>4</i><div><b>Review</b><p>A person reads the diff in a pull request.</p></div></div>
+        <div class="step"><i>5</i><div><b>Publish</b><p>An admin publishes. The static site is rebuilt and deployed. Editors cannot do this step.</p></div></div>
+      </div>
+      <p style="margin-top:16px">Claude works to written rules in the project's <span class="mono">CLAUDE.md</span>. These are the limits that matter most:</p>
+      <div class="code"><div class="codehead"><span class="mono">CLAUDE.md · Do not</span></div><pre class="mono">- Touch data/ (users, audit log, submissions) or print anything from it.
+- Disable or loosen headers, the CSP, auth, CSRF or upload checks
+  to make a change work. Raise it with the team instead.
+- Publish legal pages or claims (stats, awards, customer logos)
+  that are not already approved.
+- Add raw HTML. Use the fixed fields and blocks in schema.js.</pre></div>
+
+      <h2 id="not-finished">Not finished yet</h2>
+      <p>This is a prototype, so this list matters as much as the sections above it.</p>
+      <div class="table gap full">
+        <div class="tr th" style="min-width:0"><span>Gap</span><span>What closes it</span></div>
+        <div class="tr"><b>Other marketing pages</b><span>About 25 core pages are an earlier rebuild: structure and links are right but the wording is not word for word. Each gets the same capture, extract, render and prove method as the homepage.</span></div>
+        <div class="tr"><b>Blog and resources</b><span>All 528 articles and 960 resource items are listed, but 518 article bodies are placeholders. An importer is written and has only been tested on samples.</span></div>
+        <div class="tr"><b>Legal pages</b><span>Privacy, Terms and Cookie policy need the exact approved text from Legal. They are not published from a copy.</span></div>
+        <div class="tr"><b>Cookie consent and analytics</b><span>Add the consent tool and tag manager through a reviewed change to the security policy.</span></div>
+        <div class="tr"><b>Contact form and gated downloads</b><span>Connect to the CRM. About 190 gated resource pages depend on that decision.</span></div>
+        <div class="tr"><b>Admin hosting and sign-in</b><span>Run the admin behind company SSO with two-step sign-in, and move sessions to a shared store if more than one server runs it.</span></div>
+        <div class="tr"><b>Outside security review</b><span>The tests are written by the same team that built the system. An independent review and penetration test should happen before it holds real credentials.</span></div>
+        <div class="tr"><b>Where the code lives</b><span>The site and admin code are not in a repository yet. Move them to their own private repository before more people work on them.</span></div>
+      </div>
+
+      <div class="partlabel">Part 3 · Admin backend</div>
+      <h2 id="admin">The admin backend</h2>
+      <p>This is the tool staff use to manage uplight.com. It runs at its own address, separate from the public site, and shows the Uplight Labs look. The screens below are screenshots of the running system with demo accounts, because the admin needs a server and this page is static. The demo activity in the audit log is real: two blocked sign-ins, an editor save and an admin publish.</p>
+
+      <div class="tour full" id="tour">
+        <div class="tour-tabs" role="group" aria-label="Admin screens">
+          <button class="ctl sm" type="button" aria-pressed="true">Overview</button>
+          <button class="ctl sm" type="button" aria-pressed="false">Page editor</button>
+          <button class="ctl sm" type="button" aria-pressed="false">Resource library</button>
+          <button class="ctl sm" type="button" aria-pressed="false">Media</button>
+          <button class="ctl sm" type="button" aria-pressed="false">Navigation</button>
+          <button class="ctl sm" type="button" aria-pressed="false">Publish</button>
+          <button class="ctl sm" type="button" aria-pressed="false">Security</button>
+          <button class="ctl sm" type="button" aria-pressed="false">Audit log</button>
+          <button class="ctl sm" type="button" aria-pressed="false">Users</button>
+        </div>
+        <figure><div class="shot"><img src="/uplight-dot-com/admin/overview.webp" width="1900" height="1201" alt="Admin overview showing 26 pages, 528 blog posts and 960 library items" loading="lazy"></div><figcaption><b>Overview</b>Counts of pages, posts and library items, drafts waiting, and the pages that still need their content migrated from WordPress.</figcaption></figure>
+        <figure hidden><div class="shot"><img src="/uplight-dot-com/admin/page-editor.webp" width="1900" height="1201" alt="Page editor showing the homepage hero block with text, link and image fields" loading="lazy"></div><figcaption><b>Page editor</b>Each page is a stack of blocks. Every block has typed fields for text, links and images, with an image picker. There is no box for HTML. Blocks can be moved, duplicated or removed, and History restores an earlier version.</figcaption></figure>
+        <figure hidden><div class="shot"><img src="/uplight-dot-com/admin/library.webp" width="1900" height="1201" alt="Resource library table with search and type filter" loading="lazy"></div><figcaption><b>Resource library</b>All 960 Resource Center and Newsroom items, with search and a type filter. Items that still need their content imported carry a flag.</figcaption></figure>
+        <figure hidden><div class="shot"><img src="/uplight-dot-com/admin/media.webp" width="1900" height="1201" alt="Media library grid of mirrored images" loading="lazy"></div><figcaption><b>Media</b>Uploaded and mirrored images. Uploads are checked by file signature, SVG and other formats are refused, and only admins can delete.</figcaption></figure>
+        <figure hidden><div class="shot"><img src="/uplight-dot-com/admin/navigation.webp" width="1900" height="1201" alt="Navigation and footer settings form" loading="lazy"></div><figcaption><b>Navigation and footer</b>Site name, default description, header button, and the menus. The new design's mega-menus and footer columns are edited here as structured fields, down to the sub-links.</figcaption></figure>
+        <figure hidden><div class="shot"><img src="/uplight-dot-com/admin/publish.webp" width="1900" height="626" alt="Publish screen with a Publish site button" loading="lazy"></div><figcaption><b>Publish</b>Saving stores a change. Publishing validates every page and post, rebuilds the static site and links, and takes it live in one step. Drafts are never published. Admins only.</figcaption></figure>
+        <figure hidden><div class="shot"><img src="/uplight-dot-com/admin/security.webp" width="1900" height="1201" alt="Security screen listing live controls" loading="lazy"></div><figcaption><b>Security</b>A report from the running server of what protects the site and its editors: password storage, sessions, request checks, lockout, roles, uploads, audit trail and response headers.</figcaption></figure>
+        <figure hidden><div class="shot"><img src="/uplight-dot-com/admin/audit.webp" width="1900" height="852" alt="Audit log with sign-ins, failed sign-ins, an edit and a publish" loading="lazy"></div><figcaption><b>Audit log</b>Every sign-in, failed sign-in, edit, publish, upload and user change, newest first, with user and address. Here: two blocked sign-ins, an editor saving the homepage and an admin publishing.</figcaption></figure>
+        <figure hidden><div class="shot"><img src="/uplight-dot-com/admin/users.webp" width="1900" height="761" alt="Users screen with an admin and an editor" loading="lazy"></div><figcaption><b>Users</b>Two roles. Admins publish and manage settings and people. Editors draft and edit. Passwords are issued once and reset on demand, which ends that person's sessions at once.</figcaption></figure>
+      </div>
+    </section>
+
     <section class="page" data-id="components" data-group="Components" data-title="Overview" data-desc="Uplight-styled interface components you can copy into decks, pages and prototypes. Each one is plain HTML, CSS and a little JavaScript.">
       <div id="compcards"></div>
       <h2 id="setup">Setup</h2>
@@ -167,5 +304,6 @@
 <script src="/components-more.js"></script>
 <script src="/components-scenes.js"></script>
 <script src="/app.js"></script>
+<script src="/uplight-dot-com/page.js"></script>
 </body>
 </html>
