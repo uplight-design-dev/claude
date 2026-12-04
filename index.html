@@ -10,6 +10,7 @@
 <link rel="preload" href="/assets/fonts/MarkOT-Bold.otf" as="font" type="font/otf" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/uplight-dot-com/page.css">
+<link rel="stylesheet" href="/uplight-dot-com/static-option.css">
 </head>
 <body>
 <header><div class="hwrap">
@@ -269,6 +270,111 @@
         <figure hidden><div class="shot"><img src="/uplight-dot-com/admin/security.webp" width="1900" height="1201" alt="Security screen listing live controls" loading="lazy"></div><figcaption><b>Security</b>A report from the running server of what protects the site and its editors: password storage, sessions, request checks, lockout, roles, uploads, audit trail and response headers.</figcaption></figure>
         <figure hidden><div class="shot"><img src="/uplight-dot-com/admin/audit.webp" width="1900" height="852" alt="Audit log with sign-ins, failed sign-ins, an edit and a publish" loading="lazy"></div><figcaption><b>Audit log</b>Every sign-in, failed sign-in, edit, publish, upload and user change, newest first, with user and address. Here: two blocked sign-ins, an editor saving the homepage and an admin publishing.</figcaption></figure>
         <figure hidden><div class="shot"><img src="/uplight-dot-com/admin/users.webp" width="1900" height="761" alt="Users screen with an admin and an editor" loading="lazy"></div><figcaption><b>Users</b>Two roles. Admins publish and manage settings and people. Editors draft and edit. Passwords are issued once and reset on demand, which ends that person's sessions at once.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="page" data-id="uplight-dot-com-static" data-group="Websites" data-title="The Static Option" data-tag="New" data-wide data-desc="A second option for the same rebuild: no admin and no CMS. Claude edits the site, a teammate approves, and it goes live as a fast, static site built with Astro.">
+      <div class="callout"><strong>A second option, not a replacement.</strong> Everything on the <a href="#/uplight-dot-com" style="color:var(--accent)">Uplight Dot Com</a> page carries over: the exact copy of the homepage, the tests that prove it matches, and the security rules. This page proposes one different decision. We drop the admin and let Claude, GitHub and Vercel do its job, so there is no login of our own for anyone to attack.</div>
+
+      <div class="partlabel">Part 1 · How websites work</div>
+      <h2 id="so-basics">How a website works, in plain terms</h2>
+      <p>There are two ways to get a web page to a visitor. You can make it fresh every time someone asks for it, or you can make it once ahead of time and hand out copies.</p>
+      <div class="grid2 analogy full">
+        <div class="card"><small>WordPress today</small><b>A restaurant kitchen</b><span>Every time someone visits uplight.com, WordPress cooks the page to order. It pulls the words from a database, runs them through a theme and a set of plugins, and serves the result. The kitchen is open around the clock, it needs staff and equipment, and it has a back door: the login page, which anyone on the internet can find and try.</span></div>
+        <div class="card"><small>A static site</small><b>A printed brochure</b><span>The pages are prepared ahead of time and handed out as finished copies from servers around the world. There is no kitchen and no back door on the public site. To change a page, we make the edit, a teammate approves it, and a fresh set of copies goes out.</span></div>
+      </div>
+
+      <h2 id="so-claude">Where Claude fits</h2>
+      <p>You may have heard this described as WordPress versus Claude. That is close. Today, WordPress is both the tool we use to edit the site and the machine that serves it. In the new setup those jobs are split: <strong>Claude becomes the way we edit the site</strong>, and a tool called <strong>Astro</strong> turns that content into the finished pages visitors receive.</p>
+      <p>Think of Astro the way you think of the file format behind a Word document. You never deal with it directly. You tell Claude what to change, and Claude takes care of the rest.</p>
+      <div class="ask"><b>What editing looks like</b><q>Add the March webinar to the events page. Here's the title, the date and the registration link, and use this image.</q> Claude asks for anything that is missing, makes the change, and sends back a preview link to check before it goes live.</div>
+
+      <div class="partlabel">Part 2 · The options</div>
+      <h2 id="so-compare">Two ways to run the new site</h2>
+      <p>Both options remove WordPress and serve the same static pages to visitors. The difference is how our team edits the site and what we have to look after.</p>
+      <div class="table cmp4 full">
+        <div class="tr th"><span>Area</span><span>WordPress today</span><span>Option A · Claude + custom admin</span><span>Option B · Claude + Astro, no admin</span></div>
+        <div class="tr"><b>What visitors reach</b><span>A running application: PHP, a database, a theme and plugins.</span><span>Pre-built pages. Nothing running.</span><span>Pre-built pages. Nothing running.</span></div>
+        <div class="tr"><b>Where staff sign in</b><span>The WordPress login page, which is public.</span><span>An admin site that we build, host and secure ourselves.</span><span>Nowhere new. Changes go through GitHub, which already has two-step sign-in.</span></div>
+        <div class="tr"><b>What we maintain</b><span>WordPress, PHP, the theme and every plugin.</span><span>The admin's server, sign-in, sessions and uploads, plus company SSO and an outside security review before launch.</span><span>The site's code and content. No server and no accounts of our own.</span></div>
+        <div class="tr"><b>How you make a change</b><span>Edit in the WordPress editor.</span><span>Fill in fields in the admin, or ask Claude.</span><span>Ask Claude. A Claude skill tells it what to ask you for and how the site is put together.</span></div>
+        <div class="tr"><b>Preview before it goes live</b><span>Preview inside WordPress.</span><span>Not described yet.</span><span>Every change gets its own private preview link of the real site.</span></div>
+        <div class="tr"><b>Approval</b><span>Depends on roles and plugins.</span><span>Editors draft. Admins publish.</span><span>A teammate approves the change before it can go live. This is enforced by GitHub.</span></div>
+        <div class="tr"><b>History and undo</b><span>Post revisions. A change log needs a plugin.</span><span>Last 25 versions of each page, plus an audit log the admin keeps.</span><span>Every change ever made, who made it and when. Any change can be undone.</span></div>
+        <div class="tr"><b>Editing experience</b><span>A mature visual editor.</span><span>A simpler block editor with an image picker.</span><span>A conversation with Claude, plus the preview link. No visual editor. This is the main trade-off.</span></div>
+      </div>
+
+      <h2 id="so-why">Why we recommend Option B</h2>
+      <p>Only about two people edit uplight.com today, and the whole company already uses Claude. The admin in Option A is well built, but it is a new piece of software with a login page, and we would have to secure, host and update it for as long as the site exists. Its own list of unfinished work includes company SSO, a shared session store and an outside penetration test.</p>
+      <p>Option B gets the same result without building any of that. Every job the admin does is already handled by tools we would use anyway:</p>
+      <div class="table swap full">
+        <div class="tr th" style="min-width:0"><span>The admin's job</span><span>Who does it in Option B</span></div>
+        <div class="tr"><b>Page editor</b><span>Claude, following a written skill for each type of page.</span></div>
+        <div class="tr"><b>Fixed fields, no raw HTML</b><span>Astro checks every page against a schema when the site is built. A page with a missing or wrong field does not build.</span></div>
+        <div class="tr"><b>History and restore</b><span>Git, which keeps every version of every file.</span></div>
+        <div class="tr"><b>Audit log</b><span>GitHub records who changed what, when, and who approved it.</span></div>
+        <div class="tr"><b>Editor and admin roles</b><span>GitHub requires an approval before a change can go live.</span></div>
+        <div class="tr"><b>Publish button</b><span>Approving the change. Vercel rebuilds and publishes the site in about a minute.</span></div>
+        <div class="tr"><b>Sign-in, lockout and sessions</b><span>GitHub and Vercel, both with two-step sign-in. We run no login of our own.</span></div>
+      </div>
+
+      <div class="partlabel">Part 3 · Day to day</div>
+      <h2 id="so-change">How a change gets made</h2>
+      <p>The same path applies to every change, whether a marketer asks for it or a developer makes it.</p>
+      <div class="box">
+        <div class="step"><i>1</i><div><b>Ask Claude</b><p>Describe the change and attach any files. The skill makes Claude ask for anything it needs, such as a page title, a share image or a publish date.</p></div></div>
+        <div class="step"><i>2</i><div><b>Claude makes a draft</b><p>Claude edits a separate copy of the site, never the live one.</p></div></div>
+        <div class="step"><i>3</i><div><b>Check the preview</b><p>A private link shows the real site with the change in it, on desktop and phone.</p></div></div>
+        <div class="step"><i>4</i><div><b>Automatic checks</b><p>The site is built, every field is checked, broken links are reported, and the tests that prove the pages match must pass.</p></div></div>
+        <div class="step"><i>5</i><div><b>A teammate approves</b><p>A second person reads the change and approves it. It is live about a minute later. If something is wrong, it can be undone just as quickly.</p></div></div>
+      </div>
+
+      <h2 id="so-needs">Everything else the site needs</h2>
+      <div class="grid2 full">
+        <div class="card"><b>Images</b><span>Stored with the site. Astro resizes and compresses them automatically when the site is built, so pages stay fast.</span></div>
+        <div class="card"><b>PDFs and downloads</b><span>Kept in file storage such as Cloudflare R2 or Vercel Blob, so large files stay out of the site's code. Claude uploads the file, names it consistently and adds the link.</span></div>
+        <div class="card"><b>Video</b><span>Stays on a video host such as YouTube, Vimeo or Wistia, as it is today.</span></div>
+        <div class="card"><b>Search engines</b><span>Every page has its own title, description and share image. The sitemap and structured data are generated automatically.</span></div>
+        <div class="card"><b>Redirects</b><span>Every old WordPress address is mapped to its new page before launch, and a test checks them, so existing links and search rankings keep working.</span></div>
+        <div class="card"><b>Forms and gated downloads</b><span>Forms send their data straight to Pardot, as they do today, with spam protection added.</span></div>
+        <div class="card"><b>Scheduled posts</b><span>Each post carries a publish date, and the site rebuilds every morning. Posts appear on their date with no one pressing a button.</span></div>
+        <div class="card"><b>Events</b><span>A simple list that Claude updates when a new event is announced.</span></div>
+      </div>
+
+      <div class="partlabel">Part 4 · Security and cost</div>
+      <h2 id="so-security">Security, stated carefully</h2>
+      <p>No website is impossible to attack, and this page will not claim otherwise. What Option B does is remove the parts that most often let attackers into WordPress sites, and keep the parts that remain with companies whose whole business is securing them.</p>
+      <div class="grid2 full">
+        <div class="card"><b>What it removes</b><span>Plugins and themes from third parties, the public login page, the database and the server code. These are the usual ways WordPress sites are broken into.</span></div>
+        <div class="card"><b>What still needs protecting</b><span>The accounts that control the site: GitHub, Vercel, the domain name and Pardot. Each one requires two-step sign-in, and only a few people can approve changes.</span></div>
+        <div class="card"><b>Locked-down pages</b><span>The same strict security rules for every page as Option A: what scripts may run, which sites may embed ours, and how browsers must connect.</span></div>
+        <div class="card"><b>Claude works within rules</b><span>Written rules tell Claude what it must never do, such as loosening security settings or publishing unapproved claims. Every change it makes is still checked by tests and approved by a person.</span></div>
+      </div>
+
+      <h2 id="so-cost">Cost</h2>
+      <div class="facts full">
+        <div class="card"><small>WordPress today</small><b>About $1,000 a month</b><span>Hosting and upkeep for the current site.</span></div>
+        <div class="card"><small>Option B</small><b>Hosting, file storage and Claude</b><span>Vercel hosting is priced per seat, and file storage is priced by use. Claude is already paid for across the company. Exact figures to be confirmed before launch.</span></div>
+      </div>
+
+      <div class="partlabel">Part 5 · For the technical reader</div>
+      <h2 id="so-astro">Why Astro</h2>
+      <div class="box">
+        <div class="row"><span><strong>Static by default.</strong> Astro produces plain HTML files and sends no JavaScript to the browser unless a component needs it. That keeps pages fast and the security policy strict.</span></div>
+        <div class="row"><span><strong>Content with a schema.</strong> Content collections check every page against typed fields when the site is built. This is the same fixed-fields, no-raw-HTML rule as Option A, enforced by the build instead of an admin.</span></div>
+        <div class="row"><span><strong>The current work carries over.</strong> The captured content, the block markup with its Tailwind classes, the matching tests and the security headers all move into an Astro project as they are.</span></div>
+        <div class="row"><span><strong>No lock-in.</strong> Astro is open source, and the output is plain files that any static host can serve.</span></div>
+        <div class="row"><span><strong>Why not Next.js.</strong> Next.js is built for web applications that need a server. uplight.com is a content site, so that machinery would add work and risk without adding anything we need.</span></div>
+      </div>
+
+      <h2 id="so-decide">Still to decide</h2>
+      <div class="table gap full">
+        <div class="tr th" style="min-width:0"><span>Decision</span><span>Notes</span></div>
+        <div class="tr"><b>Option A or B</b><span>The decision this page asks for. Option A's admin can be added later if editing through Claude does not work for the team.</span></div>
+        <div class="tr"><b>Who approves changes</b><span>At least two people, so no one approves their own change.</span></div>
+        <div class="tr"><b>File storage for downloads</b><span>Cloudflare R2 or Vercel Blob.</span></div>
+        <div class="tr"><b>Redirect list</b><span>Export the current redirects from WordPress and add every changed address.</span></div>
+        <div class="tr"><b>Cookie consent and analytics</b><span>The same open item as Option A.</span></div>
       </div>
     </section>
 

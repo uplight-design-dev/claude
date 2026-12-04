@@ -1,0 +1,11 @@
+/* The Static Option page. Builds on /uplight-dot-com/page.css (wide layout, .partlabel, .facts, .cmp) and the Labs tokens. */
+.cmp4 .tr{grid-template-columns:minmax(0,.8fr) repeat(3,minmax(0,1.2fr));min-width:760px;align-items:start}
+.cmp4 .tr.th{align-items:center}
+.cmp4 .tr b{font-size:14px}
+.swap .tr{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);min-width:0;align-items:start}
+.analogy .card small{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.analogy .card{gap:6px}
+.ask{margin:16px 0 0;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface);font-size:15px;line-height:1.6;color:var(--muted)}
+.ask b{display:block;margin-bottom:4px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.ask q{color:var(--text);quotes:"\201C" "\201D"}
+@media(max-width:639px){.analogy{grid-template-columns:1fr}}
