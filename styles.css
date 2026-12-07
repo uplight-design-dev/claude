@@ -227,3 +227,5 @@ p code,.step code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-s
 .reg-err{color:#d92d20!important}
 .reg-dl{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin:0 0 12px;font-size:14px}.reg-dl dt{color:var(--muted)}.reg-dl dd{margin:0}
 .reg-notes{white-space:pre-wrap}
+
+.reg-hint{margin:10px 0 0!important;font-size:13px!important;color:var(--muted)}
