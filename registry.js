@@ -57,13 +57,44 @@
 
   /* ---------- modal ---------- */
   var modal = document.createElement('div'); modal.className = 'reg-modal'; modal.hidden = true;
-  modal.innerHTML = '<div class="reg-card" role="dialog" aria-modal="true"></div>';
+  modal.innerHTML = '<div class="reg-card" role="dialog" aria-modal="true" aria-live="polite"></div>';
   document.body.appendChild(modal);
-  var card = modal.firstChild, lastFocus = null;
-  function show(html) { lastFocus = document.activeElement; card.innerHTML = '<button type="button" class="reg-x" aria-label="Close">&times;</button>' + html; modal.hidden = false; var f = card.querySelector('input,textarea,button.go'); if (f) f.focus(); }
-  function hide() { modal.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
-  modal.addEventListener('click', function (e) { if (e.target === modal || e.target.closest('.reg-x')) hide(); });
+  var card = modal.firstChild, lastFocus = null, closing = 0;
+  function show(html, kind) {
+    clearTimeout(closing);
+    var fresh = modal.hidden;
+    if (fresh) lastFocus = document.activeElement;
+    card.className = 'reg-card' + (kind ? ' ' + kind : '') + (modal.classList.contains('in') ? ' in' : '');
+    card.innerHTML = '<button type="button" class="reg-x" aria-label="Close">&times;</button>' + html;
+    modal.hidden = false;
+    if (fresh) { void modal.offsetWidth; requestAnimationFrame(function () { modal.classList.add('in'); card.classList.add('in'); }); }
+    else { card.classList.add('in'); card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap'); }
+    var f = card.querySelector('input,textarea,button.go'); if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 60);
+  }
+  function hide() {
+    if (modal.hidden) return;
+    modal.classList.remove('in'); card.classList.remove('in');
+    closing = setTimeout(function () { modal.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); }, 220);
+  }
+  modal.addEventListener('click', function (e) { if (e.target === modal || e.target.closest('.reg-x') || e.target.closest('.reg-later')) hide(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) hide(); });
+  card.addEventListener('pointermove', function (e) {
+    var r = card.getBoundingClientRect();
+    card.style.setProperty('--x', (e.clientX - r.left) + 'px'); card.style.setProperty('--y', (e.clientY - r.top) + 'px');
+  });
+  var SPARK = '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 2.5c.5 4.6 2.9 7 7.5 7.5-4.6.5-7 2.9-7.5 7.5-.5-4.6-2.9-7-7.5-7.5 4.6-.5 7-2.9 7.5-7.5z"/><circle cx="19" cy="19" r="2.1"/></svg>';
+  var BOARD = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="1.6"/><path d="M11 7h8"/><circle cx="6" cy="12" r="1.6"/><path d="M11 12h8"/><circle cx="6" cy="17" r="1.6"/><path d="M11 17h5"/></svg>';
+  var TICK = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var LOCK = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
+  var ARROW = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  /* Drop the official Asana icon at /assets/asana-icon.svg and it replaces the generic board tile. */
+  var asanaImg = '';
+  (function () { var im = new Image(); im.onload = function () { asanaImg = '<img src="/assets/asana-icon.svg" alt="" width="30" height="30">'; }; im.src = '/assets/asana-icon.svg'; })();
+  function illustration() {
+    return '<div class="reg-ill" aria-hidden="true"><span class="reg-tile t1">' + SPARK + '</span>' +
+      '<span class="reg-link"><i></i><i></i><i></i><b>' + TICK + '</b></span>' +
+      '<span class="reg-tile t2">' + (asanaImg || BOARD) + '</span></div>';
+  }
 
   /* ---------- sign in ---------- */
   function getCfg() {
@@ -78,14 +109,22 @@
   function showConnect(msg) {
     getCfg().then(function (c) {
       if (!c.clientId) {
-        show('<h4>Asana connection is not set up yet</h4><p>Once an admin adds the Labs app to Asana, you will be able to connect here, open tasks and add ideas without leaving this page.</p>' +
-          '<p class="reg-small">Until then, open the board in Asana: <a href="https://app.asana.com/1/' + R.workspaceGid + '/project/' + PROJ + '" target="_blank" rel="noopener">AI Explorations and Projects</a>.</p>');
+        show(illustration() + '<h4>Asana is not connected yet</h4><p>Once an admin adds the Labs app to Asana, you will be able to connect here, open tasks and add ideas without leaving this page.</p>' +
+          '<div class="reg-act"><a class="ctl reg-ghost" href="https://app.asana.com/1/' + R.workspaceGid + '/project/' + PROJ + '" target="_blank" rel="noopener">Open the board in Asana</a></div>', 'is-off');
         return;
       }
-      show('<h4>Connect your Asana</h4><p>' + (msg ? esc(msg) : 'Sign in with Asana in a small window to open tasks and add ideas. You stay on Labs.') + '</p>' +
-        '<p class="reg-small">Labs only sees what your own Asana account is allowed to see. The board is private, so you need to be a member of it.</p>' +
-        '<div class="reg-act"><button type="button" class="ctl go reg-go">Connect Asana</button></div>');
+      show(illustration() + '<h4>Connect your Asana</h4><p>' + (msg ? esc(msg) : 'Sign in with Asana in a small window to open tasks and add ideas. You stay right here on Labs.') + '</p>' +
+        '<div class="reg-act col"><button type="button" class="ctl go reg-go">Connect Asana' + ARROW + '</button><button type="button" class="reg-later">Not now</button></div>' +
+        '<p class="reg-fine">' + LOCK + 'Labs never sees your password. You only see what your Asana account can access, and this board is private.</p>', msg ? 'is-warn' : 'is-idle');
     });
+  }
+  function showWaiting() {
+    show(illustration() + '<h4>Waiting for Asana</h4><p>Finish signing in in the other window. This will update by itself.</p>' +
+      '<div class="reg-act col"><button type="button" class="reg-later">Cancel</button></div>', 'is-wait');
+  }
+  function showDone(name, then) {
+    show(illustration() + '<h4>You are connected</h4><p>' + (name ? 'Signed in as ' + esc(name) + '.' : 'Signed in to Asana.') + '</p>', 'is-ok');
+    setTimeout(then, 1100);
   }
   card.addEventListener('click', function (e) { if (e.target.closest('.reg-go')) connect(); });
   function rand() { var a = new Uint8Array(16); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (b) { return b.toString(16).padStart(2, '0'); }).join(''); }
@@ -95,7 +134,7 @@
       var url = 'https://app.asana.com/-/oauth_authorize?' + new URLSearchParams({ client_id: c.clientId, redirect_uri: redirect, response_type: 'code', state: state });
       var w = window.open(url, 'asana-connect', 'width=520,height=720');
       if (!w) return showConnect('Your browser blocked the sign-in window. Allow pop-ups for this site and try again.');
-      show('<h4>Waiting for Asana</h4><p>Finish signing in in the other window.</p>');
+      showWaiting();
       function onMsg(ev) {
         if (ev.origin !== location.origin || !ev.data || ev.data.type !== 'asana-oauth') return;
         window.removeEventListener('message', onMsg);
@@ -103,7 +142,7 @@
         fetch('/api/asana-token', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: ev.data.code, redirect_uri: redirect }) })
           .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'failed'); return j; }); })
           .then(function (j) { saveToken(j); return load(); })
-          .then(function (ok) { if (ok && pending) { var p = pending; pending = null; p(); } else if (ok) hide(); })
+          .then(function (ok) { if (!ok) return; var p = pending; pending = null; showDone((auth() || {}).name, function () { if (p) p(); else hide(); }); })
           .catch(function () { showConnect('Could not finish connecting. Please try again.'); });
       }
       window.addEventListener('message', onMsg);
@@ -151,7 +190,7 @@
   /* ---------- task detail and add ---------- */
   function link(gid) { return 'https://app.asana.com/1/' + R.workspaceGid + '/project/' + PROJ + '/task/' + gid; }
   function showTask(gid) {
-    show('<h4>Loading…</h4>');
+    show('<h4>Loading…</h4>', 'is-plain');
     api('/tasks/' + gid + '?opt_fields=name,notes,completed,created_by.name,followers.name,memberships.section.name,memberships.project.gid,custom_fields.name,custom_fields.display_value')
       .then(function (t) {
         var m = (t.memberships || []).filter(function (x) { return x.project && x.project.gid === PROJ; })[0];
@@ -160,14 +199,14 @@
           '<dt>Created by</dt><dd>' + esc(t.created_by ? t.created_by.name : '') + '</dd><dt>Collaborators</dt><dd>' + esc((t.followers || []).map(function (p) { return p.name; }).join(', ') || 'None') + '</dd>' +
           cf.map(function (c) { return '<dt>' + esc(c.name) + '</dt><dd>' + esc(c.display_value) + '</dd>'; }).join('') + '</dl>' +
           (t.notes ? '<p class="reg-notes">' + esc(t.notes) + '</p>' : '') +
-          '<div class="reg-act"><a class="ctl" href="' + link(gid) + '" target="_blank" rel="noopener">Open in Asana</a></div>');
-      }).catch(function () { show('<h4>Could not open this task</h4><p>You may not have access to it in Asana.</p>'); });
+          '<div class="reg-act" style="justify-content:flex-start"><a class="ctl" href="' + link(gid) + '" target="_blank" rel="noopener">Open in Asana</a></div>', 'is-plain');
+      }).catch(function () { show('<h4>Could not open this task</h4><p>You may not have access to it in Asana.</p>', 'is-plain'); });
   }
   function showAdd(secGid) {
     show('<h4>Add task</h4><form class="reg-form"><label>Name<input name="name" required maxlength="200" autocomplete="off" placeholder="What is the idea or project?"></label>' +
       '<label>Details<textarea name="notes" rows="4" placeholder="What are you trying to do, and which AI tool might help?"></textarea></label>' +
       '<label>Section<select name="sec">' + sections.map(function (s) { return '<option value="' + s.gid + '"' + (s.gid === secGid ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select></label>' +
-      '<p class="reg-small reg-err" hidden></p><div class="reg-act"><button type="submit" class="ctl go">Create task</button></div></form>');
+      '<p class="reg-small reg-err" hidden></p><div class="reg-act" style="justify-content:flex-start"><button type="submit" class="ctl go">Create task</button></div></form>', 'is-plain');
     var form = card.querySelector('form');
     form.addEventListener('submit', function (e) {
       e.preventDefault(); var d = new FormData(form), btn = form.querySelector('button'), err = form.querySelector('.reg-err'); btn.disabled = true; btn.textContent = 'Creating…';
