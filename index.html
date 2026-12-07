@@ -49,10 +49,8 @@
           <span>See what the team is exploring with AI, or add an idea of your own.</span>
         </div>
         <div class="registry-actions">
-          <!-- To switch "Submit an idea" to the Asana form, replace the href below with the form link
-               (Asana project > Customize > Forms > copy link). -->
-          <a class="ctl" id="reg-submit" href="https://app.asana.com/1/1795219750868/project/1219747459327216/list/1219750953181647" target="_blank" rel="noopener">Submit an idea</a>
-          <a class="ctl" href="https://app.asana.com/1/1795219750868/project/1219747459327216/list/1219750953181647" target="_blank" rel="noopener">View the registry</a>
+          <a class="ctl" href="#/registry">Submit an idea</a>
+          <a class="ctl" href="#/registry">View the registry</a>
         </div>
       </div>
       <h2 id="what">What is inside</h2>
@@ -75,6 +73,18 @@
       <p>Every page in Labs is plain, structured text. Use <strong>Copy page</strong> at the top of any page to grab it as Markdown and drop it into a Claude chat or project as context.</p>
       <h2 id="access">Access</h2>
       <p>Uplight Labs is an internal resource for the corporate marketing team and the wider Uplight team. Brand assets, including the MarkOT typeface, are licensed for internal use only.</p>
+    </section>
+
+    <section class="page" data-id="registry" data-group="Get started" data-title="AI Registry" data-desc="What the team is exploring with AI: projects in flight, ideas in the queue and what has shipped.">
+      <h2 id="board">Board</h2>
+      <p>This mirrors the AI Explorations and Projects board in Asana. Anyone can read the snapshot. Connect your Asana account to open a task or add an idea, without leaving Labs.</p>
+      <div id="registry-board" class="reg"></div>
+      <h2 id="how">How it works</h2>
+      <div class="box">
+        <div class="step"><i>1</i><div><b>Read the snapshot</b><p>The board you see is a saved copy, refreshed by the team as projects move.</p></div></div>
+        <div class="step"><i>2</i><div><b>Connect Asana</b><p>Click a task or Add task and sign in with Asana in a small window. You stay on this page.</p></div></div>
+        <div class="step"><i>3</i><div><b>See live data</b><p>Asana decides what you can see. Members of the board get live tasks and can add ideas straight into the Sandbox.</p></div></div>
+      </div>
     </section>
 
     <section class="page" data-id="claude" data-group="Get started" data-title="Using Claude with Uplight" data-desc="How to put Uplight skills and brand rules to work in Claude so output stays consistent.">
@@ -297,6 +307,7 @@
   </article></main>
   <aside class="toc" id="toc" aria-label="On this page"></aside>
 </div>
+<script src="/registry-data.js"></script>
 <script src="/components.js"></script>
 <script src="/components-micro.js"></script>
 <script src="/components-interface.js"></script>
@@ -304,6 +315,7 @@
 <script src="/components-more.js"></script>
 <script src="/components-scenes.js"></script>
 <script src="/app.js"></script>
+<script src="/registry.js"></script>
 <script src="/uplight-dot-com/page.js"></script>
 </body>
 </html>

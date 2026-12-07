@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>Connecting Asana</title>
+<body style="font:15px system-ui;padding:24px;color:#555">Connecting to Asana…
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (window.opener) window.opener.postMessage({ type: 'asana-oauth', code: q.get('code'), state: q.get('state'), error: q.get('error') }, location.origin);
+  window.close();
+})();
+</script>

@@ -17,3 +17,14 @@ Import the repo in Vercel as a static site: Framework Preset **Other**, no build
 ## Add a page
 
 Add a `<section class="page" data-id data-group data-title data-desc>` in `index.html`. Add `data-soon` for an empty placeholder or `data-tag="New"` for a badge. To add a component, add an entry (with `group`, `title`, `desc`, `html`, `css`, `init`) to one of the `components-*.js` files. Its page and sidebar item are generated automatically.
+
+## AI Registry (Asana)
+
+`registry-data.js` holds a snapshot of the Asana board. To refresh it, give Claude a new screenshot of the board.
+Signed-in Asana users see live data. This needs:
+
+1. An app at https://app.asana.com/0/my-apps with the redirect URL `https://<your-site>/asana-callback.html`.
+2. Two Vercel environment variables: `ASANA_CLIENT_ID` and `ASANA_CLIENT_SECRET`. Redeploy after adding them.
+
+`api/asana-token.js` swaps the sign-in code for a token (the secret never reaches the browser) and `api/asana-api.js`
+passes only the registry's calls through to Asana with the person's own token, so Asana's permissions decide what they see.
