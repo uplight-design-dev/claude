@@ -10,7 +10,6 @@
   function auth() { try { return JSON.parse(store('reg-auth') || 'null'); } catch (e) { return null; } }
   function initials(n) { return n.split(/\s+/).map(function (w) { return w[0]; }).slice(0, 2).join('').toUpperCase(); }
   function avatar(n, i) { return '<span class="reg-av" title="' + esc(n) + '" style="background:' + COLORS[(n.length + i) % COLORS.length] + '">' + esc(initials(n)) + '</span>'; }
-  var ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7.5l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z"/></svg>';
   var CARET = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   var CHECK = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   var open = {};
@@ -19,7 +18,7 @@
   function render() {
     var a = auth();
     root.innerHTML =
-      '<div class="reg-head"><span class="reg-ico">' + ICON + '</span><h3>' + esc(R.name) + '</h3>' +
+      '<div class="reg-head"><span class="reg-ico">' + ASANA + '</span><h3>' + esc(R.name) + '</h3>' +
       '<span class="reg-status">' + (live ? '<i class="reg-dot"></i>Live from Asana' : 'Snapshot, ' + esc(R.asOf)) + '</span></div>' +
       '<div class="reg-bar"><button type="button" class="ctl reg-add">+ Add task</button><span class="reg-note">' + esc(note) + '</span>' +
       (a ? '<span class="reg-who">' + esc(a.name || 'Connected') + '</span><button type="button" class="ctl sm reg-out">Disconnect</button>'
@@ -83,17 +82,14 @@
     card.style.setProperty('--x', (e.clientX - r.left) + 'px'); card.style.setProperty('--y', (e.clientY - r.top) + 'px');
   });
   var SPARK = '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 2.5c.5 4.6 2.9 7 7.5 7.5-4.6.5-7 2.9-7.5 7.5-.5-4.6-2.9-7-7.5-7.5 4.6-.5 7-2.9 7.5-7.5z"/><circle cx="19" cy="19" r="2.1"/></svg>';
-  var BOARD = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="1.6"/><path d="M11 7h8"/><circle cx="6" cy="12" r="1.6"/><path d="M11 12h8"/><circle cx="6" cy="17" r="1.6"/><path d="M11 17h5"/></svg>';
   var TICK = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   var LOCK = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
   var ARROW = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  /* Drop the official Asana icon at /assets/asana-icon.svg and it replaces the generic board tile. */
-  var asanaImg = '';
-  (function () { var im = new Image(); im.onload = function () { asanaImg = '<img src="/assets/asana-icon.svg" alt="" width="30" height="30">'; }; im.src = '/assets/asana-icon.svg'; })();
+  var ASANA = '<img src="/assets/asana-icon.png" alt="" width="44" height="44">';
   function illustration() {
     return '<div class="reg-ill" aria-hidden="true"><span class="reg-tile t1">' + SPARK + '</span>' +
       '<span class="reg-link"><i></i><i></i><i></i><b>' + TICK + '</b></span>' +
-      '<span class="reg-tile t2">' + (asanaImg || BOARD) + '</span></div>';
+      '<span class="reg-tile t2">' + ASANA + '</span></div>';
   }
 
   /* ---------- sign in ---------- */

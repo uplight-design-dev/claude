@@ -180,7 +180,7 @@ p code,.step code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-s
 /* AI Registry board */
 .reg{margin:20px 0 8px}
 .reg-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.reg-ico{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#0047ff;color:#fff}
+.reg-ico{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#fff;border:1px solid var(--border);overflow:hidden}.reg-ico img{width:28px;height:28px;display:block}
 .reg-head h3{margin:0;font-size:20px;font-weight:600;letter-spacing:-.01em}
 .reg-status{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);padding:3px 9px;border:1px solid var(--border);border-radius:999px}
 .reg-dot{width:7px;height:7px;border-radius:50%;background:#00e297}
@@ -251,7 +251,7 @@ p code,.step code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-s
   -webkit-mask-image:radial-gradient(ellipse 80% 90% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 80% 90% at 50% 50%,#000 55%,transparent 100%)}
 .reg-tile{display:grid;place-items:center;width:64px;height:64px;border-radius:18px;flex:none;animation:reg-bob 3.4s ease-in-out infinite}
 .reg-tile.t1{background:linear-gradient(140deg,#0047ff,#00e297);color:#fff;box-shadow:0 14px 28px -10px rgba(0,71,255,.65),0 1px 0 rgba(255,255,255,.35) inset}
-.reg-tile.t2{background:var(--bg);color:var(--text);border:1px solid var(--borderStrong);box-shadow:0 14px 28px -12px rgba(0,0,0,.35);animation-delay:-1.7s}
+.reg-tile.t2{background:#fff;color:#0d0d12;border:1px solid var(--borderStrong);box-shadow:0 14px 28px -12px rgba(0,0,0,.35);animation-delay:-1.7s}
 .reg-tile img{display:block}
 @keyframes reg-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .reg-link{position:relative;width:96px;height:2px;margin:0 6px;border-radius:2px;
