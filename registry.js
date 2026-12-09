@@ -124,12 +124,12 @@
   }
   card.addEventListener('click', function (e) { if (e.target.closest('.reg-go')) connect(); });
   function rand() { var a = new Uint8Array(16); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (b) { return b.toString(16).padStart(2, '0'); }).join(''); }
-  /* Must match the scopes ticked on the Asana app's OAuth page. */
+  /* Must match the scopes ticked on the Asana app's OAuth page. Set ASANA_SCOPES in Vercel to override (use "default" for an app with Full permissions). */
   var SCOPES = 'projects:read tasks:read tasks:write users:read custom_fields:read';
   function connect() {
     getCfg().then(function (c) {
       var state = rand(), redirect = location.origin + '/asana-callback.html';
-      var url = 'https://app.asana.com/-/oauth_authorize?' + new URLSearchParams({ client_id: c.clientId, redirect_uri: redirect, response_type: 'code', state: state, scope: SCOPES });
+      var url = 'https://app.asana.com/-/oauth_authorize?' + new URLSearchParams({ client_id: c.clientId, redirect_uri: redirect, response_type: 'code', state: state, scope: c.scope || SCOPES });
       var w = window.open(url, 'asana-connect', 'width=520,height=720');
       if (!w) return showConnect('Your browser blocked the sign-in window. Allow pop-ups for this site and try again.');
       showWaiting();
