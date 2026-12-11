@@ -185,10 +185,13 @@ Object.assign(window.ULComponents, {
 },
 
 'ucc-register': {
-  group: 'Blocks', title: 'UCC Register Now', wide: true, flush: true, replay: true,
+  group: 'Blocks', title: 'UCC Register Now', wide: true, replay: true,
   desc: 'A UCC early-registration block: frosted-glass blur-in, a glowing gradient button, a badge that follows the mouse, and a lava-lamp background.',
   usage: 'Scroll it into view to see the glass blur-in, or press Replay. Hover the Register Now button for the white state and stronger glow, and move the mouse across the block to tilt the badge. It is built at 1440 px wide and scales down fluidly, so it is a desktop block. Set the link on the button, and remove the demo click handler in the script.',
-  html: `<section class="ul-reg">
+  html: `<div class="ul-browser ul-reg-frame">
+  <div class="ul-browser-bar"><i></i><i></i><i></i><span>ucc.uplight.com</span></div>
+  <div class="ul-browser-body">
+<section class="ul-reg">
   <div class="ul-reg-stage">
 
     <div class="ul-reg-lava" aria-hidden="true">
@@ -229,8 +232,14 @@ Object.assign(window.ULComponents, {
     </div>
 
   </div>
-</section>`,
-  css: `@property --ul-ang{syntax:"<angle>";inherits:false;initial-value:0deg;}
+</section>
+  </div>
+</div>`,
+  css: `/* Browser Window frame (same as the Browser Window component), body made edge to edge */
+.ul-reg-frame .ul-browser-body{display:block;min-height:0;padding:0;background:none}
+.ul-reg-frame .ul-reg{border-radius:0}
+
+@property --ul-ang{syntax:"<angle>";inherits:false;initial-value:0deg;}
 
 .ul-reg{
   container-type:inline-size;
