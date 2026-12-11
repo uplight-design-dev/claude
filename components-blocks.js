@@ -375,8 +375,10 @@ Object.assign(window.ULComponents, {
   transform:translate3d(var(--tx,0),var(--ty,0),0) rotateZ(var(--rz,0deg)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
   will-change:transform;
 }
-.ul-reg-glare{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:.85;
-  background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.95),rgba(255,255,255,0) 55%);
+.ul-reg-glare{position:absolute;inset:0;pointer-events:none;mix-blend-mode:normal;opacity:var(--so,.5);
+  background:
+    radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.8),rgba(255,255,255,0) 46%),
+    linear-gradient(112deg,transparent calc(var(--sx,50%) - 20%),rgba(120,200,255,.5) calc(var(--sx,50%) - 8%),rgba(255,255,255,1) var(--sx,50%),rgba(255,160,235,.5) calc(var(--sx,50%) + 8%),transparent calc(var(--sx,50%) + 20%));
   -webkit-mask:url(/assets/ucc-register-badge.webp) center/100% 100% no-repeat;mask:url(/assets/ucc-register-badge.webp) center/100% 100% no-repeat}
 .ul-reg-img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;
   filter:drop-shadow(0 calc(26*var(--ul-u)) calc(34*var(--ul-u)) rgba(0,0,0,.55))}
@@ -491,6 +493,8 @@ Object.assign(window.ULComponents, {
       tilt.style.setProperty('--ty', (P.ty * u).toFixed(1) + 'px');
       tilt.style.setProperty('--gx', (50 + P.ry * 2.2) + '%');
       tilt.style.setProperty('--gy', (30 - P.rx * 2.6) + '%');
+      tilt.style.setProperty('--sx', (50 + P.ry * 1.7 - P.rx * 0.8 + P.rz * 1.0).toFixed(1) + '%');            // shine band sweeps across as it turns
+      tilt.style.setProperty('--so', Math.min(1, 0.4 + (Math.abs(V.ry) + Math.abs(V.rx) + Math.abs(V.rz)) * 0.012 + (Math.abs(P.ry) + Math.abs(P.rx)) * 0.015).toFixed(2));
       if (busy) raf = requestAnimationFrame(step);
     }
     function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } }
