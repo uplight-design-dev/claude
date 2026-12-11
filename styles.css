@@ -231,8 +231,8 @@ p code,.step code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-s
 .reg-card.in:not(.swap)>*:not(.reg-x){animation:reg-rise .5s var(--ease) both}
 .reg-card.in:not(.swap)>*:nth-child(3){animation-delay:.07s}.reg-card.in:not(.swap)>*:nth-child(4){animation-delay:.14s}.reg-card.in:not(.swap)>*:nth-child(5){animation-delay:.2s}.reg-card.in:not(.swap)>*:nth-child(6){animation-delay:.26s}
 @keyframes reg-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.reg-card h4{margin:0 0 8px;font-size:21px;font-weight:600;letter-spacing:-.02em;text-align:center}
-.reg-card p{margin:0 0 14px;font-size:15px;line-height:1.6;color:var(--muted);text-align:center}
+.reg-card:not(.fv) h4{margin:0 0 8px;font-size:21px;font-weight:600;letter-spacing:-.02em;text-align:center}
+.reg-card:not(.fv) p{margin:0 0 14px;font-size:15px;line-height:1.6;color:var(--muted);text-align:center}
 .reg-card .reg-fine{display:flex;align-items:flex-start;gap:7px;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--border);font-size:12.5px;line-height:1.5;text-align:left}
 .reg-fine svg{flex:none;margin-top:2px}
 .reg-x{position:absolute!important;top:12px;right:12px;z-index:2;width:30px;height:30px;border:0;border-radius:999px;background:none;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;transition:background .15s,color .15s}
@@ -286,3 +286,11 @@ p code,.step code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-s
 .reg-card.is-plain h4,.reg-card.is-plain p{text-align:left}.reg-card.is-plain h4{margin-right:30px}
 .reg-modal .reg-act .ctl,.reg-modal .reg-act .go{border-radius:999px}
 @media(max-width:480px){.reg-card{padding:30px 28px 24px}}
+
+/* full size view of a block (see openFull in app.js) */
+.reg-card.fv{max-width:none;width:min(1440px,100%,calc((100vh - 32px)*1.474));max-height:none;padding:0;overflow:hidden;background:#000;border-color:rgba(255,255,255,.14)}
+.reg-card.fv::before,.reg-card.fv::after{display:none}
+.reg-card.fv>*{animation:none!important}
+.reg-card.fv .reg-x{z-index:5;color:#fff;background:rgba(255,255,255,.14)}
+.reg-card.fv .reg-x:hover{background:rgba(255,255,255,.26);color:#fff}
+.fv-stage{display:block}

@@ -185,11 +185,11 @@ Object.assign(window.ULComponents, {
 },
 
 'ucc-register': {
-  group: 'Blocks', title: 'UCC Register Now', wide: true, replay: true,
+  group: 'Blocks', title: 'UCC Register Now', wide: true,
   desc: 'A UCC early-registration block: frosted-glass blur-in, a glowing gradient button, a badge that follows the mouse, and a lava-lamp background.',
   usage: 'Scroll it into view to see the glass blur-in, or press Replay. Hover the Register Now button for the white state and stronger glow, and move the mouse across the block to tilt the badge. It is built at 1440 px wide and scales down fluidly, so it is a desktop block. Set the link on the button, and remove the demo click handler in the script.',
   html: `<div class="ul-browser ul-reg-frame">
-  <div class="ul-browser-bar"><i></i><i></i><i></i><span>ucc.uplight.com</span></div>
+  <div class="ul-browser-bar"><i></i><i></i><i></i><button type="button" class="ul-reg-bbtn ul-reg-refresh" aria-label="Reload preview" title="Reload"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 8A5.2 5.2 0 1 1 11.6 4.3"/><path d="M13.4 2.2v3.2h-3.2"/></svg></button><span>ucc.uplight.com</span><button type="button" class="ul-reg-bbtn" data-fullview aria-label="View full size" title="View full size"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg></button></div>
   <div class="ul-browser-body">
 <section class="ul-reg">
   <div class="ul-reg-stage">
@@ -227,7 +227,7 @@ Object.assign(window.ULComponents, {
 
     <div class="ul-reg-badge" aria-hidden="true">
       <div class="ul-reg-float"><div class="ul-reg-tilt">
-        <img class="ul-reg-img" src="/assets/ucc-register-badge.webp" alt="" width="366" height="490">
+        <img class="ul-reg-img" src="/assets/ucc-register-badge.webp" alt="" width="366" height="490"><span class="ul-reg-glare"></span>
       </div></div>
     </div>
 
@@ -238,6 +238,13 @@ Object.assign(window.ULComponents, {
   css: `/* Browser Window frame (same as the Browser Window component), body made edge to edge */
 .ul-reg-frame .ul-browser-body{display:block;min-height:0;padding:0;background:none}
 .ul-reg-frame .ul-reg{border-radius:0}
+.ul-reg-bbtn{display:grid;place-items:center;flex:none;width:26px;height:26px;border:0;border-radius:7px;background:none;color:var(--muted);cursor:pointer;
+  transition:background .15s,color .15s,transform .12s cubic-bezier(.23,1,.32,1)}
+.ul-reg-bbtn:hover{background:var(--border);color:var(--text)}.ul-reg-bbtn:active{transform:scale(.92)}
+.ul-reg-bbtn svg{transition:transform .6s cubic-bezier(.23,1,.32,1)}
+.ul-reg-refresh.spin svg{transform:rotate(360deg)}
+.ul-reg-refresh{margin-left:6px}
+.fv .ul-reg-frame{border:0;border-radius:0}.fv .ul-reg-frame .ul-browser-bar{display:none}
 
 @property --ul-ang{syntax:"<angle>";inherits:false;initial-value:0deg;}
 
@@ -250,6 +257,7 @@ Object.assign(window.ULComponents, {
   overflow:hidden;
   background:#000;
   font-family:"MarkOT",system-ui,sans-serif;
+  text-align:left;
   color:#fff;
   isolation:isolate;
 }
@@ -261,8 +269,8 @@ Object.assign(window.ULComponents, {
 .ul-reg p{color:inherit}
 
 
-.ul-reg-lava{position:absolute;inset:0;z-index:0;overflow:hidden;opacity:var(--lava-opacity,.6)}
-.ul-reg-lavag{position:absolute;inset:0;filter:blur(calc(46*var(--ul-u)))}
+.ul-reg-lava{position:absolute;inset:0;z-index:0;overflow:hidden;opacity:var(--lava-opacity,.42)}
+.ul-reg-lavag{position:absolute;inset:0;filter:blur(calc(100*var(--ul-u)))}
 .ul-reg-blob{
   position:absolute;
   width:calc(var(--w)*var(--ul-u));height:calc(var(--h)*var(--ul-u));
@@ -359,13 +367,17 @@ Object.assign(window.ULComponents, {
 .ul-reg-btn:focus-visible{outline:2px solid #fff;outline-offset:4px}
 
 
-.ul-reg-badge{left:calc(731*var(--ul-u));top:calc(381*var(--ul-u));width:calc(366*var(--ul-u));height:calc(490*var(--ul-u));perspective:calc(1100*var(--ul-u))}
+.ul-reg-badge{left:calc(731*var(--ul-u));top:calc(381*var(--ul-u));width:calc(366*var(--ul-u));height:calc(490*var(--ul-u));perspective:calc(1000*var(--ul-u))}
 .ul-reg-float{width:100%;height:100%;animation:ulRegFloat 9s ease-in-out infinite alternate}
 .ul-reg-tilt{
   width:100%;height:100%;transform-style:preserve-3d;
-  transform:translate3d(var(--tx,0),var(--ty,0),0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transform-origin:50% 9%;   /* swings from the lanyard clip */
+  transform:translate3d(var(--tx,0),var(--ty,0),0) rotateZ(var(--rz,0deg)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
   will-change:transform;
 }
+.ul-reg-glare{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:.85;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.95),rgba(255,255,255,0) 55%);
+  -webkit-mask:url(/assets/ucc-register-badge.webp) center/100% 100% no-repeat;mask:url(/assets/ucc-register-badge.webp) center/100% 100% no-repeat}
 .ul-reg-img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;
   filter:drop-shadow(0 calc(26*var(--ul-u)) calc(34*var(--ul-u)) rgba(0,0,0,.55))}
 @keyframes ulRegFloat{from{transform:translateY(calc(-4*var(--ul-u))) rotate(-.4deg)}to{transform:translateY(calc(6*var(--ul-u))) rotate(.5deg)}}
@@ -420,43 +432,84 @@ Object.assign(window.ULComponents, {
   .ul-reg-veil{display:none}
 }`,
   init: function uccRegister(root) {
-    var sec = root.querySelector('.ul-reg'), tilt = root.querySelector('.ul-reg-tilt'), stage = root.querySelector('.ul-reg-stage');
+    var sec = root.querySelector('.ul-reg'), badge = root.querySelector('.ul-reg-badge'), tilt = root.querySelector('.ul-reg-tilt');
+    var stage = root.querySelector('.ul-reg-stage'), img = root.querySelector('.ul-reg-img'), refresh = root.querySelector('.ul-reg-refresh');
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var cur = { rx: 0, ry: 0, tx: 0, ty: 0 }, tgt = { rx: 0, ry: 0, tx: 0, ty: 0 };
-    var EASE = 0.055, visible = false, raf = 0, seen = false;   // EASE: lower = slower, dreamier
-    root.querySelector('.ul-reg-btn').addEventListener('click', function (e) { e.preventDefault(); });  // demo only: remove in production
+    var visible = false, seen = false, raf = 0, last = 0, runId = 0;
+
+    /* Hold everything hidden behind the frosted veil until fonts and the badge image are ready, then play. */
     sec.classList.add('is-armed');
+    function ready() {
+      var f = ['400 16px MarkOT', '500 16px MarkOT', '700 16px MarkOT'].map(function (x) { return document.fonts.load(x); });
+      var i = img.decode ? img.decode().catch(function () {}) : Promise.resolve();
+      return Promise.all(f.concat([i, document.fonts.ready])).catch(function () {});
+    }
+    function play() {
+      var id = ++runId;
+      ready().then(function () {
+        requestAnimationFrame(function () { requestAnimationFrame(function () {
+          if (id === runId && sec.isConnected) sec.classList.add('is-in');
+        }); });
+      });
+    }
     var io = new IntersectionObserver(function (entries) {
       if (!sec.isConnected) { io.disconnect(); return; }
       entries.forEach(function (e) {
         visible = e.isIntersecting;
-        if (visible && !seen) { seen = true; sec.classList.add('is-in'); }
+        if (visible && !seen) { seen = true; play(); }
       });
     }, { threshold: 0.25 });
     io.observe(sec);
-    function loop() {
+
+    /* Reload icon in the address bar: play the entrance again. */
+    if (refresh) refresh.addEventListener('click', function () {
+      refresh.classList.remove('spin'); void refresh.offsetWidth; refresh.classList.add('spin');
+      runId++; sec.classList.remove('is-in'); void sec.offsetWidth; play();
+    });
+    var demo = root.querySelector('.ul-reg-bbtn[data-fullview]');
+    if (demo) demo.addEventListener('click', function (e) { e.preventDefault(); });
+    root.querySelector('.ul-reg-btn').addEventListener('click', function (e) { e.preventDefault(); });  // demo only: remove in production
+
+    /* Badge: a spring that swings from the lanyard clip and turns to face the pointer. */
+    var P = { rx: 0, ry: 0, rz: 0, tx: 0, ty: 0 }, V = { rx: 0, ry: 0, rz: 0, tx: 0, ty: 0 }, T = { rx: 0, ry: 0, rz: 0, tx: 0, ty: 0 };
+    var K = 46, C = 6.5;                       // stiffness and damping: lower damping = more swing
+    var px = 0, py = 0;
+    function step(now) {
       raf = 0;
       if (!sec.isConnected || !visible) return;
-      var u = stage.getBoundingClientRect().width / 1440, moving = false;
-      for (var k in cur) { cur[k] += (tgt[k] - cur[k]) * EASE; if (Math.abs(tgt[k] - cur[k]) > 0.01) moving = true; }
-      tilt.style.setProperty('--rx', cur.rx.toFixed(3) + 'deg');
-      tilt.style.setProperty('--ry', cur.ry.toFixed(3) + 'deg');
-      tilt.style.setProperty('--tx', (cur.tx * u).toFixed(2) + 'px');
-      tilt.style.setProperty('--ty', (cur.ty * u).toFixed(2) + 'px');
-      if (moving) raf = requestAnimationFrame(loop);
+      var dt = Math.min(0.034, (now - last) / 1000 || 0.016); last = now;
+      var u = stage.getBoundingClientRect().width / 1440, busy = false;
+      for (var k in P) {
+        V[k] += (K * (T[k] - P[k]) - C * V[k]) * dt;
+        P[k] += V[k] * dt;
+        if (Math.abs(V[k]) > 0.02 || Math.abs(T[k] - P[k]) > 0.02) busy = true;
+      }
+      tilt.style.setProperty('--rx', P.rx.toFixed(2) + 'deg');
+      tilt.style.setProperty('--ry', P.ry.toFixed(2) + 'deg');
+      tilt.style.setProperty('--rz', P.rz.toFixed(2) + 'deg');
+      tilt.style.setProperty('--tx', (P.tx * u).toFixed(1) + 'px');
+      tilt.style.setProperty('--ty', (P.ty * u).toFixed(1) + 'px');
+      tilt.style.setProperty('--gx', (50 + P.ry * 2.2) + '%');
+      tilt.style.setProperty('--gy', (30 - P.rx * 2.6) + '%');
+      if (busy) raf = requestAnimationFrame(step);
     }
-    function kick() { if (!raf) raf = requestAnimationFrame(loop); }
+    function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } }
     if (reduce) return;
     sec.addEventListener('pointermove', function (e) {
       if (e.pointerType === 'touch') return;
-      var r = sec.getBoundingClientRect();
-      var nx = ((e.clientX - r.left) / r.width) * 2 - 1, ny = ((e.clientY - r.top) / r.height) * 2 - 1;
-      tgt.ry = nx * 11; tgt.rx = -ny * 8; tgt.tx = nx * 16; tgt.ty = ny * 11;   // degrees / design px
+      var r = sec.getBoundingClientRect(), b = badge.getBoundingClientRect();
+      var nx = Math.max(-1, Math.min(1, (e.clientX - (b.left + b.width / 2)) / (r.width * 0.5)));    // pointer relative to the badge
+      var ny = Math.max(-1, Math.min(1, (e.clientY - (b.top + b.height / 2)) / (r.height * 0.5)));
+      T.ry = nx * 26; T.rx = -ny * 18; T.rz = nx * 4; T.tx = nx * 14; T.ty = ny * 6;                // degrees and design px
+      V.rz += Math.max(-40, Math.min(40, (e.clientX - px) * 0.9)) * (px ? 1 : 0);                   // swing from pointer speed
+      V.ry += Math.max(-30, Math.min(30, (e.clientX - px) * 0.5)) * (px ? 1 : 0);
+      V.rx += Math.max(-30, Math.min(30, (e.clientY - py) * -0.5)) * (px ? 1 : 0);
+      px = e.clientX; py = e.clientY;
       kick();
     });
-    sec.addEventListener('pointerleave', function () { tgt.rx = tgt.ry = tgt.tx = tgt.ty = 0; kick(); });
+    sec.addEventListener('pointerleave', function () { T.rx = T.ry = T.rz = T.tx = T.ty = 0; px = py = 0; kick(); });
   },
-  vars: [['--lava-opacity', 'Strength of the lava-lamp background (default .6)'], ['--hl-size', 'Headline size at 1440 px wide (default 109.5)'], ['.ul-reg-blob', 'Each blurred blob: size, position, colour and speed are set in its style'], ['EASE', 'How slowly the badge follows the mouse (lower is slower)'], ['.ul-reg-glow', 'The gradient glow behind the button'], ['.ul-reg-img', 'The badge image, assets/ucc-register-badge.webp']]
+  vars: [['--lava-opacity', 'Strength of the lava-lamp background (default .42)'], ['--hl-size', 'Headline size at 1440 px wide (default 109.5)'], ['.ul-reg-blob', 'Each blurred blob: size, position, colour and speed are set in its style'], ['EASE', 'How slowly the badge follows the mouse (lower is slower)'], ['.ul-reg-glow', 'The gradient glow behind the button'], ['.ul-reg-img', 'The badge image, assets/ucc-register-badge.webp']]
 },
 
 });

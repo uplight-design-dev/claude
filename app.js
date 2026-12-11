@@ -60,7 +60,32 @@
     st.innerHTML = c.html;
     if (c.init) c.init(st);
   }
+  /* Full size view: a component with a [data-fullview] button opens its block at full width in an overlay. */
+  var fv, fvStage, fvCard, fvTimer = 0;
+  function closeFull() {
+    if (!fv || fv.hidden) return;
+    fv.classList.remove('in'); fvCard.classList.remove('in');
+    fvTimer = setTimeout(function () { fv.hidden = true; fvStage.innerHTML = ''; }, 220);   // emptying it ends the block's loops
+  }
+  function openFull(p) {
+    var c = C[p.comp];
+    if (!fv) {
+      fv = document.createElement('div'); fv.className = 'reg-modal'; fv.hidden = true;
+      fv.innerHTML = '<div class="reg-card fv" role="dialog" aria-modal="true" aria-label="Full size view"><button type="button" class="reg-x" aria-label="Close">&times;</button><div class="fv-stage"></div></div>';
+      document.body.appendChild(fv);
+      fvCard = fv.firstChild; fvStage = fvCard.lastChild;
+      fv.addEventListener('click', function (e) { if (e.target === fv || e.target.closest('.reg-x')) closeFull(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeFull(); });
+    }
+    clearTimeout(fvTimer);
+    fvStage.innerHTML = '';
+    fv.hidden = false; void fv.offsetWidth;
+    requestAnimationFrame(function () { fv.classList.add('in'); fvCard.classList.add('in'); });
+    fvTimer = setTimeout(function () { fvStage.innerHTML = c.html; if (c.init) c.init(fvStage); }, 360);   // mount once the overlay has settled
+  }
   document.addEventListener('click', function (e) {
+    var fb = e.target.closest('[data-fullview]');
+    if (fb && !fb.closest('.reg-card')) { var pgf = fb.closest('.page'); var pf = pages.filter(function (x) { return x.el === pgf; })[0]; if (pf) openFull(pf); return; }
     var rp = e.target.closest('.replay');
     if (rp) { var pg = rp.closest('.page'); mount(pages.filter(function (x) { return x.el === pg; })[0]); return; }
     var tab = e.target.closest('.tabs button');
