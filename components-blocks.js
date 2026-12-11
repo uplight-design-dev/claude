@@ -371,7 +371,7 @@ Object.assign(window.ULComponents, {
 .ul-reg-float{width:100%;height:100%;animation:ulRegFloat 9s ease-in-out infinite alternate}
 .ul-reg-tilt{
   width:100%;height:100%;transform-style:preserve-3d;
-  transform-origin:50% 9%;   /* swings from the lanyard clip */
+  transform-origin:50% 50%;   /* turns around the middle of the badge */
   transform:translate3d(var(--tx,0),var(--ty,0),0) rotateZ(var(--rz,0deg)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
   will-change:transform;
 }
@@ -470,7 +470,7 @@ Object.assign(window.ULComponents, {
     if (demo) demo.addEventListener('click', function (e) { e.preventDefault(); });
     root.querySelector('.ul-reg-btn').addEventListener('click', function (e) { e.preventDefault(); });  // demo only: remove in production
 
-    /* Badge: a spring that swings from the lanyard clip and turns to face the pointer. */
+    /* Badge: a spring that turns around its middle to face the pointer. */
     var P = { rx: 0, ry: 0, rz: 0, tx: 0, ty: 0 }, V = { rx: 0, ry: 0, rz: 0, tx: 0, ty: 0 }, T = { rx: 0, ry: 0, rz: 0, tx: 0, ty: 0 };
     var K = 46, C = 6.5;                       // stiffness and damping: lower damping = more swing
     var px = 0, py = 0;
