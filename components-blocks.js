@@ -182,6 +182,272 @@ Object.assign(window.ULComponents, {
     update();
   },
   vars: [['data-i', 'Index linking a step to its card'], ['.ul-feat-scroll height', 'Height of the scrolling area'], ['.ul-feat-frame', 'The pinned panel background'], ['min-height: 360px', 'Space each step occupies while scrolling']]
+},
+
+'ucc-register': {
+  group: 'Blocks', title: 'UCC Register Now', wide: true, flush: true, replay: true,
+  desc: 'A UCC early-registration block: frosted-glass blur-in, a glowing gradient button, a badge that follows the mouse, and a lava-lamp background.',
+  usage: 'Scroll it into view to see the glass blur-in, or press Replay. Hover the Register Now button for the white state and stronger glow, and move the mouse across the block to tilt the badge. It is built at 1440 px wide and scales down fluidly, so it is a desktop block. Set the link on the button, and remove the demo click handler in the script.',
+  html: `<section class="ul-reg">
+  <div class="ul-reg-stage">
+
+    <div class="ul-reg-lava" aria-hidden="true">
+      <div class="ul-reg-lavag"><span class="ul-reg-blob" style="--w:760;--h:700;--x:880;--y:-120;--c:rgba(0,71,255,.42);--d:24s;--d2:40s;--dx:-140;--dy:120"></span>
+        <span class="ul-reg-blob" style="--w:520;--h:560;--x:1040;--y:420;--c:rgba(0,15,159,.85);--d:30s;--d2:34s;--dx:-120;--dy:-90;--delay:-8s"></span>
+        <span class="ul-reg-blob" style="--w:300;--h:300;--x:760;--y:140;--c:rgba(255,255,255,.07);--d:21s;--d2:29s;--dx:150;--dy:110;--delay:-5s"></span>
+      </div>
+      <div class="ul-reg-lavag"><span class="ul-reg-blob" style="--w:700;--h:640;--x:-180;--y:420;--c:rgba(0,15,159,.9);--d:28s;--d2:44s;--dx:160;--dy:-110;--delay:-12s"></span>
+        <span class="ul-reg-blob" style="--w:460;--h:480;--x:140;--y:620;--c:rgba(0,71,255,.30);--d:26s;--d2:36s;--dx:130;--dy:90;--delay:-3s"></span>
+        <span class="ul-reg-blob" style="--w:260;--h:260;--x:420;--y:760;--c:rgba(255,255,255,.05);--d:19s;--d2:31s;--dx:-110;--dy:-100;--delay:-15s"></span>
+      </div>
+    </div>
+
+    <div class="ul-reg-veil" aria-hidden="true"></div>
+
+    <p class="ul-reg-eyebrow">Something new this year...</p>
+
+    <div class="ul-reg-headline" role="heading" aria-level="3">
+      <span class="ul-reg-line ul-reg-line1">Be the first</span>
+      <span class="ul-reg-line ul-reg-line2">Get the bling</span>
+    </div>
+
+    <div class="ul-reg-copy">
+      <p class="ul-reg-ctitle">Early registration</p>
+      <p class="ul-reg-cbody">A little extra shine for the early birds.<br>Be one of the first 10 people to register for UCC and we’ll have a limited-edition iridescent pin waiting for you at check-in.</p>
+    </div>
+
+    <div class="ul-reg-cta">
+      <span class="ul-reg-bloom" aria-hidden="true"></span>
+      <span class="ul-reg-glow" aria-hidden="true"></span>
+      <a class="ul-reg-btn" href="#register"><span class="ul-reg-label">Register Now</span></a>
+    </div>
+
+    <div class="ul-reg-badge" aria-hidden="true">
+      <div class="ul-reg-float"><div class="ul-reg-tilt">
+        <img class="ul-reg-img" src="/assets/ucc-register-badge.webp" alt="" width="366" height="490">
+      </div></div>
+    </div>
+
+  </div>
+</section>`,
+  css: `@property --ul-ang{syntax:"<angle>";inherits:false;initial-value:0deg;}
+
+.ul-reg{
+  container-type:inline-size;
+  position:relative;
+  width:100%;
+  aspect-ratio:1440/977;
+  border-radius:20px;
+  overflow:hidden;
+  background:#000;
+  font-family:"MarkOT",system-ui,sans-serif;
+  color:#fff;
+  isolation:isolate;
 }
+.ul-reg-stage{
+  --ul-u:calc(100cqw / 1440);            
+  position:absolute;inset:0;
+}
+.ul-reg *{box-sizing:border-box;margin:0}
+.ul-reg p{color:inherit}
+
+
+.ul-reg-lava{position:absolute;inset:0;z-index:0;overflow:hidden;opacity:var(--lava-opacity,.6)}
+.ul-reg-lavag{position:absolute;inset:0;filter:blur(calc(46*var(--ul-u)))}
+.ul-reg-blob{
+  position:absolute;
+  width:calc(var(--w)*var(--ul-u));height:calc(var(--h)*var(--ul-u));
+  left:calc(var(--x)*var(--ul-u));top:calc(var(--y)*var(--ul-u));
+  background:var(--c);
+  mix-blend-mode:screen;
+  border-radius:30% 30% 30% 30% / 30% 30% 30% 30%;   
+  animation:
+    ulRegMorph var(--d,26s) ease-in-out infinite alternate,
+    ulRegDrift var(--d2,38s) ease-in-out infinite alternate;
+  animation-delay:var(--delay,0s);
+  will-change:transform,border-radius;
+}
+@keyframes ulRegMorph{
+  0%  {border-radius:30% 30% 30% 30% / 30% 30% 30% 30%}
+  25% {border-radius:62% 38% 55% 45% / 48% 62% 38% 52%}
+  50% {border-radius:45% 55% 38% 62% / 60% 40% 60% 40%}
+  75% {border-radius:34% 66% 62% 38% / 38% 56% 44% 62%}
+  100%{border-radius:50% 50% 50% 50% / 50% 50% 50% 50%}
+}
+@keyframes ulRegDrift{
+  0%  {transform:translate3d(0,0,0) rotate(0deg) scale(1)}
+  33% {transform:translate3d(calc(var(--dx)*var(--ul-u)),calc(var(--dy)*-0.6*var(--ul-u)),0) rotate(60deg) scale(1.12)}
+  66% {transform:translate3d(calc(var(--dx)*-0.5*var(--ul-u)),calc(var(--dy)*var(--ul-u)),0) rotate(130deg) scale(.92)}
+  100%{transform:translate3d(calc(var(--dx)*0.4*var(--ul-u)),calc(var(--dy)*-1*var(--ul-u)),0) rotate(200deg) scale(1.08)}
+}
+
+
+.ul-reg-veil{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  -webkit-backdrop-filter:blur(calc(38*var(--ul-u))) saturate(1.5);
+  backdrop-filter:blur(calc(38*var(--ul-u))) saturate(1.5);
+  background:
+    linear-gradient(115deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 45%,rgba(0,71,255,.10));
+  border-radius:inherit;
+}
+.ul-reg-veil::after{ 
+  content:"";position:absolute;inset:-20% auto -20% -40%;width:35%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);
+  transform:skewX(-14deg);filter:blur(calc(10*var(--ul-u)));opacity:0;
+}
+
+
+.ul-reg-eyebrow,.ul-reg-headline,.ul-reg-copy,.ul-reg-cta,.ul-reg-badge{position:absolute;z-index:2}
+
+.ul-reg-eyebrow{
+  left:calc(540*var(--ul-u));top:calc(158*var(--ul-u));
+  font-weight:500;font-size:calc(14*var(--ul-u));line-height:1.3;
+  letter-spacing:calc(5.6*var(--ul-u));text-transform:uppercase;white-space:nowrap;
+}
+
+.ul-reg-headline{
+  left:0;top:calc(242*var(--ul-u));
+  font-weight:700;text-transform:uppercase;
+  font-size:calc(var(--hl-size,109.5)*var(--ul-u));
+  line-height:calc(104*var(--ul-u));
+  letter-spacing:var(--hl-track,0);
+  white-space:nowrap;
+}
+.ul-reg-line{display:block;will-change:transform,filter,opacity}
+.ul-reg-line1{margin-left:calc(220*var(--ul-u))}
+.ul-reg-line2{margin-left:calc(367*var(--ul-u))}
+
+.ul-reg-copy{left:calc(367*var(--ul-u));top:calc(507*var(--ul-u));width:calc(392*var(--ul-u))}
+.ul-reg-ctitle{font-weight:700;font-size:calc(18*var(--ul-u));line-height:1.4}
+.ul-reg-cbody{margin-top:calc(14*var(--ul-u));font-weight:450;font-size:calc(16*var(--ul-u));line-height:1.4}
+
+
+.ul-reg-cta{left:calc(366*var(--ul-u));top:calc(665*var(--ul-u));width:calc(175.33*var(--ul-u));height:calc(57.76*var(--ul-u))}
+.ul-reg-btn{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  width:100%;height:100%;border-radius:99px;
+  background:#000;color:#fff;text-decoration:none;
+  font-weight:500;font-size:calc(18*var(--ul-u));line-height:calc(23*var(--ul-u));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);
+  transition:background-color .4s ease,color .4s ease,box-shadow .4s ease,transform .4s cubic-bezier(.2,.7,.2,1);
+  z-index:2;
+}
+.ul-reg-label{position:relative}
+.ul-reg-glow,.ul-reg-bloom{
+  position:absolute;border-radius:99px;pointer-events:none;z-index:1;
+  background:conic-gradient(from var(--ul-ang),
+    #0047ff 0%,#7c38ff 14%,#f828ff 26%,#7c85cb 40%,#00e297 54%,#0071e5 78%,#0047ff 100%);
+  animation:ulRegSpin 7s linear infinite;
+  transition:inset .5s cubic-bezier(.2,.7,.2,1),filter .5s ease,opacity .5s ease,transform .5s ease;
+}
+.ul-reg-glow{inset:calc(1*var(--ul-u)) calc(4*var(--ul-u)) calc(-2*var(--ul-u));filter:blur(calc(11.5*var(--ul-u)));opacity:.95}
+.ul-reg-bloom{inset:calc(-6*var(--ul-u));filter:blur(calc(34*var(--ul-u)));opacity:.0;z-index:0}
+@keyframes ulRegSpin{to{--ul-ang:360deg}}
+
+.ul-reg-btn:hover,.ul-reg-btn:focus-visible{background:#fff;color:#0047ff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9);transform:translateY(calc(-1*var(--ul-u)))}
+.ul-reg-cta:hover .ul-reg-glow,.ul-reg-cta:focus-within .ul-reg-glow{inset:calc(-7*var(--ul-u));filter:blur(calc(20*var(--ul-u)));opacity:1;animation-duration:3.2s}
+.ul-reg-cta:hover .ul-reg-bloom,.ul-reg-cta:focus-within .ul-reg-bloom{opacity:.65;inset:calc(-18*var(--ul-u))}
+.ul-reg-btn:focus-visible{outline:2px solid #fff;outline-offset:4px}
+
+
+.ul-reg-badge{left:calc(731*var(--ul-u));top:calc(381*var(--ul-u));width:calc(366*var(--ul-u));height:calc(490*var(--ul-u));perspective:calc(1100*var(--ul-u))}
+.ul-reg-float{width:100%;height:100%;animation:ulRegFloat 9s ease-in-out infinite alternate}
+.ul-reg-tilt{
+  width:100%;height:100%;transform-style:preserve-3d;
+  transform:translate3d(var(--tx,0),var(--ty,0),0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  will-change:transform;
+}
+.ul-reg-img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;
+  filter:drop-shadow(0 calc(26*var(--ul-u)) calc(34*var(--ul-u)) rgba(0,0,0,.55))}
+@keyframes ulRegFloat{from{transform:translateY(calc(-4*var(--ul-u))) rotate(-.4deg)}to{transform:translateY(calc(6*var(--ul-u))) rotate(.5deg)}}
+
+
+.ul-reg.is-armed .ul-reg-eyebrow,
+.ul-reg.is-armed .ul-reg-line,
+.ul-reg.is-armed .ul-reg-copy,
+.ul-reg.is-armed .ul-reg-cta,
+.ul-reg.is-armed .ul-reg-badge{opacity:0;filter:blur(calc(22*var(--ul-u)));transform:translateY(calc(26*var(--ul-u))) scale(.985)}
+.ul-reg.is-armed .ul-reg-badge{transform:translateY(calc(40*var(--ul-u))) scale(.92)}
+
+.ul-reg.is-armed .ul-reg-veil{opacity:1}
+.ul-reg.is-in .ul-reg-veil{animation:ulRegVeilOut 1.9s cubic-bezier(.4,0,.2,1) forwards}
+.ul-reg.is-in .ul-reg-veil::after{animation:ulRegSheen 1.8s .1s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes ulRegVeilOut{
+  0%{opacity:1;-webkit-backdrop-filter:blur(calc(38*var(--ul-u))) saturate(1.5);backdrop-filter:blur(calc(38*var(--ul-u))) saturate(1.5)}
+  100%{opacity:0;-webkit-backdrop-filter:blur(0) saturate(1);backdrop-filter:blur(0) saturate(1);visibility:hidden}
+}
+@keyframes ulRegSheen{0%{left:-40%;opacity:0}20%{opacity:1}100%{left:120%;opacity:0}}
+
+.ul-reg.is-in .ul-reg-eyebrow,
+.ul-reg.is-in .ul-reg-line,
+.ul-reg.is-in .ul-reg-copy,
+.ul-reg.is-in .ul-reg-cta,
+.ul-reg.is-in .ul-reg-badge{
+  animation:ulRegGlassIn 1.25s cubic-bezier(.2,.7,.2,1) both;
+  animation-delay:var(--in,0s);
+}
+.ul-reg.is-in .ul-reg-eyebrow{--in:.15s}
+.ul-reg.is-in .ul-reg-line1{--in:.3s}
+.ul-reg.is-in .ul-reg-line2{--in:.45s}
+.ul-reg.is-in .ul-reg-badge{--in:.55s;animation-name:ulRegGlassInBadge;animation-duration:1.6s}
+.ul-reg.is-in .ul-reg-copy{--in:.7s}
+.ul-reg.is-in .ul-reg-cta{--in:.9s}
+@keyframes ulRegGlassIn{
+  from{opacity:0;filter:blur(calc(22*var(--ul-u)));transform:translateY(calc(26*var(--ul-u))) scale(.985)}
+  60%{opacity:1}
+  to{opacity:1;filter:blur(0);transform:none}
+}
+@keyframes ulRegGlassInBadge{
+  from{opacity:0;filter:blur(calc(28*var(--ul-u)));transform:translateY(calc(40*var(--ul-u))) scale(.92)}
+  60%{opacity:1}
+  to{opacity:1;filter:blur(0);transform:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .ul-reg-blob,.ul-reg-float,.ul-reg-glow,.ul-reg-bloom{animation:none}
+  .ul-reg.is-armed .ul-reg-eyebrow,.ul-reg.is-armed .ul-reg-line,.ul-reg.is-armed .ul-reg-copy,
+  .ul-reg.is-armed .ul-reg-cta,.ul-reg.is-armed .ul-reg-badge{opacity:1;filter:none;transform:none}
+  .ul-reg.is-in *{animation-duration:.01s!important;animation-delay:0s!important}
+  .ul-reg-veil{display:none}
+}`,
+  init: function uccRegister(root) {
+    var sec = root.querySelector('.ul-reg'), tilt = root.querySelector('.ul-reg-tilt'), stage = root.querySelector('.ul-reg-stage');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cur = { rx: 0, ry: 0, tx: 0, ty: 0 }, tgt = { rx: 0, ry: 0, tx: 0, ty: 0 };
+    var EASE = 0.055, visible = false, raf = 0, seen = false;   // EASE: lower = slower, dreamier
+    root.querySelector('.ul-reg-btn').addEventListener('click', function (e) { e.preventDefault(); });  // demo only: remove in production
+    sec.classList.add('is-armed');
+    var io = new IntersectionObserver(function (entries) {
+      if (!sec.isConnected) { io.disconnect(); return; }
+      entries.forEach(function (e) {
+        visible = e.isIntersecting;
+        if (visible && !seen) { seen = true; sec.classList.add('is-in'); }
+      });
+    }, { threshold: 0.25 });
+    io.observe(sec);
+    function loop() {
+      raf = 0;
+      if (!sec.isConnected || !visible) return;
+      var u = stage.getBoundingClientRect().width / 1440, moving = false;
+      for (var k in cur) { cur[k] += (tgt[k] - cur[k]) * EASE; if (Math.abs(tgt[k] - cur[k]) > 0.01) moving = true; }
+      tilt.style.setProperty('--rx', cur.rx.toFixed(3) + 'deg');
+      tilt.style.setProperty('--ry', cur.ry.toFixed(3) + 'deg');
+      tilt.style.setProperty('--tx', (cur.tx * u).toFixed(2) + 'px');
+      tilt.style.setProperty('--ty', (cur.ty * u).toFixed(2) + 'px');
+      if (moving) raf = requestAnimationFrame(loop);
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(loop); }
+    if (reduce) return;
+    sec.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      var r = sec.getBoundingClientRect();
+      var nx = ((e.clientX - r.left) / r.width) * 2 - 1, ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+      tgt.ry = nx * 11; tgt.rx = -ny * 8; tgt.tx = nx * 16; tgt.ty = ny * 11;   // degrees / design px
+      kick();
+    });
+    sec.addEventListener('pointerleave', function () { tgt.rx = tgt.ry = tgt.tx = tgt.ty = 0; kick(); });
+  },
+  vars: [['--lava-opacity', 'Strength of the lava-lamp background (default .6)'], ['--hl-size', 'Headline size at 1440 px wide (default 109.5)'], ['.ul-reg-blob', 'Each blurred blob: size, position, colour and speed are set in its style'], ['EASE', 'How slowly the badge follows the mouse (lower is slower)'], ['.ul-reg-glow', 'The gradient glow behind the button'], ['.ul-reg-img', 'The badge image, assets/ucc-register-badge.webp']]
+},
 
 });
