@@ -291,6 +291,6 @@ p code,.step code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-s
 .reg-card.fv{max-width:none;width:min(1440px,100%,calc((100vh - 32px)*1.474));max-height:none;padding:0;overflow:hidden;background:#000;border-color:rgba(255,255,255,.14)}
 .reg-card.fv::before,.reg-card.fv::after{display:none}
 .reg-card.fv>*{animation:none!important}
-.reg-card.fv .reg-x{z-index:5;color:#fff;background:rgba(255,255,255,.14)}
+.reg-card.fv .reg-x{display:grid;place-items:center;padding:0;z-index:5;color:#fff;background:rgba(255,255,255,.14)}
 .reg-card.fv .reg-x:hover{background:rgba(255,255,255,.26);color:#fff}
 .fv-stage{display:block}

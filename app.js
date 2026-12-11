@@ -71,7 +71,7 @@
     var c = C[p.comp];
     if (!fv) {
       fv = document.createElement('div'); fv.className = 'reg-modal'; fv.hidden = true;
-      fv.innerHTML = '<div class="reg-card fv" role="dialog" aria-modal="true" aria-label="Full size view"><button type="button" class="reg-x" aria-label="Close">&times;</button><div class="fv-stage"></div></div>';
+      fv.innerHTML = '<div class="reg-card fv" role="dialog" aria-modal="true" aria-label="Full size view"><button type="button" class="reg-x" aria-label="Close"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button><div class="fv-stage"></div></div>';
       document.body.appendChild(fv);
       fvCard = fv.firstChild; fvStage = fvCard.lastChild;
       fv.addEventListener('click', function (e) { if (e.target === fv || e.target.closest('.reg-x')) closeFull(); });
