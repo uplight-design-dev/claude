@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demand Stack Simulator · Uplight Labs</title>
+<meta name="description" content="See how Energy Efficiency, Rates and Demand Management reshape the peak day for a representative PJM utility.">
+<link rel="preload" href="/assets/fonts/MarkOT-Book.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="/assets/fonts/MarkOT-Bold.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<style>
+.sim-wrap{max-width:1240px;margin:0 auto;padding:40px 24px 72px}
+.sim-foot{max-width:1240px;margin:0 auto;padding:0 24px 40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.sim-back{text-decoration:none}
+@media(max-width:640px){.sim-wrap{padding:24px 16px 56px}.sim-foot{padding:0 16px 32px}}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+  <a class="logo" href="/" aria-label="Uplight Labs home"><b>uplight</b><span>labs</span></a>
+  <div class="spacer"></div>
+  <a class="ctl sim-back" href="/#/demand-stack-simulator">&larr; Back to Labs</a>
+  <button class="ctl icon" id="themebtn" aria-label="Toggle light and dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<main class="sim-wrap" id="sim-root"></main>
+<div class="sim-foot"><span>Demand Stack Simulator &middot; Uplight Labs</span><span>Representative PJM utility. Illustrative, internal.</span></div>
+
+<script src="/components.js"></script>
+<script src="/components-micro.js"></script>
+<script src="/components-scenes.js"></script>
+<script src="/components-simulator.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('labs-theme'); if (saved) root.dataset.theme = saved; } catch (e) {}
+  document.getElementById('themebtn').addEventListener('click', function () {
+    var n = root.dataset.theme === 'dark' ? 'light' : 'dark'; root.dataset.theme = n;
+    try { localStorage.setItem('labs-theme', n); } catch (e) {}
+  });
+  var C = window.ULComponents;
+  var style = document.createElement('style');
+  style.textContent = Object.keys(C).map(function (k) { return C[k].css; }).join('\n');
+  document.head.appendChild(style);
+  var host = document.getElementById('sim-root'), c = C['demand-stack-simulator'];
+  host.innerHTML = c.html;
+  host.querySelector('.ul-sim').dataset.mode = 'full';
+  c.init(host);
+})();
+</script>
+</body>
+</html>
