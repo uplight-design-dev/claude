@@ -135,7 +135,7 @@ Object.assign(window.ULComponents, {
 .ul-goo-blob{transition:left .38s cubic-bezier(.3,1.3,.5,1),width .38s cubic-bezier(.3,1.3,.5,1)}
 .ul-goo-tail{transition:left .6s cubic-bezier(.3,1,.5,1),width .6s cubic-bezier(.3,1,.5,1)}
 .ul-goo ul{position:relative;display:flex;gap:2px;margin:0;padding:0;list-style:none}
-.ul-goo button{font:inherit;font-size:15px;font-weight:600;padding:9px 18px;border:0;border-radius:999px;background:none;
+.ul-goo button{display:flex;align-items:center;justify-content:center;font:inherit;font-size:15px;line-height:1.2;font-weight:600;padding:9px 18px;border:0;border-radius:999px;background:none;white-space:nowrap;
   color:rgba(255,255,255,.75);cursor:pointer;transition:color .25s}
 .ul-goo button:hover{color:#fff}.ul-goo button.on{color:#05060f}
 .ul-goo button:focus-visible{outline:2px solid #7ba0ff;outline-offset:2px}
@@ -145,7 +145,8 @@ Object.assign(window.ULComponents, {
         blob = fx.querySelector('.ul-goo-blob'), tail = fx.querySelector('.ul-goo-tail');
     var btns = Array.prototype.slice.call(nav.querySelectorAll('button')), PARTICLES = 9;
     function place(b, burst) {
-      var l = b.parentNode.offsetLeft, w = b.offsetWidth, t = b.offsetTop + b.parentNode.offsetTop, h = b.offsetHeight;
+      var nr = nav.getBoundingClientRect(), br = b.getBoundingClientRect();   // measure against the nav so its padding is counted
+      var l = br.left - nr.left - nav.clientLeft, t = br.top - nr.top - nav.clientTop, w = br.width, h = br.height;
       [blob, tail].forEach(function (el) { el.style.top = t + 'px'; el.style.height = h + 'px'; el.style.left = l + 'px'; el.style.width = w + 'px'; });
       if (burst) for (var i = 0; i < PARTICLES; i++) particle(l + w / 2, t + h / 2);
     }
