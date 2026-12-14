@@ -10,73 +10,96 @@ Object.assign(window.ULComponents, {
 'demand-stack-simulator': {
   group: 'Blocks', title: 'Demand Stack Simulator', wide: true, flush: true,
   desc: 'Switch Energy Efficiency, Rates and Demand Management on and off and watch a representative PJM utility reshape its peak.',
-  usage: 'This is the compact preview. Pick a peak day, an average day or the annual load duration curve, switch each layer on or off, set it to Low, Target or High, and drag across the chart. <b>Open the full simulator</b> for per-program switches, the event length, the grid services value basis, EV managed charging and every assumption. It composes Browser Window, Gooey Nav, Spring Check, Chroma Card and Border Glow, so copy those too, plus <code>/demand-stack-simulator/data.js</code> (the 2025 hourly load). Program values come from the V1 Demand Stack Simulator Data Model.',
-  html: `<section class="ul-sim" data-mode="preview">
+  usage: 'This is the compact preview. Pick a peak day, an average day or the annual load duration curve, switch each layer on or off, set it to Low, Target or High, and drag across the chart. <b>Open the full simulator</b> for per-program switches, the event length, the grid services value basis, EV managed charging and every assumption. It composes Browser Window, Gooey Nav, Spring Check, Chroma Card and Border Glow, so copy those too, plus <code>/demand-stack-simulator/data.js</code> (the 2025 hourly load) and <code>/assets/demand-stack-logo.png</code>. Program values come from the V1 Demand Stack Simulator Data Model.',
+  html: `<section class="ul-sim" data-mode="preview" data-view="sim">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <filter id="ul-goo"><feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b"/>
   <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -8" result="g"/>
   <feBlend in="SourceGraphic" in2="g"/></filter>
   <linearGradient id="ul-sim-line" x1="0" x2="1"><stop offset="0" stop-color="#0047ff"/><stop offset="1" stop-color="#00e297"/></linearGradient>
-  <linearGradient id="ul-sim-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0047ff" stop-opacity=".2"/><stop offset="1" stop-color="#0047ff" stop-opacity="0"/></linearGradient>
 </defs></svg>
 <div class="ul-browser-bar ul-sim-bar"><i></i><i></i><i></i><span>uplight.com/demand-stack-simulator</span>
   <a class="ctl sm" data-cta href="/demand-stack-simulator/" target="_blank" rel="noopener">Open the full simulator &#8599;</a></div>
 <div class="ul-sim-body">
   <header class="ul-sim-top">
     <div class="ul-sim-title">
-      <small>Representative PJM utility &middot; 2.8M customers</small>
-      <h3>Demand Stack Simulator</h3>
-      <p>Save, Shift and Dispatch work together to lower and reshape the peak. Turn each layer on or off to see what it adds.</p>
+      <h3 class="ul-sim-brand"><img src="/assets/demand-stack-logo.png" alt="Demand Stack" width="522" height="54"><span>Simulator</span></h3>
+      <p>Save, Shift and Dispatch work together to lower and reshape the peak. Build the stack and watch the load curve respond.</p>
     </div>
-    <nav class="ul-goo" aria-label="Day type">
-      <div class="ul-goo-fx" aria-hidden="true"><span class="ul-goo-tail"></span><span class="ul-goo-blob"></span></div>
-      <ul>
-        <li><button type="button" class="on" data-day="winter">Winter peak</button></li>
-        <li><button type="button" data-day="summer">Summer peak</button></li>
-        <li><button type="button" data-day="avg">Average</button></li>
-        <li><button type="button" data-day="annual">Annual</button></li>
-      </ul>
-    </nav>
+    <div class="ul-sim-actions ul-sim-full">
+      <button type="button" class="ctl sm" data-act="copy">Copy link</button>
+      <button type="button" class="ctl sm" data-act="reset">Reset</button>
+    </div>
   </header>
 
-  <div class="ul-sim-kpis">
-    <div class="ul-bg-card ul-sim-hero"><span class="ul-bg-edge" aria-hidden="true"></span>
-      <small>Peak reduction</small><strong><span data-k="red">0</span> <i>MW</i></strong><p data-k="redsub"></p></div>
-    <div class="ul-card"><small>Peak demand</small><strong data-k="after"></strong><p data-k="before"></p></div>
-    <div class="ul-card ul-sim-xprev"><small>Dispatchable capacity</small><strong data-k="dr"></strong><p data-k="drsub"></p></div>
-    <div class="ul-card"><small>Avoided-cost value</small><strong data-k="val"></strong><p data-k="valsub"></p></div>
+  <div class="ul-sim-tabs ul-sim-full" role="tablist">
+    <button type="button" role="tab" class="on" data-tabbtn="sim">Simulate</button>
+    <button type="button" role="tab" data-tabbtn="assump">Assumptions &amp; sources<i data-k="opencount"></i></button>
   </div>
+  <div class="ul-sim-mini ul-sim-full" data-k="mini" aria-live="polite"></div>
 
   <div class="ul-sim-main">
-    <div class="ul-sim-left">
-    <div class="ul-sim-chartcard">
-      <div class="ul-sim-legend">
-        <span class="lb"><i></i>Baseline load (2025)</span>
-        <span class="ls"><i></i>With Demand Stack</span>
-        <span class="le"><i></i>Dispatch window</span>
-        <span class="lc" data-k="chartnote"></span>
+    <aside class="ul-sim-rail">
+      <div class="ul-sim-railhead ul-sim-full">
+        <div><h4>Build your stack</h4><small>Start with a scenario, then fine-tune each layer.</small></div>
+        <div class="ul-sim-seg" data-seg="scn"><button type="button" data-v="0">Low</button><button type="button" data-v="1">Target</button><button type="button" data-v="2">High</button></div>
       </div>
-      <div class="ul-sim-chart" tabindex="0" role="slider" aria-label="Hour of day" aria-valuemin="0" aria-valuemax="23" aria-valuenow="7">
-        <div class="ul-sim-plot">
-          <div class="ul-sim-y"></div>
-          <svg viewBox="0 0 1000 260" preserveAspectRatio="none" aria-hidden="true">
-            <path class="ul-sim-ev"/>
-            <g class="ul-sim-gridg"></g>
-            <path class="ul-sim-gap"/><path class="ul-sim-area"/><path class="ul-sim-base"/><path class="ul-sim-stack"/>
-          </svg>
-          <span class="ul-sim-evl"></span>
-          <div class="ul-sim-cross"><div class="ul-sim-read"></div><i class="ul-sim-dot"></i></div>
+      <div class="ul-sim-layers"></div>
+    </aside>
+
+    <div class="ul-sim-out">
+      <nav class="ul-goo" aria-label="Day type">
+        <div class="ul-goo-fx" aria-hidden="true"><span class="ul-goo-tail"></span><span class="ul-goo-blob"></span></div>
+        <ul>
+          <li><button type="button" class="on" data-day="winter">Winter peak</button></li>
+          <li><button type="button" data-day="summer">Summer peak</button></li>
+          <li><button type="button" data-day="avg">Average</button></li>
+          <li><button type="button" data-day="annual">Annual</button></li>
+        </ul>
+      </nav>
+
+      <div class="ul-sim-kpis">
+        <div class="ul-bg-card ul-sim-hero"><span class="ul-bg-edge" aria-hidden="true"></span>
+          <small>Peak reduction</small><strong><span data-k="red">0</span> <i>MW</i></strong><p data-k="redsub"></p></div>
+        <div class="ul-card"><small>Peak demand</small><strong data-k="after"></strong><p data-k="before"></p></div>
+        <div class="ul-card"><small>Avoided-cost value</small><strong data-k="val"></strong><p data-k="valsub"></p>
+          <div class="ul-sim-full"><div class="ul-sim-seg ul-sim-vb" data-seg="basis"><button type="button" data-v="team">Simplified</button><button type="button" data-v="gs">Grid calc</button></div></div></div>
+      </div>
+
+      <div class="ul-sim-chartcard">
+        <div class="ul-sim-legend">
+          <span class="lb"><i></i>Baseline (2025)</span>
+          <span class="ls"><i></i>With Demand Stack</span>
+          <span class="lk lk-ee"><i></i>Save</span><span class="lk lk-rt"><i></i>Shift</span><span class="lk lk-dr"><i></i>Dispatch</span>
+          <span class="lc" data-k="chartnote"></span>
+          <button type="button" class="ul-sim-zoom" data-act="zoom" aria-pressed="true">Zoom to peak</button>
         </div>
-        <div class="ul-sim-x"></div>
+        <div class="ul-sim-chart" tabindex="0" role="slider" aria-label="Hour of day" aria-valuemin="0" aria-valuemax="23" aria-valuenow="7">
+          <div class="ul-sim-plot">
+            <div class="ul-sim-y"></div>
+            <svg viewBox="0 0 1000 260" preserveAspectRatio="none" aria-hidden="true">
+              <path class="ul-sim-ev"/>
+              <g class="ul-sim-gridg"></g>
+              <path class="ul-sim-b ul-sim-b-ee"/><path class="ul-sim-b ul-sim-b-rt"/><path class="ul-sim-b ul-sim-b-dr"/>
+              <path class="ul-sim-base"/><path class="ul-sim-stack"/>
+            </svg>
+            <span class="ul-sim-evl"></span>
+            <div class="ul-sim-cross"><div class="ul-sim-read"></div><i class="ul-sim-dot"></i></div>
+          </div>
+          <div class="ul-sim-x"></div>
+        </div>
       </div>
-    </div>
-    <div class="ul-sim-full">
-      <div class="ul-sim-ctl">
-        <div><b>Event length</b><div class="ul-sim-seg" data-seg="evLen"><button type="button" data-v="2" class="on">2 hr</button><button type="button" data-v="3">3 hr</button><button type="button" data-v="4">4 hr</button></div>
-          <small>Each customer is called once, for this long. Utilities see the most success with 2-hour events. They can be lengthened, and per-device capacity drops as events get longer.</small></div>
-        <div><b>Grid services value basis</b><div class="ul-sim-seg" data-seg="basis"><button type="button" data-v="team" class="on">Simplified assumptions</button><button type="button" data-v="gs">Grid services calc</button></div>
-          <small data-k="basisnote"></small></div>
+
+      <div class="ul-sim-comp ul-sim-full">
+        <div class="ul-sim-compbar"><i class="c-ee" data-k="cb-ee"></i><i class="c-rt" data-k="cb-rt"></i><i class="c-dr" data-k="cb-dr"></i></div>
+        <div class="ul-sim-compkey">
+          <span class="c-ee"><i></i>Save <b data-k="ck-ee"></b></span>
+          <span class="c-rt"><i></i>Shift <b data-k="ck-rt"></b></span>
+          <span class="c-dr"><i></i>Dispatch <b data-k="ck-dr"></b></span>
+        </div>
+        <p class="ul-sim-story" data-k="story"></p>
       </div>
+
       <div class="ul-sim-evcard" hidden>
         <h4 class="ul-sim-h">EV managed charging</h4>
         <div class="ul-sim-evplot"><svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><g class="ev-grid"></g><path class="ev-b"/><path class="ev-m"/></svg>
@@ -84,18 +107,14 @@ Object.assign(window.ULComponents, {
         <div class="ul-sim-x ul-sim-evx"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
         <p class="ul-sim-evnote" data-k="evnote"></p>
       </div>
-      <h4 class="ul-sim-h">Where the reduction comes from</h4>
-      <div class="ul-sim-bars"></div>
     </div>
-    </div>
-    <div class="ul-sim-layers"></div>
   </div>
 
   <p class="ul-sim-prev"><a data-cta href="/demand-stack-simulator/" target="_blank" rel="noopener">Open the full simulator &rarr;</a> for per-program switches, event length, grid services value and every assumption.</p>
 
-  <div class="ul-sim-full">
-    <h4 class="ul-sim-h">Tune the model</h4>
-    <p class="ul-sim-fine" style="margin:0 0 12px">These start at the workbook's values. Move them to test the realism adjustments the research suggests.</p>
+  <div class="ul-sim-full ul-sim-assump">
+    <h4 class="ul-sim-h" style="margin-top:8px">Realism adjustments</h4>
+    <p class="ul-sim-fine" style="margin:0 0 12px">These start at the workbook's values. Move them to test the haircuts the research suggests. Use Reset in the header to return to the workbook.</p>
     <div class="ul-sim-ass">
       <label>Opt-out thermostat event override <output data-o="override"></output>
         <input type="range" min="0" max="30" step="1" value="0" data-a="override"><small>Share of OEM opt-out customers who override an event. Published measurements run from about 15% to above 20%. Opt-out BDR already nets participation in its enrollment (67% enrolled x 53% per event).</small></label>
@@ -105,6 +124,9 @@ Object.assign(window.ULComponents, {
         <input type="range" min="0" max="20" step="1" value="0" data-a="overlap"><small>A customer in two programs is counted once. Capped at 30%.</small></label>
     </div>
 
+    <h4 class="ul-sim-h">Grid services value</h4>
+    <p class="ul-sim-fine" style="margin:0" data-k="basisnote"></p>
+
     <h4 class="ul-sim-h">Programs and assumptions</h4>
     <div class="ul-sim-tblwrap"><div class="ul-sim-tbl"></div></div>
 
@@ -112,60 +134,83 @@ Object.assign(window.ULComponents, {
       <div><h4 class="ul-sim-h">Sources</h4><ul class="ul-sim-refs"></ul></div>
       <div><h4 class="ul-sim-h">Open before V1 sign-off</h4><ul class="ul-sim-open"></ul></div>
     </div>
-    <p class="ul-sim-fine">Representative PJM utility: 2025 EIA-930 hourly demand and the customer counts in the data model. Dollar values are gross avoided costs from the workbook, before program cost. Energy efficiency has no dollar value in the workbook yet, so it is left out of the dollar total.</p>
+    <p class="ul-sim-fine">Representative PJM utility, 2.8M customers: 2025 EIA-930 hourly demand and the customer counts in the data model. Dollar values are gross avoided costs from the workbook, before program cost. Energy efficiency has no dollar value in the workbook yet, so it is left out of the dollar total.</p>
   </div>
 </div>
 </section>`,
-  css: `.ul-sim{display:block;color:var(--text);background:var(--bg);text-align:left;font-size:14px;line-height:1.5}
+  css: `.ul-sim{--c-ee:#0047ff;--c-rt:#00a9d4;--c-dr:#00e297;display:block;color:var(--text);background:var(--bg);text-align:left;font-size:14px;line-height:1.5}
 .ul-sim *{box-sizing:border-box}
 .ul-sim[data-mode=preview]{border:1px solid var(--border);border-radius:12px;overflow:hidden}
 .ul-sim[data-mode=full] .ul-sim-bar,.ul-sim[data-mode=preview] .ul-sim-full,.ul-sim[data-mode=full] .ul-sim-prev{display:none}
 .ul-sim-bar .ctl{margin-left:auto;text-decoration:none;flex:none}
 .ul-sim-bar span{max-width:340px}
 .ul-sim-body{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:24px;min-width:0}
-.ul-sim-top>*,.ul-sim-main>*,.ul-sim-kpis>*{min-width:0}
 .ul-sim[data-mode=full] .ul-sim-body{padding:0;gap:24px}
 .ul-sim-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
-.ul-sim-title{max-width:560px}
-.ul-sim-title small{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.ul-sim-title h3{margin:6px 0 0;font-size:30px;line-height:1.05;font-weight:700;letter-spacing:-.03em}
-.ul-sim[data-mode=full] .ul-sim-title h3{font-size:clamp(34px,5vw,52px)}
-.ul-sim-title p{margin:10px 0 0;font-size:15px;line-height:1.55;color:var(--muted)}
+.ul-sim-title{max-width:620px}
+.ul-sim-brand{margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.ul-sim-brand img{display:block;height:36px;width:auto;max-width:100%}
+.ul-sim[data-mode=full] .ul-sim-brand img{height:56px}
+.ul-sim-brand span{font-size:20px;font-weight:500;line-height:1;letter-spacing:.02em;color:var(--text);padding-left:3px}
+.ul-sim[data-mode=full] .ul-sim-brand span{font-size:28px}
+.ul-sim-title p{margin:14px 0 0;font-size:15px;line-height:1.55;color:var(--muted)}
+.ul-sim .ul-sim-actions{display:flex;gap:8px;align-self:flex-start}
+.ul-sim .ul-sim-tabs{display:flex;gap:4px;border-bottom:1px solid var(--border)}
+.ul-sim-tabs button{position:relative;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;font-size:14px;font-weight:500;color:var(--muted);transition:color .15s}
+.ul-sim-tabs button:hover,.ul-sim-tabs button.on{color:var(--text)}
+.ul-sim-tabs button.on::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,#0047ff,#00e297)}
+.ul-sim-tabs i{font-style:normal;font-size:11px;padding:1px 7px;border-radius:99px;background:var(--ctl);color:var(--muted)}
+.ul-sim .ul-sim-mini{display:none}
+.ul-sim[data-view=assump] .ul-sim-main{display:none}
+.ul-sim[data-view=sim] .ul-sim-assump{display:none}
+.ul-sim-main{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;min-width:0}
+.ul-sim[data-mode=preview] .ul-sim-out{order:1}.ul-sim[data-mode=preview] .ul-sim-rail{order:2}
+.ul-sim[data-mode=preview] [data-k=valsub]{display:none}
+.ul-sim .ul-card>strong{white-space:nowrap}
+.ul-sim[data-mode=full] .ul-sim-main{grid-template-columns:minmax(340px,5fr) minmax(0,7fr);gap:32px}
+.ul-sim[data-mode=full] .ul-sim-rail{order:1}.ul-sim[data-mode=full] .ul-sim-out{order:2;position:sticky;top:76px}
+.ul-sim-out{display:grid;gap:14px;min-width:0}
+.ul-sim-rail{display:grid;gap:12px;min-width:0}
+.ul-sim .ul-sim-railhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 2px 4px}
+.ul-sim-railhead h4{margin:0;font-size:18px;font-weight:600;letter-spacing:-.02em}
+.ul-sim-railhead small{display:block;margin-top:2px;font-size:12.5px;color:var(--muted)}
+.ul-sim-railhead .ul-sim-seg{width:210px}
 .ul-sim .ul-goo{margin:0}
-.ul-sim-kpis{display:grid;grid-template-columns:1.3fr repeat(3,minmax(0,1fr));gap:12px}
-.ul-sim[data-mode=preview] .ul-sim-kpis{grid-template-columns:1.2fr repeat(2,minmax(0,1fr))}
-.ul-sim[data-mode=preview] .ul-sim-xprev{display:none}
+.ul-sim-kpis{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px}
+.ul-sim-kpis>*{min-width:0}
 .ul-sim .ul-card{padding:18px;border-radius:14px}
 .ul-sim .ul-card>small,.ul-sim .ul-bg-card>small{position:relative;display:block;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.ul-sim .ul-card>strong{position:relative;display:block;margin:8px 0 4px;font-size:28px;line-height:1.05;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.ul-sim .ul-card>strong i{font-size:15px;font-style:normal;font-weight:500;color:var(--muted);letter-spacing:0}
-.ul-sim .ul-card>p{font-size:13px;line-height:1.45;color:var(--muted)}
+.ul-sim .ul-card>strong{position:relative;display:block;margin:8px 0 4px;font-size:26px;line-height:1.05;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ul-sim .ul-card>strong i{font-size:14px;font-style:normal;font-weight:500;color:var(--muted);letter-spacing:0}
+.ul-sim .ul-card>p{position:relative;font-size:12.5px;line-height:1.45;color:var(--muted)}
 .ul-sim .ul-bg-card.ul-sim-hero{max-width:none;margin:0;padding:18px;border-radius:14px}
 .ul-sim .ul-bg-card>small{color:#00e297}
 .ul-sim .ul-bg-card>strong{position:relative;display:block;margin:8px 0 4px;font-size:40px;line-height:1;font-weight:700;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
 .ul-sim .ul-bg-card>strong i{font-size:16px;font-style:normal;font-weight:500;color:rgba(255,255,255,.65);letter-spacing:0}
 .ul-sim .ul-bg-card>p{position:relative;font-size:13px;line-height:1.45;color:rgba(255,255,255,.7)}
-.ul-sim-main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}
-.ul-sim-left{display:grid;gap:8px;min-width:0}
-.ul-sim-left .ul-sim-full{padding:0 2px}
+.ul-sim-vb{margin-top:10px}
 .ul-sim-chartcard{padding:18px 18px 12px;border:1px solid var(--border);border-radius:14px;background:var(--bg)}
-.ul-sim-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--muted)}
+.ul-sim-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted)}
 .ul-sim-legend span{display:inline-flex;align-items:center;gap:7px}
 .ul-sim-legend i{width:18px;height:0;border-top:2px solid}
 .ul-sim-legend .lb i{border-top:2px dashed var(--muted)}
 .ul-sim-legend .ls i{border-image:linear-gradient(90deg,#0047ff,#00e297) 1;border-top-width:3px}
-.ul-sim-legend .le i{width:14px;height:10px;border:0;border-radius:3px;background:rgba(0,71,255,.14)}
+.ul-sim-legend .lk i{width:10px;height:10px;border:0;border-radius:3px;opacity:.7}
+.ul-sim-legend .lk-ee i{background:var(--c-ee)}.ul-sim-legend .lk-rt i{background:var(--c-rt)}.ul-sim-legend .lk-dr i{background:var(--c-dr)}
 .ul-sim-legend .lc{flex-basis:100%;font-size:12px}
 .ul-sim-legend .lc:empty{display:none}
+.ul-sim-zoom{margin-left:auto;height:24px;padding:0 10px;border-radius:8px;font-size:12px;font-weight:500;color:var(--muted);background:var(--ctl);transition:background .15s,color .15s}
+.ul-sim-zoom:hover{color:var(--text);background:var(--ctl-hover)}.ul-sim-zoom[aria-pressed=true]{color:var(--text)}
+.ul-sim-zoom[hidden],.ul-sim[data-mode=preview] .ul-sim-zoom{display:none}
+.ul-sim-plot.zm svg{overflow:hidden}
 .ul-sim-chart{position:relative;height:330px;margin-top:14px;touch-action:none;cursor:ew-resize;outline-offset:2px;border-radius:8px}
-.ul-sim[data-mode=full] .ul-sim-chart{height:340px}
 .ul-sim-plot{position:absolute;left:50px;right:6px;top:34px;bottom:24px}
 .ul-sim-plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ul-sim-y span{position:absolute;right:calc(100% + 8px);transform:translateY(-50%);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ul-sim-gridg path{fill:none;stroke:var(--border);stroke-width:1;vector-effect:non-scaling-stroke}
 .ul-sim-ev{fill:rgba(0,71,255,.08)}
-.ul-sim-gap{fill:rgba(0,226,151,.22);stroke:none}
-.ul-sim-area{fill:url(#ul-sim-fill);stroke:none}
+.ul-sim-b{stroke:none;opacity:.6}
+.ul-sim-b-ee{fill:var(--c-ee)}.ul-sim-b-rt{fill:var(--c-rt)}.ul-sim-b-dr{fill:var(--c-dr)}
 .ul-sim-base{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:5 5;vector-effect:non-scaling-stroke}
 .ul-sim-stack{fill:none;stroke:url(#ul-sim-line);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .ul-sim-evl{position:absolute;top:-18px;font-size:11px;font-weight:500;color:var(--accent);white-space:nowrap;pointer-events:none}
@@ -175,25 +220,44 @@ Object.assign(window.ULComponents, {
 .ul-sim-read{position:absolute;top:-34px;left:0;transform:translateX(-50%);display:flex;gap:12px;padding:6px 12px;border-radius:12px;white-space:nowrap;background:var(--bg);border:1px solid var(--border);box-shadow:0 8px 24px rgba(10,10,30,.08);font-size:12.5px;font-weight:500;font-variant-numeric:tabular-nums;z-index:2}
 .ul-sim-read small{font-weight:400;color:var(--muted);margin-left:3px}
 .ul-sim-read em{font-style:normal;color:#00a86f}
+.ul-sim .ul-sim-comp{display:grid;gap:10px;padding:2px 2px 0}
+.ul-sim-compbar{display:flex;gap:2px;height:12px;border-radius:99px;overflow:hidden;background:var(--ctl)}
+.ul-sim-compbar i{display:block;height:100%;width:0;transition:width .45s var(--ease)}
+.ul-sim-compbar .c-ee,.ul-sim-compkey .c-ee i{background:var(--c-ee)}.ul-sim-compbar .c-rt,.ul-sim-compkey .c-rt i{background:var(--c-rt)}.ul-sim-compbar .c-dr,.ul-sim-compkey .c-dr i{background:var(--c-dr)}
+.ul-sim-compkey{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:var(--muted)}
+.ul-sim-compkey span{display:inline-flex;align-items:center;gap:7px}
+.ul-sim-compkey i{width:10px;height:10px;border-radius:3px}
+.ul-sim-compkey b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.ul-sim-story{margin:0;font-size:14px;line-height:1.55;color:var(--muted)}
+.ul-sim-story b{color:var(--text);font-weight:600}
 .ul-sim-layers{display:grid;gap:12px}
 .ul-sim-layer.ul-card{padding:16px 18px}
 .ul-sim-lh{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .ul-sim-lmw{position:relative;font-size:18px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ul-sim-lmw i{font-size:12px;font-style:normal;font-weight:500;color:var(--muted);margin-left:2px}
 .ul-sim-ld{position:relative;margin:2px 0 10px 34px;font-size:13px;line-height:1.45;color:var(--muted)}
-.ul-sim-ld b{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11px;background:linear-gradient(90deg,#0047ff,#00e297);-webkit-background-clip:text;background-clip:text;color:transparent;margin-right:6px}
+.ul-sim-ld b{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11px;color:var(--text);margin-right:6px}
+.ul-sim-ld b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:3px;background:var(--lc);margin-right:6px;vertical-align:0}
 .ul-sim-cap{position:relative;margin:10px 0 0;font-size:12.5px;line-height:1.45;color:var(--muted)}
 .ul-sim-cap:empty{display:none}
 .ul-sim-seg{position:relative;display:flex;gap:2px;padding:2px;border-radius:10px;background:var(--ctl)}
-.ul-sim-seg button{flex:1;height:28px;padding:0 8px;border-radius:8px;font-size:12.5px;font-weight:500;color:var(--muted);text-align:center;transition:background .15s,color .15s}
+.ul-sim-seg button{flex:1;height:28px;padding:0 8px;border-radius:8px;font-size:12.5px;font-weight:500;color:var(--muted);text-align:center;white-space:nowrap;transition:background .15s,color .15s}
 .ul-sim-seg button:hover{color:var(--text)}
 .ul-sim-seg button.on{background:var(--bg);color:var(--text);box-shadow:0 1px 2px rgba(10,10,20,.14)}
-.ul-sim-layer.off .ul-sim-seg,.ul-sim-layer.off .ul-sim-progs,.ul-sim-layer.off .ul-sim-ld{opacity:.4;pointer-events:none}
+.ul-sim-layer.off .ul-sim-seg,.ul-sim-layer.off .ul-sim-lbody,.ul-sim-layer.off .ul-sim-ld{opacity:.4;pointer-events:none}
 .ul-sim .ul-sc{width:auto;margin:0}
 .ul-sim .ul-sc-row{padding:4px 0;gap:12px;font-size:15px;font-weight:600}
 .ul-sim .ul-sc-text{opacity:1}
 .ul-sim .ul-sc-text i{display:none}
-.ul-sim-progs{position:relative;margin:12px 0 0;padding:8px 0 0;list-style:none;border-top:1px solid var(--border)}
+.ul-sim-ex{position:relative;margin-top:10px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--accent)}
+.ul-sim-ex svg{transition:transform .2s var(--ease)}
+.ul-sim-layer.open .ul-sim-ex svg{transform:rotate(180deg)}
+.ul-sim-lbody{position:relative;display:none;margin-top:6px}
+.ul-sim-layer.open .ul-sim-lbody{display:block}
+.ul-sim-evlen{padding:10px 0 4px}
+.ul-sim-evlen b{display:block;margin-bottom:8px;font-size:13px;font-weight:600}
+.ul-sim-evlen small{display:block;margin-top:6px;font-size:12px;line-height:1.45;color:var(--muted)}
+.ul-sim-progs{position:relative;margin:8px 0 0;padding:8px 0 0;list-style:none;border-top:1px solid var(--border)}
 .ul-sim-prog{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;padding:3px 0}
 .ul-sim-prog .ul-sc-row{font-size:13.5px;font-weight:500}
 .ul-sim-pmw{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -202,10 +266,8 @@ Object.assign(window.ULComponents, {
 .ul-sim-prev a{color:var(--accent);font-weight:500}.ul-sim-prev a:hover{text-decoration:underline}
 .ul-sim-full{display:grid;gap:8px}
 .ul-sim-h{margin:24px 0 8px;font-size:18px;font-weight:600;letter-spacing:-.02em}
-.ul-sim-ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.ul-sim-ctl b{display:block;margin-bottom:8px;font-size:13px;font-weight:600}
-.ul-sim-ctl small,.ul-sim-ass small{display:block;margin-top:6px;font-size:12.5px;line-height:1.45;color:var(--muted)}
 .ul-sim-evcard[hidden]{display:none}
+.ul-sim-evcard .ul-sim-h{margin-top:6px;font-size:15px}
 .ul-sim-evplot{position:relative;height:150px;margin-left:50px;margin-right:6px}
 .ul-sim-evplot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ul-sim-evplot .ev-grid path{fill:none;stroke:var(--border);stroke-width:1;vector-effect:non-scaling-stroke}
@@ -214,13 +276,9 @@ Object.assign(window.ULComponents, {
 .ul-sim-evy span{position:absolute;right:calc(100% + 8px);transform:translateY(-50%);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 .ul-sim-evx{position:static;margin:6px 6px 0 50px}
 .ul-sim-evnote{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
-.ul-sim-bars{display:grid;gap:10px}
-.ul-sim-bar-row{display:grid;grid-template-columns:150px minmax(0,1fr) 90px;align-items:center;gap:12px;font-size:13.5px}
-.ul-sim-bar-row .ul-sim-track{height:10px;border-radius:99px;background:var(--ctl);overflow:hidden}
-.ul-sim-bar-row .ul-sim-track i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#0047ff,#00e297);transition:width .45s var(--ease)}
-.ul-sim-bar-row output{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .ul-sim-ass{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .ul-sim-ass label{display:block;font-size:13px;font-weight:600}
+.ul-sim-ass small{display:block;margin-top:6px;font-size:12.5px;line-height:1.45;font-weight:400;color:var(--muted)}
 .ul-sim-ass output{float:right;color:var(--accent);font-variant-numeric:tabular-nums}
 .ul-sim-ass input[type=range]{display:block;width:100%;margin:10px 0 0;accent-color:#0047ff}
 .ul-sim-tblwrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px}
@@ -236,9 +294,15 @@ Object.assign(window.ULComponents, {
 .ul-sim-refs li,.ul-sim-open li{margin-bottom:8px}
 .ul-sim-refs a{color:var(--accent)}.ul-sim-refs a:hover{text-decoration:underline}
 .ul-sim-fine{margin:8px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted)}
-@media(max-width:980px){.ul-sim-main{grid-template-columns:1fr}.ul-sim-kpis,.ul-sim[data-mode=preview] .ul-sim-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ul-sim[data-mode=preview] .ul-sim-hero{grid-column:1/-1}}
-@media(max-width:640px){.ul-sim .ul-goo button{padding:8px 8px;font-size:12.5px;white-space:nowrap}.ul-sim[data-mode=preview] .ul-sim-body{padding:16px}.ul-sim-ctl,.ul-sim-ass,.ul-sim-two{grid-template-columns:1fr}.ul-sim-bar-row{grid-template-columns:96px minmax(0,1fr) 72px}.ul-sim-title h3{font-size:26px}.ul-sim-chart{height:230px}.ul-sim .ul-bg-card>strong{font-size:32px}.ul-sim .ul-card>strong{font-size:24px}.ul-sim-read{gap:8px;padding:5px 8px;font-size:11.5px}.ul-sim-bar span{display:none}}
-@media(prefers-reduced-motion:reduce){.ul-sim-bar-row .ul-sim-track i{transition:none}}`,
+@media(max-height:800px){.ul-sim[data-mode=full] .ul-sim-out{position:static}}
+@media(max-width:980px){
+.ul-sim[data-mode=full] .ul-sim-main{grid-template-columns:minmax(0,1fr)}
+.ul-sim[data-mode=full] .ul-sim-out{order:0;position:static}
+.ul-sim[data-mode=full] .ul-sim-mini{position:sticky;top:68px;z-index:6;display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:8px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--borderStrong);box-shadow:0 8px 24px rgba(10,10,30,.1);font-size:13px;color:var(--muted)}
+.ul-sim-mini b{color:var(--text);font-size:15px;font-variant-numeric:tabular-nums}
+.ul-sim-two{grid-template-columns:1fr}}
+@media(max-width:640px){.ul-sim .ul-goo button{padding:8px 8px;font-size:12.5px;white-space:nowrap}.ul-sim[data-mode=preview] .ul-sim-body{padding:16px}.ul-sim-ass{grid-template-columns:1fr}.ul-sim-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ul-sim-hero{grid-column:1/-1}.ul-sim[data-mode=full] .ul-sim-brand img{height:40px}.ul-sim[data-mode=full] .ul-sim-brand span{font-size:22px}.ul-sim-chart{height:230px}.ul-sim .ul-bg-card>strong{font-size:32px}.ul-sim .ul-card>strong{font-size:22px}.ul-sim-read{gap:8px;padding:5px 8px;font-size:11.5px}.ul-sim-bar span{display:none}.ul-sim-railhead .ul-sim-seg{width:100%}}
+@media(prefers-reduced-motion:reduce){.ul-sim-compbar i,.ul-sim-ex svg{transition:none}}`,
   init: function demandStackSimulator(root) {
     var C = window.ULComponents || {};
     var D = window.ULSimData;
@@ -313,12 +377,34 @@ Object.assign(window.ULComponents, {
     ];
 
     /* ---- state ---- */
-    var st = { day: 'winter', lv: { ee: 1, rt: 1, dr: 1 }, lon: { ee: true, rt: true, dr: true }, pon: {}, h: null, moved: false };
+    var DEF = { override: 0, defResp: 1, overlap: 0, evLen: 2, basis: 'team' };
+    var LC = { ee: '#0047ff', rt: '#00a9d4', dr: '#00e297' };
+    var st = { day: 'winter', lv: { ee: 1, rt: 1, dr: 1 }, lon: { ee: true, rt: true, dr: true }, pon: {}, h: null, moved: false, view: 'sim', zoom: true, open: { ee: false, rt: false, dr: true } };
     PROGS.forEach(function (p) { st.pon[p.id] = true; });
-    if (full) {
-      var qd = (new URLSearchParams(location.search).get('day') || '');
-      if (qd === 'winter' || qd === 'summer' || qd === 'avg' || qd === 'annual') st.day = qd;
+    /* the whole scenario lives in the address bar, so Copy link shares exactly what is on screen */
+    function readUrl() {
+      var p = new URLSearchParams(location.search), v;
+      if (['winter', 'summer', 'avg', 'annual'].indexOf(p.get('day')) > -1) st.day = p.get('day');
+      v = p.get('lv'); if (v && /^[0-2]{3}$/.test(v)) { st.lv.ee = +v[0]; st.lv.rt = +v[1]; st.lv.dr = +v[2]; }
+      (p.get('off') || '').split(',').forEach(function (id) { if (id in st.lon) st.lon[id] = false; else if (id in st.pon) st.pon[id] = false; });
+      if (p.get('len') === '3' || p.get('len') === '4') A.evLen = +p.get('len');
+      if (p.get('basis') === 'gs') A.basis = 'gs';
+      [['ov', 'override', 0, 30], ['rs', 'defResp', 30, 100], ['ol', 'overlap', 0, 20]].forEach(function (m) {
+        var x = p.get(m[0]); if (x !== null && x !== '' && !isNaN(+x)) A[m[1]] = Math.max(m[2], Math.min(m[3], +x)) / 100;
+      });
     }
+    function qs() {
+      var p = new URLSearchParams();
+      p.set('day', st.day); p.set('lv', '' + st.lv.ee + st.lv.rt + st.lv.dr);
+      var off = LAYERS.filter(function (l) { return !st.lon[l.id]; }).map(function (l) { return l.id; })
+        .concat(PROGS.filter(function (x) { return !st.pon[x.id]; }).map(function (x) { return x.id; }));
+      if (off.length) p.set('off', off.join(','));
+      if (A.evLen !== DEF.evLen) p.set('len', A.evLen);
+      if (A.basis !== DEF.basis) p.set('basis', A.basis);
+      [['ov', 'override'], ['rs', 'defResp'], ['ol', 'overlap']].forEach(function (m) { if (Math.abs(A[m[1]] - DEF[m[1]]) > .001) p.set(m[0], Math.round(A[m[1]] * 100)); });
+      return p.toString();
+    }
+    if (full) readUrl();
 
     /* ---- model ---- */
     function base(p, lv) {
@@ -365,7 +451,7 @@ Object.assign(window.ULComponents, {
       if (st.day !== 'annual') {
         L = DAYS[st.day].mw; s = shape(L, WIN[st.day], ctx);
         ds = st.day === 'avg' ? { out: s.R3, blocks: [] } : dispatch(s.R3, P);
-        r.base = L; r.stack = ds.out; r.blocks = ds.blocks; r.n = 24;
+        r.s = [L, s.R1, s.R2, ds.out]; r.blocks = ds.blocks; r.n = 24;
         r.pL = maxOf(L); pE = maxOf(s.R1); pR = maxOf(s.R2); r.pA = maxOf(ds.out);
         r.events = st.day === 'avg' ? 0 : 1; r.peakHour = L.indexOf(r.pL);
       } else {
@@ -383,9 +469,10 @@ Object.assign(window.ULComponents, {
         if (P > 0) order.forEach(function (di) { var o = dispatch(R3.slice(di * 24, di * 24 + 24), P).out; for (hh = 0; hh < 24; hh++) out[di * 24 + hh] = o[hh]; });
         r.pL = maxOf(D.year); pE = maxOf(R1); pR = maxOf(R2); r.pA = maxOf(out);
         var sampled = function (a) { var z = a.slice().sort(function (x, y) { return y - x; }); return Array.apply(null, Array(100)).map(function (_, kk) { return z[Math.round(kk / 99 * (N - 1))]; }); };
-        r.base = sampled(D.year); r.stack = sampled(out); r.n = 100; r.events = P > 0 ? EVENT_DAYS : 0;
+        r.s = [sampled(D.year), sampled(R1), sampled(R2), sampled(out)]; r.n = 100; r.events = P > 0 ? EVENT_DAYS : 0;
         r.peakHour = 0;
       }
+      r.base = r.s[0]; r.stack = r.s[3];
       r.c = { ee: r.pL - pE, rt: pE - pR, dr: pR - r.pA }; r.total = r.pL - r.pA;
       /* value: MW x $/kW-yr. EV managed charging is valued on its drop at the baseline peak hour of the chosen day */
       var ph = st.day === 'annual' ? 18 : r.peakHour;
@@ -405,24 +492,27 @@ Object.assign(window.ULComponents, {
         '<span class="ul-sc-box"><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="M3.5 8.5l3 3 6-7"/></svg></span>' +
         '<span class="ul-sc-text">' + label + '<i></i></span></label></li></ul>';
     };
+    var chev = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>';
     var layersEl = q('.ul-sim-layers');
     layersEl.innerHTML = LAYERS.map(function (l) {
-      var progs = full ? '<ul class="ul-sim-progs">' + PROGS.filter(function (p) { return p.layer === l.id; }).map(function (p) {
-        return '<li class="ul-sim-prog">' + check('data-prog="' + p.id + '"', p.name, true) +
-          '<span class="ul-sim-pmw" data-k="pm-' + p.id + '"></span><span class="ul-sim-pinfo" data-k="pi-' + p.id + '"></span></li>';
-      }).join('') + '</ul>' : '';
-      return '<article class="ul-card ul-sim-layer" data-layer="' + l.id + '"><div class="ul-sim-lh">' +
-        check('data-lon="' + l.id + '"', l.name, true) + '<span class="ul-sim-lmw"><span data-k="lm-' + l.id + '">0</span><i>MW</i></span></div>' +
+      var progs = PROGS.filter(function (p) { return p.layer === l.id; });
+      var body = full ? '<button type="button" class="ul-sim-ex" data-ex="' + l.id + '" aria-expanded="false"><span>Show programs</span> (' + progs.length + ')' + chev + '</button>' +
+        '<div class="ul-sim-lbody">' + (l.id === 'dr' ? '<div class="ul-sim-evlen"><b>Event length</b><div class="ul-sim-seg" data-seg="evLen">' +
+          [2, 3, 4].map(function (n) { return '<button type="button" data-v="' + n + '">' + n + ' hr</button>'; }).join('') +
+          '</div><small>Each customer is called once. Utilities see the most success with 2-hour events, and per-device capacity drops as events get longer.</small></div>' : '') +
+        '<ul class="ul-sim-progs">' + progs.map(function (p) {
+          return '<li class="ul-sim-prog">' + check('data-prog="' + p.id + '"', p.name, st.pon[p.id]) +
+            '<span class="ul-sim-pmw" data-k="pm-' + p.id + '"></span><span class="ul-sim-pinfo" data-k="pi-' + p.id + '"></span></li>';
+        }).join('') + '</ul></div>' : '';
+      return '<article class="ul-card ul-sim-layer" data-layer="' + l.id + '" style="--lc:' + LC[l.id] + '"><div class="ul-sim-lh">' +
+        check('data-lon="' + l.id + '"', l.name, st.lon[l.id]) + '<span class="ul-sim-lmw"><span data-k="lm-' + l.id + '">0</span><i>MW</i></span></div>' +
         '<p class="ul-sim-ld"><b>' + l.verb + '</b>' + l.desc + '</p>' +
         '<div class="ul-sim-seg" data-seg="lv" data-layer="' + l.id + '">' + LV.map(function (n, i) {
-          return '<button type="button" data-v="' + i + '"' + (i === 1 ? ' class="on"' : '') + '>' + n + '</button>';
-        }).join('') + '</div>' + (l.id === 'dr' ? '<p class="ul-sim-cap" data-k="drcap"></p>' : '') + progs + '</article>';
+          return '<button type="button" data-v="' + i + '">' + n + '</button>';
+        }).join('') + '</div>' + (l.id === 'dr' ? '<p class="ul-sim-cap" data-k="drcap"></p>' : '') + body + '</article>';
     }).join('');
 
     if (full) {
-      q('.ul-sim-bars').innerHTML = LAYERS.map(function (l) {
-        return '<div class="ul-sim-bar-row"><span>' + l.verb + ' &middot; ' + l.name + '</span><div class="ul-sim-track"><i data-k="bar-' + l.id + '"></i></div><output data-k="bv-' + l.id + '"></output></div>';
-      }).join('');
       var head = '<div class="ul-sim-trow th"><span>Program</span><span>Assets</span><span>Enrollment L / T / H</span><span>kW</span><span>$/kW-yr cap / energy / dist</span><span>Anc.</span><span>Note</span></div>';
       var rows = PROGS.map(function (p) {
         var en = p.en ? p.en.map(function (v, i) { return '<span class="lv" data-lvi="' + i + '">' + Math.round(v * 100) + '%</span>'; }).join(' / ')
@@ -434,11 +524,13 @@ Object.assign(window.ULComponents, {
       q('.ul-sim-tbl').innerHTML = head + rows;
       q('.ul-sim-refs').innerHTML = REFS.map(function (r) { return '<li><a href="' + r[1] + '" target="_blank" rel="noopener">' + r[0] + '</a></li>'; }).join('');
       q('.ul-sim-open').innerHTML = OPEN.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+      qa('[data-a]').forEach(function (i) { i.value = Math.round(A[i.dataset.a] * 100); });
     }
 
     /* ---- chart helpers ---- */
     var gridG = q('.ul-sim-gridg'), yEl = q('.ul-sim-y'), chart = q('.ul-sim-chart'), cross = q('.ul-sim-cross'), read = q('.ul-sim-read');
-    var pBase = q('.ul-sim-base'), pStack = q('.ul-sim-stack'), pArea = q('.ul-sim-area'), pGap = q('.ul-sim-gap');
+    var pBase = q('.ul-sim-base'), pStack = q('.ul-sim-stack');
+    var pBand = [q('.ul-sim-b-ee'), q('.ul-sim-b-rt'), q('.ul-sim-b-dr')];
     var ev = q('.ul-sim-ev'), evl = q('.ul-sim-evl'), xEl = q('.ul-sim-x', chart);
     function smooth(pts, cont) {
       var d = (cont ? 'L' : 'M') + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1), i;
@@ -455,7 +547,9 @@ Object.assign(window.ULComponents, {
 
     function draw(r) {
       var X = function (i) { return (i + .5) / r.n * 1000; };
-      lo = Math.floor(Math.min(minOf(r.base), minOf(r.stack)) / 2000) * 2000;
+      var zm = full && st.zoom && (st.day === 'winter' || st.day === 'summer');
+      q('.ul-sim-plot').classList.toggle('zm', zm);
+      lo = zm ? Math.floor(r.pL * .8 / 1000) * 1000 : Math.floor(Math.min.apply(null, r.s.map(minOf)) / 2000) * 2000;
       hi = Math.ceil(r.pL / 1000) * 1000; if (hi - lo < 4000) lo = hi - 4000;
       var step = (hi - lo) > 9000 ? 2000 : 1000, t, g = '', yl = '';
       for (t = lo; t <= hi; t += step) {
@@ -463,12 +557,12 @@ Object.assign(window.ULComponents, {
         yl += '<span style="top:' + (Y(t) / 260 * 100).toFixed(2) + '%">' + num(t) + '</span>';
       }
       gridG.innerHTML = g; yEl.innerHTML = yl;
-      var bp = r.base.map(function (v, i) { return [X(i), Y(v)]; }), sp = r.stack.map(function (v, i) { return [X(i), Y(v)]; });
-      pBase.setAttribute('d', smooth(bp));
-      var sd = smooth(sp);
-      pStack.setAttribute('d', sd);
-      pArea.setAttribute('d', sd + 'L' + X(r.n - 1).toFixed(1) + ' 260L' + X(0).toFixed(1) + ' 260Z');
-      pGap.setAttribute('d', sd + smooth(bp.slice().reverse(), true) + 'Z');
+      var S = r.s.map(function (a) { return a.map(function (v, i) { return [X(i), Y(v)]; }); });
+      pBase.setAttribute('d', smooth(S[0]));
+      pStack.setAttribute('d', smooth(S[3]));
+      [[0, 1], [1, 2], [2, 3]].forEach(function (b, i) {
+        pBand[i].setAttribute('d', smooth(S[b[0]]) + smooth(S[b[1]].slice().reverse(), true) + 'Z');
+      });
       xEl.innerHTML = st.day === 'annual' ? '<span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>'
         : '<span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span>';
       if (r.blocks.length && st.day !== 'annual') {
@@ -484,13 +578,14 @@ Object.assign(window.ULComponents, {
       st.h = Math.max(0, Math.min(cur.n - 1, i));
       var b = cur.base[st.h], s = cur.stack[st.h], px = (st.h + .5) / cur.n;
       cross.style.setProperty('--x', (px * 100) + '%');
-      cross.style.setProperty('--y', (Y(s) / 260 * 100) + '%');
+      cross.style.setProperty('--y', (Math.max(0, Math.min(248, Y(s))) / 260 * 100) + '%');
       var when = st.day === 'annual' ? 'Top ' + Math.max(1, Math.round(st.h / 99 * 100)) + '% of hours' : hourLabel(st.h);
       read.innerHTML = when + '<span>' + num(b) + '<small>baseline</small></span><span>' + num(s) + '<small>with stack</small></span><span><em>&minus;' + num(b - s) + '</em><small>MW</small></span>';
       chart.setAttribute('aria-valuemax', cur.n - 1); chart.setAttribute('aria-valuenow', st.h);
       var plotW = q('.ul-sim-plot').getBoundingClientRect().width, half = read.offsetWidth / 2, x = px * plotW;
       read.style.left = Math.max(half - x - 40, Math.min(plotW - half - x + 4, 0)) + 'px';   // keep the readout inside the card
     }
+    function set(k, v) { var n = q('[data-k="' + k + '"]'); if (n) n.innerHTML = v; }
     function drawEV(r) {
       var card = q('.ul-sim-evcard'); if (!card) return;
       var on = st.lon.dr && st.pon.ev; card.hidden = !on; if (!on) return;
@@ -502,41 +597,64 @@ Object.assign(window.ULComponents, {
       q('.ev-grid', card).innerHTML = g; q('.ul-sim-evy', card).innerHTML = yl;
       set('evnote', num(n) + ' enrolled EVs (' + Math.round(EVP.en[st.lv.dr] * 100) + '% of ' + num(EVP.assets) + '). Dashed: baseline charging. Solid: time-of-use rate plus peak smoothing, which moves evening load overnight. Values in MW. ' + (D.ev.note || 'Illustrative curves.'));
     }
+    /* keep every control in step with the state, so presets, links and resets all agree */
+    function sync() {
+      qa('.ul-sim-seg[data-seg]').forEach(function (seg) {
+        var k = seg.dataset.seg, v;
+        if (k === 'lv') v = st.lv[seg.dataset.layer];
+        else if (k === 'scn') v = (st.lv.ee === st.lv.rt && st.lv.rt === st.lv.dr) ? st.lv.ee : -1;
+        else if (k === 'evLen') v = A.evLen; else v = A.basis;
+        qa('button', seg).forEach(function (b) { var on = String(v) === b.dataset.v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+      });
+      LAYERS.forEach(function (l) {
+        var art = q('.ul-sim-layer[data-layer="' + l.id + '"]'), ex = q('.ul-sim-ex', art);
+        art.classList.toggle('open', !!st.open[l.id]);
+        if (ex) { ex.setAttribute('aria-expanded', !!st.open[l.id]); q('span', ex).textContent = st.open[l.id] ? 'Hide programs' : 'Show programs'; }
+      });
+      qa('[data-tabbtn]').forEach(function (b) { var on = b.dataset.tabbtn === st.view; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+      el.dataset.view = st.view;
+    }
 
     /* ---- render ---- */
-    function set(k, v) { var n = q('[data-k="' + k + '"]'); if (n) n.innerHTML = v; }
+    var DAYNAME = { winter: 'winter peak day', summer: 'summer peak day', avg: 'average day', annual: 'year' };
     function render() {
       var r = cur = run();
       draw(r);
       place(st.moved && st.h != null ? Math.min(st.h, r.n - 1) : (st.day === 'annual' ? 0 : r.peakHour));
-      var pct = r.total / r.pL * 100, annual = st.day === 'annual';
+      var pct = r.total / r.pL * 100, annual = st.day === 'annual', vt = r.val.cap + r.val.en + r.val.dist;
       set('red', num(r.total));
       set('redsub', one(pct) + '% of the ' + num(r.pL) + ' MW ' + (annual ? 'annual' : 'baseline') + ' peak.');
       set('after', num(r.pA) + ' <i>MW</i>');
       set('before', 'down from ' + num(r.pL) + ' MW baseline');
-      set('dr', one(r.tot.dr) + ' <i>MW</i>');
-      set('drsub', !st.lon.dr ? 'Demand Management is off' : st.day === 'avg' ? 'No event on an average day'
-        : annual ? A.evLen + '-hr events on ' + EVENT_DAYS + ' peak days' : A.evLen + '-hr events &middot; ' + num(r.tot.dr * A.evLen) + ' MWh');
-      var vt = r.val.cap + r.val.en + r.val.dist;
       set('val', money(vt) + ' <i>/ yr</i>');
       set('valsub', vt ? 'Capacity ' + money(r.val.cap) + ' &middot; energy ' + money(r.val.en) + ' &middot; distribution ' + money(r.val.dist) : 'Switch on a layer to see value');
+      set('mini', '<b>&minus;' + num(r.total) + ' MW</b><span>' + one(pct) + '% of peak</span><span>' + money(vt) + ' / yr</span>');
+      set('opencount', OPEN.length);
+      var zb = q('.ul-sim-zoom'); if (zb) { zb.hidden = !(st.day === 'winter' || st.day === 'summer'); zb.textContent = st.zoom ? 'Show full range' : 'Zoom to peak'; zb.setAttribute('aria-pressed', st.zoom); }
       set('chartnote', annual ? 'Annual load duration: all 8,760 hours, highest first.' : DAYS[st.day].label);
       set('drcap', !st.lon.dr ? '' : st.day === 'avg' ? 'Events are called on peak days. Pick a peak day or Annual to see dispatch.'
-        : annual ? 'Each customer is called once per event day, for ' + A.evLen + ' hr, on the ' + EVENT_DAYS + ' highest-peak days.'
-        : 'Each customer is called once, for ' + A.evLen + ' hr, staggered across the peak. ' + (r.c.dr >= r.tot.dr - .5 ? 'All ' + num(r.tot.dr) + ' MW lands on the peak.' : num(Math.max(0, r.c.dr)) + ' of ' + num(r.tot.dr) + ' MW lands on the peak.'));
+        : annual ? one(r.tot.dr) + ' MW dispatchable. Each customer is called once per event day, for ' + A.evLen + ' hr, on the ' + EVENT_DAYS + ' highest-peak days.'
+        : one(r.tot.dr) + ' MW dispatchable. Each customer is called once, for ' + A.evLen + ' hr, staggered across the peak. ' + (r.c.dr >= r.tot.dr - .5 ? 'All of it lands on the peak.' : num(Math.max(0, r.c.dr)) + ' MW lands on the peak.'));
+      var ctot = 0, parts = [];
       LAYERS.forEach(function (l) {
+        var c = st.lon[l.id] ? Math.max(0, r.c[l.id]) : 0; ctot += c;
         set('lm-' + l.id, st.lon[l.id] ? signed(r.c[l.id]) : '0');
         q('.ul-sim-layer[data-layer="' + l.id + '"]').classList.toggle('off', !st.lon[l.id]);
+        if (c > .5) parts.push(l.verb + ' takes <b>' + num(c) + ' MW</b>');
       });
+      LAYERS.forEach(function (l) {
+        var c = st.lon[l.id] ? Math.max(0, r.c[l.id]) : 0, cb = q('[data-k="cb-' + l.id + '"]');
+        if (cb) cb.style.width = (ctot > 0 ? c / ctot * 100 : 0) + '%';
+        set('ck-' + l.id, num(c) + ' MW');
+      });
+      set('story', ctot > .5
+        ? (annual ? 'Across the year' : 'On the ' + DAYNAME[st.day]) + ', the stack lowers the peak from <b>' + num(r.pL) + '</b> to <b>' + num(r.pA) + ' MW</b>, a ' + one(pct) + '% cut. ' +
+          parts.slice(0, -1).concat(parts.length > 1 ? ['and ' + parts[parts.length - 1]] : parts).join(parts.length > 2 ? ', ' : ' ') + '.'
+        : 'Switch on a layer to see the stack take load off the peak.');
       if (full) {
-        var mxc = Math.max(1, r.c.ee, r.c.rt, r.c.dr);
-        LAYERS.forEach(function (l) {
-          q('[data-k="bar-' + l.id + '"]').style.width = (st.lon[l.id] ? Math.max(0, r.c[l.id]) / mxc * 100 : 0) + '%';
-          set('bv-' + l.id, signed(st.lon[l.id] ? r.c[l.id] : 0) + ' MW');
-        });
         PROGS.forEach(function (p) {
           var m = r.mw[p.id], lvl = st.lv[p.layer], bm = p.en ? Math.round(p.en[lvl] * 100) + '% of ' + (p.assets >= 1e6 ? (p.assets / 1e6) + 'M' : num(p.assets)) : (p.pct[lvl] * 100).toFixed(1) + '% load reduction';
-          set('pm-' + p.id, p.ev ? (m ? '&minus;' + one(m) : '0') + ' MW' : (m ? '&minus;' + one(m) + ' MW' : '0 MW'));
+          set('pm-' + p.id, (m ? '&minus;' + one(m) : '0') + ' MW');
           set('pi-' + p.id, p.ev ? bm + ' &middot; shifts charging overnight' : p.red ? bm + ' enrolled' + (p.def ? ', ' + Math.round(A.defResp * 100) + '% response' : '')
             : p.pct ? bm : bm + ' &middot; ' + one(p.kw * (p.grow ? Math.pow(p.grow, lvl + 1) : 1) * durF(p.der)) + ' kW' + (p.opt ? ' &middot; ' + Math.round(A.override * 100) + '% override' : ''));
           set('tm-' + p.id, m ? one(m) + ' MW at ' + LV[lvl] : '');
@@ -549,8 +667,10 @@ Object.assign(window.ULComponents, {
           : 'Simplified Assumptions tab: capacity $102 to $189/kW-yr, energy $6 to $25 and distribution $10 to $31.');
         qa('[data-o]').forEach(function (o) { o.textContent = Math.round(A[o.dataset.o] * 100) + '%'; });
         drawEV(r);
+        try { history.replaceState(null, '', '?' + qs()); } catch (e) {}
       }
-      qa('[data-cta]').forEach(function (a) { a.href = '/demand-stack-simulator/?day=' + st.day; });
+      qa('[data-cta]').forEach(function (a) { a.href = '/demand-stack-simulator/?' + qs(); });
+      sync();
     }
 
     /* ---- wiring ---- */
@@ -561,14 +681,27 @@ Object.assign(window.ULComponents, {
     });
     qa('[data-lon]').forEach(function (i) { i.addEventListener('change', function () { st.lon[i.dataset.lon] = i.checked; render(); }); });
     qa('[data-prog]').forEach(function (i) { i.addEventListener('change', function () { st.pon[i.dataset.prog] = i.checked; render(); }); });
+    function copyLink(btn) {
+      var url = location.origin + location.pathname + '?' + qs(), done = function () { btn.textContent = 'Link copied'; setTimeout(function () { btn.textContent = 'Copy link'; }, 1600); };
+      var fallback = function () { var t = document.createElement('textarea'); t.value = url; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) {} t.remove(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fallback); else fallback();
+    }
     el.addEventListener('click', function (e) {
-      var b = e.target.closest('.ul-sim-seg button'); if (!b) return;
-      var seg = b.parentNode, key = seg.dataset.seg;
-      qa('button', seg).forEach(function (x) { x.classList.toggle('on', x === b); });
-      if (key === 'lv') st.lv[seg.dataset.layer] = +b.dataset.v;
-      if (key === 'evLen') A.evLen = +b.dataset.v;
-      if (key === 'basis') A.basis = b.dataset.v;
-      render();
+      var b = e.target.closest('.ul-sim-seg button');
+      if (b) {
+        var seg = b.parentNode, k = seg.dataset.seg, v = b.dataset.v;
+        if (k === 'lv') st.lv[seg.dataset.layer] = +v;
+        else if (k === 'scn') st.lv.ee = st.lv.rt = st.lv.dr = +v;
+        else if (k === 'evLen') A.evLen = +v;
+        else if (k === 'basis') A.basis = v;
+        render(); return;
+      }
+      var x = e.target.closest('[data-ex]'); if (x) { st.open[x.dataset.ex] = !st.open[x.dataset.ex]; sync(); return; }
+      var t = e.target.closest('[data-tabbtn]'); if (t) { st.view = t.dataset.tabbtn; sync(); return; }
+      var a = e.target.closest('[data-act]');
+      if (a && a.dataset.act === 'zoom') { st.zoom = !st.zoom; render(); return; }
+      if (a && a.dataset.act === 'copy') copyLink(a);
+      if (a && a.dataset.act === 'reset') location.replace(location.pathname);
     });
     qa('[data-a]').forEach(function (i) {
       i.addEventListener('input', function () { A[i.dataset.a] = +i.value / 100; render(); });
