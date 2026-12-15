@@ -20,10 +20,13 @@ visits: anyone who already has the old `index.html` cached can still open it wit
 ## Using the viewer
 - Click a graphic (3D view or list). Drop an image on a wall, on a list row, or on the drop zone. Ctrl/Cmd+V pastes.
 - Fit (cover, contain, stretch), zoom, position and background colour update live.
-- "Download template PNG" gives an exact-ratio guide (1 ft grid, 6 in safe area, TOP marker) to design on.
-- Images and settings autosave in this browser. "Save project" and "Open project" move everything between computers.
-- Views: Overview, Front, Back, Top, Meeting room (flies inside). Keys: [ and ] step through graphics, F flies to it.
+- "Download template PNG" gives an exact-ratio guide (1 ft grid, 6 in safe area, TOP marker) to design on. The floor template also marks where the hanging ring sits.
+- **Move items**: turn it on in the 3D view and drag any piece (meeting room, bar, kiosk wall, arcade, tower, each high-top table) across the floor. Q and E turn it, arrow keys nudge (Shift for bigger steps). The inspector has X, Z and turn sliders and "Reset item". "Reset whole layout" is in the list.
+- **Trim lights** toggles the ceiling truss, light bars and the glow on the floor.
+- Views: Front and Back (corner views, entrance corner is south-east), Top, Meeting room (flies inside, follows the room if you move it).
+- Images, positions and settings autosave in this browser. "Save project" and "Open project" move everything between computers.
+- Keys: [ and ] step through graphics, F flies to it, Esc deselects.
 
 ## The layout is a planning model
-Sizes and positions come from screenshots of the 3D model, not a builder's drawing. Confirm final sizes,
+Sizes and starting positions are read from screenshots of the client's 3D model, not a builder's drawing. Confirm final sizes,
 bleed and safe margins with the booth builder and printer before sending files to print.
