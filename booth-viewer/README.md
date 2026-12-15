@@ -10,7 +10,7 @@ The browser decrypts the page after the right password is typed. Anyone with the
 nobody can read the viewer from the repo.
 
 ### Change the password or update the viewer
-The readable source lives in the private "Uplight Marketing Claude" Claude Project (`booth-viewer/source.html`).
+The readable source (`source.html`) is kept out of this repo. Ask the booth-viewer owner for it, or have Claude rebuild it from a fresh description.
 ```
 BOOTH_PASSWORD='a new password, 12+ characters' node build-protected.mjs source.html > index.html
 ```
