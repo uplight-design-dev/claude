@@ -406,19 +406,6 @@ p code,.step code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-s
 .cu-grads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
 .cu-grads>div{border:1px solid var(--border);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px}
 .cu-grads i{height:72px;border-radius:8px;border:1px solid var(--border);background-color:#fff}.cu-grads b{font-size:14px;margin-top:6px}.cu-grads small{font-size:11px;color:var(--muted)}.cu-grads span{font-size:12.5px;line-height:1.45;color:var(--muted)}
-.cu-theory{display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;align-items:start;margin:16px 0}
-.cu-wheel{position:relative;width:300px;height:300px;border-radius:50%;background:conic-gradient(hsl(0 100% 62%),hsl(60 100% 62%),hsl(120 100% 62%),hsl(180 100% 62%),hsl(240 100% 62%),hsl(300 100% 62%),hsl(360 100% 62%));color:var(--text)}
-.cu-wheel:before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--bg);opacity:.72}
-.cu-wheel:after{content:"";position:absolute;inset:44px;border-radius:50%;background:var(--bg)}
-.cu-wheel svg{position:absolute;inset:0;width:100%;height:100%;z-index:2;overflow:visible}
-.cu-wc{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:11px;line-height:1.3;color:var(--muted);z-index:1;pointer-events:none}
-.cu-wnote{font-size:12px!important;line-height:1.5;color:var(--muted)!important;margin:12px 0 0!important}
-.cu-points{display:flex;flex-direction:column;gap:10px}
-.cu-points>div{border:1px solid var(--border);border-radius:12px;padding:14px 16px}.cu-points b{font-size:14.5px}.cu-points p{margin:5px 0 0;font-size:13.5px;line-height:1.55;color:var(--muted)}
-.cu-lum .cu-l{display:grid;grid-template-columns:20px 150px minmax(0,1fr) 46px;gap:12px;align-items:center;padding:9px 16px;border-bottom:1px solid var(--border);font-size:13.5px}
-.cu-lum .cu-l:last-child{border-bottom:0}.cu-l i{width:20px;height:20px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(127,127,127,.35)}
-.cu-lt{height:10px;border-radius:6px;background:var(--surface);overflow:hidden;border:1px solid var(--border)}.cu-lt u{display:block;height:100%;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(127,127,127,.35)}
-.cu-l em{font-style:normal;font-size:11.5px;color:var(--muted);text-align:right}
 .cu-pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:14px 0}
 .cu-p{position:relative;border-radius:12px;padding:14px;min-height:118px;display:flex;flex-direction:column;gap:3px;box-shadow:inset 0 0 0 1px rgba(127,127,127,.3);font-family:'MarkOT',sans-serif}
 .cu-pa{font-size:34px;line-height:1;font-weight:700;letter-spacing:-.03em}.cu-p b{font-size:13px;margin-top:auto}.cu-p small{font-size:11.5px;opacity:.85}
@@ -431,12 +418,32 @@ p code,.step code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-s
 .cu-rc2>b{font-size:14px;padding:12px 14px 2px}.cu-rc2>span{font-size:12px;line-height:1.55;color:var(--muted);padding:0 14px 14px}
 .cu-rc2 code{font-size:11px}
 @media(min-width:900px){.cu-meas{grid-template-columns:1fr 1fr}}
-@media(max-width:1179px){.cu-theory{grid-template-columns:1fr}.cu-wheel{margin:0 auto}}
+@media(max-width:1179px){}
 @media(max-width:899px){.cu-r{grid-template-columns:44px minmax(0,1fr)}.cu-r .cu-rb{grid-column:1 / -1}.cu-r .cu-rc{grid-column:1 / -1;flex-direction:row;gap:14px}.cu-take{grid-template-columns:1fr}}
-@media(max-width:639px){.cu-grads{grid-template-columns:1fr}.cu-lum .cu-l{grid-template-columns:20px 112px minmax(0,1fr) 40px}.cu-bar.big{flex-wrap:nowrap}.cu-bar.big i small{display:none}.cu-wheel{transform:scale(.88);transform-origin:top center;margin-bottom:-34px}}
+@media(max-width:639px){.cu-grads{grid-template-columns:1fr}.cu-bar.big{flex-wrap:nowrap}.cu-bar.big i small{display:none}}
 .tb{white-space:nowrap}
 .cu-r{grid-template-columns:44px 150px minmax(0,1fr) 132px}
 .cu-rc span{white-space:nowrap}
 .cu-bar.big{align-items:stretch}
 .cu-r>*{min-width:0}.cu-rb span,.cu-rb em{overflow-wrap:anywhere}
 .cu-five{margin:12px 0 0!important;font-size:13px!important;line-height:1.5;color:var(--muted)!important}.cu-five b{color:var(--text)}.cu-five s{display:inline-block;width:10px;height:10px;border-radius:3px;background:#00e297;margin-right:7px}
+
+/* color theory map */
+.cu-map{margin:14px 0 10px}
+.cu-plot{position:relative;height:260px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:linear-gradient(to bottom,rgba(255,255,255,.55),rgba(255,255,255,0) 50%,rgba(0,0,0,.5)),linear-gradient(to right,hsl(0 100% 50%),hsl(60 100% 50%),hsl(120 100% 50%),hsl(180 100% 50%),hsl(240 100% 50%),hsl(300 100% 50%),hsl(360 100% 50%))}
+.cu-plot:before{content:"";position:absolute;inset:0;background:var(--bg);opacity:.82}
+.cu-plot svg{position:absolute;inset:0;width:100%;height:100%}
+.cu-ln{stroke:var(--text);stroke-width:1.5;vector-effect:non-scaling-stroke;opacity:.5}.cu-ln.d{stroke-dasharray:5 5}
+.cu-ann{position:absolute;transform:translate(-50%,-50%);font-size:11px;font-weight:500;color:var(--muted);background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.cu-dot{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.cu-dot i{width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2.5px #fff,0 0 0 3.5px rgba(0,0,0,.28);flex:none}
+.cu-dot em{font-style:normal;font-size:11.5px;font-weight:500;color:var(--text);position:absolute;top:50%;transform:translateY(-50%)}
+.cu-dot.r em{left:30px}.cu-dot.l em{right:30px}
+.cu-ay{position:absolute;left:10px;font-size:10.5px;font-weight:500;color:var(--muted)}.cu-ay.t{top:8px}.cu-ay.b{bottom:8px}
+.cu-ax{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);padding:6px 2px 0;font-family:ui-monospace,Menlo,monospace}
+.cu-mleg{display:none}
+.cu-why{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}
+.cu-why li{font-size:13.5px;line-height:1.5;color:var(--muted)}.cu-why b{color:var(--text);font-weight:600}
+@media(max-width:639px){.cu-dot em,.cu-ann{display:none}.cu-mleg{display:flex}.cu-why{grid-template-columns:1fr}.cu-plot{height:200px}}
+.cu-dot.b em{left:50%;top:32px;transform:translateX(-50%)}
+.cu-demo .tb{font-size:16px;padding:11px 20px 14px}
