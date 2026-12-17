@@ -456,3 +456,21 @@ p code,.step code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-s
 .cu-dot em{background:#fff;color:#111;padding:2px 8px;border-radius:999px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
 .cu-dot.r em{left:32px}.cu-dot.l em{right:32px}.cu-dot.b em{top:34px}
 .cu-ay{background:#fff;color:#111;padding:1px 7px;border-radius:999px;left:10px}
+
+/* map v3: bigger unlabeled dots + hover card */
+.cu-plot{overflow:visible}
+.cu-dot{display:block;width:30px;height:30px;cursor:pointer;outline:none;z-index:2;transition:transform .18s var(--ease)}
+.cu-dot i{display:block;width:30px;height:30px;box-shadow:0 0 0 3px #fff,0 0 0 4px rgba(0,0,0,.3),0 4px 10px rgba(0,0,0,.25)}
+.cu-dot:hover,.cu-dot:focus-visible{transform:translate(-50%,-50%) scale(1.14);z-index:5}
+.cu-dot:focus-visible i{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--accent)}
+.cu-dot em{display:none}
+.cu-tip{position:absolute;left:50%;bottom:calc(100% + 14px);transform:translate(-50%,6px) scale(.96);min-width:176px;padding:12px 14px;border-radius:12px;background:#111;color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.1);display:flex;flex-direction:column;gap:3px;opacity:0;pointer-events:none;transition:opacity .15s,transform .2s var(--ease);text-align:left;font-family:'MarkOT',sans-serif;white-space:nowrap}
+.cu-dot.dn .cu-tip{bottom:auto;top:calc(100% + 14px)}
+.cu-dot.hl .cu-tip{left:0;transform:translate(-8px,6px) scale(.96)}.cu-dot.hr .cu-tip{left:auto;right:0;transform:translate(8px,6px) scale(.96)}
+.cu-dot:hover .cu-tip,.cu-dot:focus .cu-tip{opacity:1;transform:translate(-50%,0) scale(1)}
+.cu-dot.hl:hover .cu-tip,.cu-dot.hl:focus .cu-tip{transform:translate(-8px,0) scale(1)}.cu-dot.hr:hover .cu-tip,.cu-dot.hr:focus .cu-tip{transform:translate(8px,0) scale(1)}
+.cu-tip:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;border-radius:12px 12px 0 0;background:var(--c)}
+.cu-tip b{font-size:14px;margin-top:2px}.cu-tip code{font-size:12px;background:none;border:0;padding:0;color:rgba(255,255,255,.7)}
+.cu-tip u{text-decoration:none;font-size:13px;font-weight:700;margin-top:4px}
+.cu-tip small{font-size:11px;color:rgba(255,255,255,.55)}.cu-tip small.ok{color:#00e297}.cu-tip small.mid{color:#ffd900}.cu-tip small.lo{color:#ff845a}
+@media(max-width:639px){.cu-dot,.cu-dot i{width:24px;height:24px}.cu-dot .cu-tip{min-width:160px}.cu-plot{height:220px}}
