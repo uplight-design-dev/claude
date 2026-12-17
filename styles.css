@@ -128,10 +128,11 @@ p strong{color:var(--text);font-weight:500}
 .callout strong{color:var(--text);font-weight:500}
 .empty{padding:32px;border:1px dashed var(--borderStrong);border-radius:12px;background:var(--surface)}
 .empty b{display:block;font-size:16px;font-weight:500;margin-bottom:8px}.empty span{font-size:15px;line-height:1.65;color:var(--muted)}
-.swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tier{margin:26px 0 2px;font-size:15px;font-weight:600}.tier-note{margin:0 0 12px!important;font-size:13.5px!important;color:var(--muted)}
 .sw{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:transform .12s var(--ease),border-color .15s}
 .sw:hover{border-color:var(--borderStrong)}.sw:active{transform:scale(.98)}
-.sw i{height:96px}.sw span{padding:10px 12px;font-size:14px;font-weight:500}.sw small{display:block;font-size:12px;color:var(--muted);font-weight:400;font-family:ui-monospace,Menlo,monospace}
+.sw i{height:84px;border-bottom:1px solid var(--border)}.sw span{padding:10px 12px;font-size:14px;font-weight:500}.sw small{display:block;font-size:12px;color:var(--muted);font-weight:400;font-family:ui-monospace,Menlo,monospace}
 .table{overflow-x:auto;border:1px solid var(--border);border-radius:12px}
 .tr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) 110px;gap:16px;padding:16px 20px;border-bottom:1px solid var(--border);align-items:center;min-width:560px;font-size:14px;color:var(--muted)}
 .tr:last-child{border:0}.tr.th{background:var(--surface);font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;padding:12px 20px}

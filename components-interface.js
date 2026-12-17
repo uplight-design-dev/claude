@@ -197,7 +197,7 @@ Object.assign(window.ULComponents, {
     var feed = root.querySelector('.ul-feed'), list = feed.firstElementChild;
     var every = +feed.dataset.interval, max = +feed.dataset.max, paused = false, n = 0;
     var pool = [
-      ['B', 'Brand skill updated', 'The UCC 2027 palette is in the catalog', '#0047ff', '#00e297'],
+      ['B', 'Brand skill updated', 'The Uplight palette is in the catalog', '#0047ff', '#00e297'],
       ['T', 'New template', 'The quarterly deck is ready to use', '#000f9f', '#0047ff'],
       ['P', 'Prompt added', 'Webinar follow-up email, tested', '#0047ff', '#000f9f'],
       ['R', 'Review requested', 'Landing page copy needs a second look', '#00b87a', '#0047ff'],
