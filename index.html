@@ -82,7 +82,7 @@
 
     <section class="page" data-id="contribute" data-group="Get started" data-title="Adding to Labs" data-desc="How to submit a new skill, template or brand asset to Labs." data-soon></section>
 
-    <section class="page" data-id="colors" data-group="Brand" data-title="Colors" data-desc="The Uplight palette and gradients, with values you can copy.">
+    <section class="page" data-id="colors" data-group="Brand" data-title="Colors" data-desc="The Uplight palette, plus how color is actually used on uplight.com: ratios, roles, theory and safe pairs.">
       <h2 id="palette">Uplight palette</h2>
       <p>The core Uplight colors. Select a swatch to copy its hex value.</p>
       <h3 class="tier">Primary</h3>
@@ -115,6 +115,192 @@
       <h2 id="gradients">Gradients</h2>
       <p>Examples built from the palette.</p>
       <div class="grid2"><div style="height:88px;border-radius:12px;background:linear-gradient(90deg,#0047ff,#00e297)"></div><div style="height:88px;border-radius:12px;background:linear-gradient(90deg,#000f9f,#0047ff)"></div><div style="height:88px;border-radius:12px;background:linear-gradient(90deg,#ccd6ff,#ccffd5)"></div><div style="height:88px;border-radius:12px;background:linear-gradient(90deg,#005640,#00e297)"></div></div>
+      <h2 id="ratio">How Uplight uses color</h2>
+      <p>Open any page on uplight.com and one thing stands out: <b>color is rationed</b>. The canvas is white, the text is near-black, and two saturated colors (Bright Blue and Bright Green) do all of the signalling. Everything below was measured from the live site (home, platform and demand response pages, Dec 2026), not guessed.</p>
+      <div class="cu-ratio">
+        <div class="cu-rh"><b>The Uplight ratio</b><span>A working guideline derived from the audit. Use it when you lay out a page, slide or email.</span></div>
+        <div class="cu-bar big">
+          <i style="flex:75;background:#fff;color:#111;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)"><b>75%</b><span>Neutral</span><small>White canvas, black / #111 text, Grey 1 surfaces</small></i>
+          <i style="flex:20;background:#0047ff;color:#fff"><b>20%</b><span>Bright Blue</span><small>Links, buttons, labels, stats</small></i>
+          <i style="flex:5;background:#00e297"></i>
+        </div>
+        <p class="cu-five"><s></s><b>5% Everything else.</b> Bright Green first, then Coral and the tints. One spark per screen.</p>
+      </div>
+      <h3 class="tier">What the site actually does</h3>
+      <p class="tier-note">Averaged across three pages. Text share counts visible characters. Surface share counts how much of the full page each flat fill covers.</p>
+      <div class="cu-meas">
+        <div><span class="cu-cap">Share of text, by color</span>
+          <div class="cu-bar"><i style="flex:47.1;background:#111"><b>47</b></i><i style="flex:21.1;background:#0047ff"><b>21</b></i><i style="flex:19.1;background:#fff;color:#111;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)"><b>19</b></i><i style="flex:11.6;background:#88889c"><b>12</b></i><i style="flex:1.1;background:#00e297"></i></div>
+          <div class="cu-lg"><span><s style="background:#111"></s>Black + #111 <em>47%</em></span><span><s style="background:#0047ff"></s>Bright Blue <em>21%</em></span><span><s style="background:#fff;box-shadow:inset 0 0 0 1px #aaa"></s>White (on dark) <em>19%</em></span><span><s style="background:#88889c"></s>Grey text <em>12%</em></span><span><s style="background:#00e297"></s>Bright Green <em>1%</em></span></div>
+        </div>
+        <div><span class="cu-cap">Share of page surface</span>
+          <div class="cu-bar"><i style="flex:48.5;background:#fff;color:#111;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)"><b>49</b></i><i style="flex:38.8;background:repeating-linear-gradient(45deg,#8a93a8 0 6px,#a1a9bb 6px 12px)"><b>39</b></i><i style="flex:9.1;background:linear-gradient(90deg,#ccd6ff,#e9edff)"><b style="color:#111">9</b></i><i style="flex:2.7;background:#f2f2f2"></i><i style="flex:.7;background:#0047ff"></i></div>
+          <div class="cu-lg"><span><s style="background:#fff;box-shadow:inset 0 0 0 1px #aaa"></s>White <em>49%</em></span><span><s style="background:repeating-linear-gradient(45deg,#8a93a8 0 3px,#a1a9bb 3px 6px)"></s>Photography <em>39%</em></span><span><s style="background:linear-gradient(90deg,#ccd6ff,#e9edff)"></s>Periwinkle wash <em>9%</em></span><span><s style="background:#f2f2f2;box-shadow:inset 0 0 0 1px #ccc"></s>Light grey <em>3%</em></span><span><s style="background:#0047ff"></s>Blue, green, black <em>&lt;1%</em></span></div>
+        </div>
+      </div>
+      <div class="cu-take">
+        <div><b>Neutrals do the work.</b><p>Roughly 78% of text and about half of all surface is white, black or grey. This is what makes the two bright colors read as <i>signals</i> instead of decoration.</p></div>
+        <div><b>Blue is the voice.</b><p>Bright Blue carries a fifth of all text and every primary action. It is the most-declared color in the stylesheet (530 times).</p></div>
+        <div><b>Green is a spark.</b><p>Bright Green is about 1% of text and well under 1% of surface, yet it is the second most-declared color (219 times). Rare is what makes it pop.</p></div>
+      </div>
+
+      <h2 id="roles">Color roles</h2>
+      <p>Every color has a job. This table maps each palette color to what it does on uplight.com and how much evidence there is for it. <b>Declarations</b> counts how many times the hex appears in the site's compiled CSS.</p>
+      <div class="box cu-roles">
+        <div class="cu-r"><i class="cu-sw" style="background:#0047ff"></i><div class="cu-rn"><b>Bright Blue</b><small class="mono">#0047ff · 0,71,255</small></div><div class="cu-rb"><b>Voice and action</b><span>Links, labels, nav, stat numbers, primary buttons, outline buttons, card titles, footer links.</span><em>530 declarations · 21% of text · tokens <code>text-blue</code> <code>bg-blue</code></em></div><div class="cu-rc"><span class="mono">6.3:1 <u>on white</u></span><span class="mono">3.3:1 <u>on black</u></span></div></div>
+        <div class="cu-r"><i class="cu-sw" style="background:#00e297"></i><div class="cu-rn"><b>Bright Green</b><small class="mono">#00e297 · 0,226,151</small></div><div class="cu-rb"><b>Spark and emphasis</b><span>Contact pill, hero CTA (with blue text), headlines on dark, link hover state.</span><em>219 declarations · 1% of text · <code>text-green</code> <code>bg-green</code></em></div><div class="cu-rc"><span class="mono">1.7:1 <u>on white</u></span><span class="mono">12.3:1 <u>on black</u></span></div></div>
+        <div class="cu-r"><i class="cu-sw" style="background:#000000"></i><div class="cu-rn"><b>Black</b><small class="mono">#000000 · 0,0,0</small></div><div class="cu-rb"><b>Headlines</b><span>Headlines and the highest-contrast text on white.</span><em>Headline text is <code>#000</code> · <code>text-black</code></em></div><div class="cu-rc"><span class="mono">21.0:1 <u>on white</u></span><span class="mono">1.0:1 <u>on black</u></span></div></div>
+        <div class="cu-r"><i class="cu-sw" style="background:#111111"></i><div class="cu-rn"><b>Ink</b><small class="mono">#111111 · 17,17,17</small></div><div class="cu-rb"><b>Body text</b><span>Paragraph copy. Slightly softer than pure black, so long reading is easier on the eye.</span><em><code>#111</code> · 20 declarations · not in the Figma palette</em></div><div class="cu-rc"><span class="mono">18.9:1 <u>on white</u></span><span class="mono">1.1:1 <u>on black</u></span></div></div>
+        <div class="cu-r"><i class="cu-sw" style="background:#ffffff"></i><div class="cu-rn"><b>White</b><small class="mono">#ffffff · 255,255,255</small></div><div class="cu-rb"><b>Canvas and reverse text</b><span>The page background, and every piece of text that sits on a dark or photo section.</span><em>Page canvas ≈ 49% of surface · 19% of text</em></div><div class="cu-rc"><span class="mono">1.0:1 <u>on white</u></span><span class="mono">21.0:1 <u>on black</u></span></div></div>
+        <div class="cu-r"><i class="cu-sw" style="background:#000f9f"></i><div class="cu-rn"><b>Ocean Dark Blue</b><small class="mono">#000f9f · 0,15,159</small></div><div class="cu-rb"><b>Deep sections</b><span>Dark feature bands where white text and green headlines sit.</span><em>13 declarations · <code>bg-blue-dark</code> <code>text-blue-dark</code></em></div><div class="cu-rc"><span class="mono">13.4:1 <u>on white</u></span><span class="mono">1.6:1 <u>on black</u></span></div></div>
+        <div class="cu-r"><i class="cu-sw" style="background:#ccd6ff"></i><div class="cu-rn"><b>Periwinkle</b><small class="mono">#ccd6ff · 204,214,255</small></div><div class="cu-rb"><b>Soft wash</b><span>Fades behind hero cards and panels. Used as a gradient to transparent, not as a flat fill.</span><em>89 declarations · <code>#ccd6ff → transparent</code></em></div><div class="cu-rc"><span class="mono">1.4:1 <u>on white</u></span><span class="mono">14.6:1 <u>on black</u></span></div></div>
+        <div class="cu-r"><i class="cu-sw" style="background:#f2f2f2"></i><div class="cu-rn"><b>Grey 1</b><small class="mono">#f2f2f2 · 242,242,242</small></div><div class="cu-rb"><b>Surfaces and dividers</b><span>Light panels, input backgrounds, rules. Cards on solution pages use close neighbours (#fafafa, #f7f7f7).</span><em>43 declarations · ≈ 3% of surface</em></div><div class="cu-rc"><span class="mono">1.1:1 <u>on white</u></span><span class="mono">18.8:1 <u>on black</u></span></div></div>
+        <div class="cu-r"><i class="cu-sw" style="background:#ff845a"></i><div class="cu-rn"><b>Coral</b><small class="mono">#ff845a · 255,132,90</small></div><div class="cu-rb"><b>Rare highlight</b><span>One-off accent text and small badges. Never a button.</span><em>7 declarations · 0.4% of home text · <code>text-orange</code></em></div><div class="cu-rc"><span class="mono">2.4:1 <u>on white</u></span><span class="mono">8.7:1 <u>on black</u></span></div></div>
+        <div class="cu-r"><i class="cu-sw" style="background:#ccffd5"></i><div class="cu-rn"><b>Snowy Mint</b><small class="mono">#ccffd5 · 204,255,213</small></div><div class="cu-rb"><b>Soft green tint</b><span>Tinted panels where a green mood is wanted without the neon.</span><em>6 declarations. Rare on the site</em></div><div class="cu-rc"><span class="mono">1.1:1 <u>on white</u></span><span class="mono">18.8:1 <u>on black</u></span></div></div>
+        <div class="cu-r"><i class="cu-sw" style="background:#ffd900"></i><div class="cu-rn"><b>Yellow</b><small class="mono">#ffd900 · 255,217,0</small></div><div class="cu-rb"><b>Illustration and data</b><span>Not found anywhere in uplight.com CSS (0 declarations). Use for charts and campaign art, not UI.</span><em>Palette only</em></div><div class="cu-rc"><span class="mono">1.4:1 <u>on white</u></span><span class="mono">15.2:1 <u>on black</u></span></div></div>
+        <div class="cu-r"><i class="cu-sw" style="background:#005640"></i><div class="cu-rn"><b>Rain Forest Green</b><small class="mono">#005640 · 0,86,64</small></div><div class="cu-rb"><b>Illustration and data</b><span>Not found in uplight.com CSS (0 declarations). A dark green for charts and print.</span><em>Palette only</em></div><div class="cu-rc"><span class="mono">8.7:1 <u>on white</u></span><span class="mono">2.4:1 <u>on black</u></span></div></div>
+        <div class="cu-r"><i class="cu-sw" style="background:#88889c"></i><div class="cu-rn"><b>Grey text</b><small class="mono">#88889c · 136,136,156</small></div><div class="cu-rb"><b>Secondary text</b><span>Menu descriptions and quiet captions. Only for text 14px and up, never for essential content.</span><em><code>#88889c</code> · 12% of text · site-only color</em></div><div class="cu-rc"><span class="mono">3.5:1 <u>on white</u></span><span class="mono">6.0:1 <u>on black</u></span></div></div>
+      </div>
+      <h3 class="tier">Gradients seen on uplight.com</h3>
+      <p class="tier-note">Four gradients are in use. All run from a brand color to <i>transparent</i> or to another brand color. They are never rainbow.</p>
+      <div class="cu-grads">
+        <div><i style="background:linear-gradient(to top,#ccd6ff,rgba(204,214,255,0))"></i><b>Periwinkle fade</b><small class="mono">#ccd6ff → transparent</small><span>Hero cards and soft panels.</span></div>
+        <div><i style="background:linear-gradient(rgba(0,71,255,0),#0047ff)"></i><b>Blue overlay</b><small class="mono">transparent → #0047ff</small><span>Darkens photos so white text stays readable.</span></div>
+        <div><i style="background:linear-gradient(#000,#0047ff)"></i><b>Black to blue</b><small class="mono">#000 → #0047ff</small><span>Full-bleed dark sections.</span></div>
+        <div><i style="background:linear-gradient(#0047ff,#0047ff,#4c9dc4)"></i><b>Blue to sky</b><small class="mono">#0047ff → #4c9dc4</small><span>Used once. #4c9dc4 is <u>not</u> a palette color, so don't copy it.</span></div>
+      </div>
+
+      <h2 id="theory">Color theory behind the palette</h2>
+      <p>The Uplight palette is not a random set of bright colors. It follows a few clear principles, which is why the colors sit together so well. Knowing them helps you make new choices that still feel like Uplight.</p>
+      <div class="cu-theory">
+        <div class="cu-wheel-wrap">
+          <div class="cu-wheel"><svg viewBox="0 0 300 300" role="img" aria-label="Uplight colors plotted on a hue wheel">
+<line x1="80.1" y1="224.2" x2="229.3" y2="85.9" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" opacity=".55"/>
+<line x1="80.1" y1="224.2" x2="183.1" y2="241.4" stroke="currentColor" stroke-width="1.5" opacity=".55"/>
+<circle cx="253.0" cy="238.2" r="11" fill="#ccffd5" stroke="#6b7a70" stroke-width="2.5"><title>Snowy Mint · hue 131° · lightness 90%</title></circle>
+<circle cx="48.9" cy="240.3" r="11" fill="#ccd6ff" stroke="#6b6f85" stroke-width="2.5"><title>Periwinkle · hue 228° · lightness 90%</title></circle>
+<circle cx="229.3" cy="85.9" r="11" fill="#ffd900" stroke="#fff" stroke-width="2.5"><title>Yellow · hue 51° · lightness 50%</title></circle>
+<circle cx="180.8" cy="37.3" r="11" fill="#ff845a" stroke="#fff" stroke-width="2.5"><title>Coral · hue 15° · lightness 68%</title></circle>
+<circle cx="183.1" cy="241.4" r="11" fill="#00e297" stroke="#fff" stroke-width="2.5"><title>Bright Green · hue 160° · lightness 44%</title></circle>
+<circle cx="80.1" cy="224.2" r="11" fill="#0047ff" stroke="#fff" stroke-width="2.5"><title>Bright Blue · hue 223° · lightness 50%</title></circle>
+<circle cx="169.6" cy="221.5" r="11" fill="#005640" stroke="#fff" stroke-width="2.5"><title>Rain Forest Green · hue 165° · lightness 17%</title></circle>
+<circle cx="80.0" cy="200.2" r="11" fill="#000f9f" stroke="#fff" stroke-width="2.5"><title>Ocean Dark Blue · hue 234° · lightness 31%</title></circle>
+</svg></div>
+          <p class="cu-wnote">Angle is hue. Distance from the centre is lightness. Solid line: blue and green (analogous). Dashed line: blue and yellow (complementary). Neutrals have no hue, so they sit at the centre.</p>
+        </div>
+        <div class="cu-points">
+          <div><b>1 · Fully saturated, everywhere</b><p>Every brand color has 100% saturation. Variety comes from <i>lightness</i>, not from muting. That is the "electric" look. The neutrals have 0% saturation, so there is nothing in between, no pastel, no beige.</p></div>
+          <div><b>2 · Blue and green are analogous</b><p>Bright Blue sits at 223° and Bright Green at 160°. That is only 63° apart, so they blend like neighbours. Together they read as water, sky and growth: clean energy.</p></div>
+          <div><b>3 · Yellow is the complement</b><p>The opposite of blue (223° + 180°) is 43°. Yellow lands at 51°, within 8° of a perfect complement. This is why Yellow is the strongest possible highlight against blue, and why it works for chart accents. Coral (15°) is a warm split-complement.</p></div>
+          <div><b>4 · Tints and shades share a hue</b><p>Ocean Dark Blue (234°) is the deep shade of the blue. Rain Forest Green (165°) is the deep shade of the green. Periwinkle (228°) and Snowy Mint (131°) are their light tints. Same hue family, different lightness.</p></div>
+        </div>
+      </div>
+
+      <h3 class="tier">Hue gets attention. Lightness makes it readable.</h3>
+      <p class="tier-note">Blue and green are neighbours on the wheel, so they vibrate when placed together. What keeps them legible is the gap in <b>relative luminance</b> (how light the eye perceives a color to be). Always pair colors with a wide luminance gap.</p>
+      <div class="box cu-lum">
+<div class="cu-l"><i style="background:#ffffff"></i><span>White</span><div class="cu-lt"><u style="width:100.0%;background:#ffffff"></u></div><em class="mono">1.000</em></div>
+<div class="cu-l"><i style="background:#ccffd5"></i><span>Snowy Mint</span><div class="cu-lt"><u style="width:89.2%;background:#ccffd5"></u></div><em class="mono">0.892</em></div>
+<div class="cu-l"><i style="background:#f2f2f2"></i><span>Grey 1</span><div class="cu-lt"><u style="width:88.8%;background:#f2f2f2"></u></div><em class="mono">0.888</em></div>
+<div class="cu-l"><i style="background:#ffd900"></i><span>Yellow</span><div class="cu-lt"><u style="width:70.9%;background:#ffd900"></u></div><em class="mono">0.709</em></div>
+<div class="cu-l"><i style="background:#ccd6ff"></i><span>Periwinkle</span><div class="cu-lt"><u style="width:68.2%;background:#ccd6ff"></u></div><em class="mono">0.682</em></div>
+<div class="cu-l"><i style="background:#00e297"></i><span>Bright Green</span><div class="cu-lt"><u style="width:56.6%;background:#00e297"></u></div><em class="mono">0.566</em></div>
+<div class="cu-l"><i style="background:#ff845a"></i><span>Coral</span><div class="cu-lt"><u style="width:38.5%;background:#ff845a"></u></div><em class="mono">0.385</em></div>
+<div class="cu-l"><i style="background:#0047ff"></i><span>Bright Blue</span><div class="cu-lt"><u style="width:11.7%;background:#0047ff"></u></div><em class="mono">0.117</em></div>
+<div class="cu-l"><i style="background:#005640"></i><span>Rain Forest Green</span><div class="cu-lt"><u style="width:7.0%;background:#005640"></u></div><em class="mono">0.070</em></div>
+<div class="cu-l"><i style="background:#000f9f"></i><span>Ocean Dark Blue</span><div class="cu-lt"><u style="width:2.8%;background:#000f9f"></u></div><em class="mono">0.028</em></div>
+<div class="cu-l"><i style="background:#000000"></i><span>Black</span><div class="cu-lt"><u style="width:0.8%;background:#000000"></u></div><em class="mono">0.000</em></div>
+      </div>
+      <p class="ty-note">Contrast ratio = (lighter + 0.05) ÷ (darker + 0.05). Blue is 0.117 and Green is 0.566, so Blue on Green is (0.566 + 0.05) ÷ (0.117 + 0.05) = <b>3.7 : 1</b>. Black on Green is 12.3 : 1.</p>
+
+      <h2 id="contrast">Safe color pairs</h2>
+      <p>Contrast ratios are calculated with the WCAG formula. <b>AAA</b> is 7 : 1 or better, <b>AA</b> is 4.5 : 1, and <b>AA Large</b> is 3 : 1, which only counts for text at 24px or 18.7px bold and up, or for button and icon outlines.</p>
+      <div class="cu-pairs">
+<div class="cu-p" style="background:#ffffff;color:#111111;"><span class="cu-pa">Aa</span><b>Ink on White</b><small class="mono">18.9:1</small><i class="cu-g aaa">AAA</i></div>
+<div class="cu-p" style="background:#ffffff;color:#000000;"><span class="cu-pa">Aa</span><b>Black on White</b><small class="mono">21.0:1</small><i class="cu-g aaa">AAA</i></div>
+<div class="cu-p" style="background:#ffffff;color:#0047ff;"><span class="cu-pa">Aa</span><b>Blue on White</b><small class="mono">6.3:1</small><i class="cu-g aa">AA</i></div>
+<div class="cu-p" style="background:#0047ff;color:#ffffff;"><span class="cu-pa">Aa</span><b>White on Blue</b><small class="mono">6.3:1</small><i class="cu-g aa">AA</i></div>
+<div class="cu-p" style="background:#000000;color:#00e297;"><span class="cu-pa">Aa</span><b>Green on Black</b><small class="mono">12.3:1</small><i class="cu-g aaa">AAA</i></div>
+<div class="cu-p" style="background:#000f9f;color:#00e297;"><span class="cu-pa">Aa</span><b>Green on Ocean</b><small class="mono">7.9:1</small><i class="cu-g aaa">AAA</i></div>
+<div class="cu-p" style="background:#000f9f;color:#ffffff;"><span class="cu-pa">Aa</span><b>White on Ocean</b><small class="mono">13.4:1</small><i class="cu-g aaa">AAA</i></div>
+<div class="cu-p" style="background:#00e297;color:#0047ff;"><span class="cu-pa">Aa</span><b>Blue on Green</b><small class="mono">3.7:1</small><i class="cu-g lg">AA Large</i></div>
+<div class="cu-p" style="background:#ccffd5;color:#0047ff;"><span class="cu-pa">Aa</span><b>Blue on Mint</b><small class="mono">5.6:1</small><i class="cu-g aa">AA</i></div>
+<div class="cu-p" style="background:#ccd6ff;color:#0047ff;"><span class="cu-pa">Aa</span><b>Blue on Periwinkle</b><small class="mono">4.4:1</small><i class="cu-g lg">AA Large</i></div>
+<div class="cu-p" style="background:#ffd900;color:#000000;"><span class="cu-pa">Aa</span><b>Black on Yellow</b><small class="mono">15.2:1</small><i class="cu-g aaa">AAA</i></div>
+<div class="cu-p" style="background:#ff845a;color:#000000;"><span class="cu-pa">Aa</span><b>Black on Coral</b><small class="mono">8.7:1</small><i class="cu-g aaa">AAA</i></div>
+<div class="cu-p" style="background:#005640;color:#ffffff;"><span class="cu-pa">Aa</span><b>White on Rain Forest</b><small class="mono">8.7:1</small><i class="cu-g aaa">AAA</i></div>
+<div class="cu-p" style="background:#ffffff;color:#88889c;"><span class="cu-pa">Aa</span><b>Grey on White</b><small class="mono">3.5:1</small><i class="cu-g lg">AA Large</i></div>
+      </div>
+      <p class="tier-note" style="margin-top:14px"><b>Two things to watch:</b> the site's primary button is Bright Blue text on Bright Green (3.7 : 1). That passes for large text and UI, so keep button labels at 18px and up. And Bright Blue on Periwinkle is 4.4 : 1, just under AA for small text.</p>
+      <h3 class="tier">Never use these</h3>
+      <div class="cu-pairs avoid">
+<div class="cu-p" style="background:#ffffff;color:#00e297;"><span class="cu-pa">Aa</span><b>Green on White</b><small class="mono">1.7:1</small><i class="cu-g fail">Fail</i></div>
+<div class="cu-p" style="background:#00e297;color:#ffffff;"><span class="cu-pa">Aa</span><b>White on Green</b><small class="mono">1.7:1</small><i class="cu-g fail">Fail</i></div>
+<div class="cu-p" style="background:#ff845a;color:#ffffff;"><span class="cu-pa">Aa</span><b>White on Coral</b><small class="mono">2.4:1</small><i class="cu-g fail">Fail</i></div>
+<div class="cu-p" style="background:#ffd900;color:#ffffff;"><span class="cu-pa">Aa</span><b>White on Yellow</b><small class="mono">1.4:1</small><i class="cu-g fail">Fail</i></div>
+<div class="cu-p" style="background:#000f9f;color:#0047ff;"><span class="cu-pa">Aa</span><b>Blue on Ocean</b><small class="mono">2.1:1</small><i class="cu-g fail">Fail</i></div>
+      </div>
+
+      <h2 id="recipes">Color recipes</h2>
+      <p>How the colors combine into the pieces you see on uplight.com. Copy the recipe, not just the hex.</p>
+      <div class="cu-rec">
+        <div class="cu-rc2"><div class="cu-demo" style="background:#fff"><button class="tb tb-green">Explore the Solution</button></div><b>Primary button</b><span>Bg <code>#00e297</code> · text <code>#0047ff</code> · pill · 18px Medium</span></div>
+        <div class="cu-rc2"><div class="cu-demo" style="background:#fff"><button class="tb tb-blue">Request a Demo</button></div><b>Secondary button</b><span>Bg <code>#0047ff</code> · text <code>#fff</code> · pill · 18px Medium</span></div>
+        <div class="cu-rc2"><div class="cu-demo" style="background:#fff"><button class="tb tb-out">Read the Blog</button></div><b>Outline button</b><span>2px <code>#0047ff</code> border · text <code>#0047ff</code> · 16px Bold</span></div>
+        <div class="cu-rc2"><div class="cu-demo" style="background:#fff;font-family:MarkOT,sans-serif;font-size:18px;display:block;text-align:center;padding-top:44px"><span>Read about our <a class="ty-link" href="#/colors" onclick="return false">Marketplace solution</a></span></div><b>Link</b><span>Text <code>#0047ff</code> Medium · hover <code>#00e297</code></span></div>
+        <div class="cu-rc2"><div class="cu-demo" style="background:#000f9f;flex-direction:column;align-items:flex-start;gap:6px;font-family:MarkOT,sans-serif"><span style="font-size:26px;line-height:1.1;font-weight:700;letter-spacing:-.02em;color:#00e297">The Uplight Difference</span><span style="font-size:15px;color:#fff">Dark band with white body copy.</span></div><b>Dark section</b><span>Bg <code>#000f9f</code> or <code>#000</code> · headline <code>#00e297</code> · body <code>#fff</code></span></div>
+        <div class="cu-rc2"><div class="cu-demo" style="background:linear-gradient(to top,#ccd6ff,rgba(204,214,255,0)),#fff;flex-direction:column;align-items:flex-start;gap:8px;font-family:MarkOT,sans-serif"><span style="font-size:22px;line-height:1.1;font-weight:700;letter-spacing:-.02em;color:#000">Reliable Performance</span><button class="tb tb-blue" style="font-size:14px;padding:8px 18px 10px">Request a Demo</button></div><b>Hero card</b><span>Periwinkle wash over white · headline <code>#000</code> · blue button</span></div>
+        <div class="cu-rc2"><div class="cu-demo" style="background:#fff;flex-direction:column;align-items:flex-start;gap:2px;font-family:MarkOT,sans-serif"><span style="font-size:34px;line-height:1;font-weight:700;letter-spacing:-.02em;color:#0047ff;-webkit-text-stroke:.6px #0047ff">268 Million</span><span style="font-size:14px;color:#111">Annual customer touchpoints</span></div><b>Stat</b><span>Number <code>#0047ff</code> Heavy · caption <code>#111</code> Regular</span></div>
+        <div class="cu-rc2"><div class="cu-demo" style="background:#fff"><button class="tb tb-nav" style="background:#00e297;box-shadow:none">Contact Us</button></div><b>Nav pill</b><span>Bg <code>#00e297</code> · text <code>#0047ff</code> · 12px Bold caps</span></div>
+      </div>
+
+      <h2 id="color-rules">Rules of thumb</h2>
+      <div class="ty-dd">
+        <div class="do"><h4>Do</h4><ul>
+          <li>Start with a white canvas and black or #111 text, then add blue for anything clickable.</li>
+          <li>Use Bright Green sparingly: one primary button or one headline per screen.</li>
+          <li>Put green headlines only on black or Ocean Dark Blue.</li>
+          <li>Pair colors by lightness gap first, hue second.</li>
+          <li>Use Periwinkle and Mint as fades or panels behind content, never behind small text.</li>
+        </ul></div>
+        <div class="dont"><h4>Don't</h4><ul>
+          <li>Don't put Bright Green or Yellow text on white (1.7 : 1 and 1.4 : 1).</li>
+          <li>Don't use more than two bright colors in the same view.</li>
+          <li>Don't make Coral, Yellow or Rain Forest Green a button color.</li>
+          <li>Don't tint the palette with opacity to make "new" colors. Use the listed tints.</li>
+          <li>Don't introduce off-palette blues such as #4c9dc4 or #0073aa.</li>
+        </ul></div>
+      </div>
+
+      <h2 id="color-code">Use it in code</h2>
+      <p>The same names the Uplight site uses, so your CSS and its Tailwind tokens line up.</p>
+      <div class="code">
+        <div class="codehead"><span>colors.css</span><button class="copy" type="button">Copy</button></div>
+        <div class="pane on"><pre>:root{
+  /* Primary */
+  --ul-blue:#0047ff;   /* text-blue, bg-blue */
+  --ul-green:#00e297;  /* text-green, bg-green */
+  /* Secondary */
+  --ul-blue-dark:#000f9f;  /* bg-blue-dark */
+  --ul-coral:#ff845a;      /* text-orange, bg-orange */
+  --ul-yellow:#ffd900;
+  --ul-forest:#005640;
+  /* Tertiary */
+  --ul-periwinkle:#ccd6ff;
+  --ul-mint:#ccffd5;
+  /* Neutral */
+  --ul-black:#000;
+  --ul-ink:#111;         /* body text */
+  --ul-grey-1:#f2f2f2;
+  --ul-grey-text:#88889c; /* 14px+ only */
+  --ul-white:#fff;
+}
+a{color:var(--ul-blue);font-weight:500}
+a:hover{color:var(--ul-green)}
+.btn-primary{background:var(--ul-green);color:var(--ul-blue)}
+.btn-secondary{background:var(--ul-blue);color:#fff}
+.wash{background:linear-gradient(to top,var(--ul-periwinkle),transparent)}</pre></div>
+      </div>
     </section>
 
     <section class="page" data-id="type" data-group="Brand" data-title="Typography" data-desc="The MarkOT type system, audited from uplight.com: weights, hierarchy, sizes, colour and rules.">
@@ -265,10 +451,10 @@
         <div class="pair" style="background:#fff;color:#0047ff;border:1px solid var(--border)"><b>Bright Blue on white</b><span>Links, labels, stats</span><i>AA</i></div>
         <div class="pair" style="background:#0047ff;color:#fff"><b>White on Bright Blue</b><span>Buttons and callouts</span><i>AA</i></div>
         <div class="pair" style="background:#000;color:#00e297"><b>Bright Green on black</b><span>Headlines on dark only</span><i>AAA</i></div>
-        <div class="pair" style="background:#00e297;color:#0047ff"><b>Blue on Bright Green</b><span>Primary button</span><i>AA</i></div>
+        <div class="pair" style="background:#00e297;color:#0047ff"><b>Blue on Bright Green</b><span>Primary button</span><i class="warn">AA Large</i></div>
         <div class="pair" style="background:#fff;color:#88889c;border:1px solid var(--border)"><b>Grey on white</b><span>Secondary menu text, 14px+ only</span><i class="warn">Large only</i></div>
       </div>
-      <p class="ty-note"><b>Never</b> put Bright Green text on white. It is only about 1.5:1 contrast. Green is a dark-background colour for type.</p>
+      <p class="ty-note"><b>Never</b> put Bright Green text on white. It is only 1.7:1 contrast. Green is a dark-background colour for type.</p>
 
       <h2 id="rules">Rules of thumb</h2>
       <div class="ty-dd">
