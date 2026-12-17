@@ -117,22 +117,219 @@
       <div class="grid2"><div style="height:88px;border-radius:12px;background:linear-gradient(90deg,#0047ff,#00e297)"></div><div style="height:88px;border-radius:12px;background:linear-gradient(90deg,#000f9f,#0047ff)"></div><div style="height:88px;border-radius:12px;background:linear-gradient(90deg,#ccd6ff,#ccffd5)"></div><div style="height:88px;border-radius:12px;background:linear-gradient(90deg,#005640,#00e297)"></div></div>
     </section>
 
-    <section class="page" data-id="type" data-group="Brand" data-title="Typography" data-desc="MarkOT weights and the type scale used across Uplight materials.">
-      <h2 id="family">MarkOT</h2>
-      <div class="box" style="background:var(--surface);padding:28px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap"><span style="font-size:96px;line-height:1;font-weight:700;letter-spacing:-.04em">Aa</span><span style="max-width:300px;font-size:14px;line-height:1.6;color:var(--muted)">Licensed to Uplight. Use for internal work and brand output only.</span></div>
-      <h2 id="weights">Weights</h2>
-      <div class="box">
-        <div class="row"><span style="font-size:26px;font-weight:400">Clean energy, simply managed</span><small class="mono">Book · 400</small></div>
-        <div class="row"><span style="font-size:26px;font-weight:500">Clean energy, simply managed</span><small class="mono">Medium · 500</small></div>
-        <div class="row"><span style="font-size:26px;font-weight:700">Clean energy, simply managed</span><small class="mono">Bold · 700</small></div>
+    <section class="page" data-id="type" data-group="Brand" data-title="Typography" data-desc="The MarkOT type system, audited from uplight.com: weights, hierarchy, sizes, colour and rules.">
+      <div class="ty-hero">
+        <div class="ty-hero-top"><span class="ty-eyebrow">Brand typeface</span><span class="ty-eyebrow">Audited from uplight.com · Dec 2026</span></div>
+        <div class="ty-hero-aa" aria-hidden="true">Aa</div>
+        <div class="ty-hero-bot">
+          <div><div class="ty-hero-name">MarkOT</div><p>One family, ten weights. Bold headlines, regular body, medium for anything you can click.</p></div>
+          <div class="ty-glyphs" aria-hidden="true">ABCDEFGHIJKLM<br>NOPQRSTUVWXYZ<br>abcdefghijklm<br>nopqrstuvwxyz<br>0123456789 &amp;%+→</div>
+        </div>
       </div>
-      <h2 id="scale">Scale</h2>
-      <p>The scale used by this Labs site.</p>
-      <div class="box">
-        <div class="row"><span style="font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1.1">Heading</span><small class="mono">40 / Bold</small></div>
-        <div class="row"><span style="font-size:24px;font-weight:500;letter-spacing:-.02em">Section title</span><small class="mono">24 / Medium</small></div>
-        <div class="row"><span style="font-size:16px">Body copy reads at sixteen pixels.</span><small class="mono">16 / Book</small></div>
-        <div class="row"><span style="font-size:13px;color:var(--muted)">Caption and metadata</span><small class="mono">13 / Book</small></div>
+
+      <h2 id="in-a-minute">The system in one minute</h2>
+      <p>Everything on uplight.com follows five habits. Learn these and you can set type correctly without looking anything up.</p>
+      <div class="ty-rules">
+        <div><b>1</b><h4>Bold for headlines</h4><p>Every heading is Bold (700). We create hierarchy with <em>size</em>, not by switching weights.</p></div>
+        <div><b>2</b><h4>Regular for reading</h4><p>Paragraphs are Regular (400). Never set long copy in Bold or Medium.</p></div>
+        <div><b>3</b><h4>Medium for actions</h4><p>Buttons, nav links and links inside text are Medium (500), so they look clickable.</p></div>
+        <div><b>4</b><h4>Tighten big type</h4><p>Headlines get letter-spacing of <code>-0.02em</code>. Body text stays at normal spacing.</p></div>
+        <div><b>5</b><h4>Colour carries meaning</h4><p>Black for text, Bright Blue for links and numbers, Bright Green for headlines on dark only.</p></div>
+      </div>
+
+      <h2 id="weights">Weights</h2>
+      <p>MarkOT ships in ten weights, each with an italic. The website only uses four of them in practice. Names and numbers are the CSS <code>font-weight</code> values from uplight.com.</p>
+      <div class="box ty-weights">
+        <div class="ty-w ty-use"><span class="ty-ws" style="font-weight:700">Clean energy</span><span class="ty-wm"><b>Bold · 700</b>Headlines, sub-heads, bold inline emphasis, outline buttons, footer links.</span><i class="ty-tag on">Primary</i></div>
+        <div class="ty-w ty-use"><span class="ty-ws" style="font-weight:500">Clean energy</span><span class="ty-wm"><b>Medium · 500</b>Buttons, nav links, text links, small labels.</span><i class="ty-tag on">Primary</i></div>
+        <div class="ty-w ty-use"><span class="ty-ws" style="font-weight:400">Clean energy</span><span class="ty-wm"><b>Regular / Book · 400</b>All paragraph copy, captions and lists.</span><i class="ty-tag on">Primary</i></div>
+        <div class="ty-w"><span class="ty-ws" style="font-weight:700">268 Million</span><span class="ty-wm"><b>Heavy · 800</b>Big stat numbers only (30px, Bright Blue). Labs previews render this as Bold.</span><i class="ty-tag">Special</i></div>
+        <div class="ty-w ty-off"><span class="ty-ws" style="font-weight:400;opacity:.5">Black 900</span><span class="ty-wm"><b>Black · 900</b>In the family, not used on uplight.com. Reserve for large display moments in campaigns.</span><i class="ty-tag">Rare</i></div>
+        <div class="ty-w ty-off"><span class="ty-ws" style="font-weight:400;opacity:.5">Hairline → Light</span><span class="ty-wm"><b>250 · 275 · 300 · 350</b>Hairline, Thin, Extra Light, Light. Installed on the site but not used for live text. Avoid below 40px.</span><i class="ty-tag">Avoid</i></div>
+      </div>
+      <p class="ty-note">Labs loads Book, Medium and Bold. If you need the full family for a campaign, ask Brand for the licensed files rather than faking a weight with <code>font-weight</code> on a font that lacks it.</p>
+
+      <h2 id="hierarchy">Type hierarchy</h2>
+      <p>This is the real scale from uplight.com. Headings are shown at their desktop size, from the <code>.h1</code> to <code>.h4</code> classes in the site's stylesheet. Sample text is copied from live pages.</p>
+
+      <div class="ty-scale">
+        <div class="ty-lvl">
+          <div class="ty-meta"><b>H1</b><span class="mono">60 / 61 · Bold · -0.02em</span><em>One per page. Hero headline.</em></div>
+          <div class="ty-smp ty-h1">Activate Customers and Their Connected Devices</div>
+        </div>
+        <div class="ty-lvl">
+          <div class="ty-meta"><b>H2</b><span class="mono">45 / 50 · Bold · -0.02em</span><em>Section headline. Black on light, Bright Green on dark.</em></div>
+          <div class="ty-smp ty-h2">The Uplight Difference</div>
+        </div>
+        <div class="ty-lvl">
+          <div class="ty-meta"><b>H3</b><span class="mono">42 / 46 · Bold · -0.02em</span><em>Sub-section. Appears at 36 / 40 inside solution pages.</em></div>
+          <div class="ty-smp ty-h3">Help Customers Manage Their Energy Use</div>
+        </div>
+        <div class="ty-lvl">
+          <div class="ty-meta"><b>H4</b><span class="mono">21 / 26 · Bold · -0.02em</span><em>Card titles, feature names, article titles.</em></div>
+          <div class="ty-smp ty-h4">Evergy Wins the Smart Energy Innovation Award for Grid Resiliency</div>
+        </div>
+        <div class="ty-lvl">
+          <div class="ty-meta"><b>Lead</b><span class="mono">20 / 24 · Regular</span><em>Intro paragraph under a headline. <code>.p-xl</code></em></div>
+          <div class="ty-smp ty-p20">Reach eligible customers, motivate program enrollments, and dispatch events that maximize participation.</div>
+        </div>
+        <div class="ty-lvl">
+          <div class="ty-meta"><b>Body L</b><span class="mono">18 / 24 · Regular</span><em>Hero and section support copy. <code>.p-lg</code></em></div>
+          <div class="ty-smp ty-p18">Learn how Uplight can support your demand response program needs.</div>
+        </div>
+        <div class="ty-lvl">
+          <div class="ty-meta"><b>Body</b><span class="mono">16 / 24 · Regular</span><em>Default paragraph. <code>.p</code></em></div>
+          <div class="ty-smp ty-p16">Behavioral and automated demand response support for both residential and C&amp;I programs.</div>
+        </div>
+        <div class="ty-lvl">
+          <div class="ty-meta"><b>Body S</b><span class="mono">14 / 20 · Regular or Medium</span><em>Menus, captions, secondary text. <code>.p-sm</code></em></div>
+          <div class="ty-smp ty-p14"><span style="font-weight:500;color:#0047ff">Demand Management</span><br><span style="color:#88889c">Unlock Energy Flexibility at Scale</span></div>
+        </div>
+        <div class="ty-lvl">
+          <div class="ty-meta"><b>Legal</b><span class="mono">12 / 18 · Bold</span><em>Footer and copyright. Links in Bright Blue.</em></div>
+          <div class="ty-smp ty-p12">Copyright © 2026 Uplight, Inc. All rights reserved.</div>
+        </div>
+      </div>
+
+      <h3 id="responsive">How sizes change by screen</h3>
+      <p>Headlines shrink on smaller screens. The site switches at two widths: <b>800px</b> (tablet) and <b>1140px</b> (desktop). Line-height stays close to 1.1 so headlines never look loose.</p>
+      <div class="box ty-tbl">
+        <table>
+          <thead><tr><th>Style</th><th>Mobile</th><th>≥ 800px</th><th>≥ 1140px</th></tr></thead>
+          <tbody>
+            <tr><td><b>H1</b></td><td>30 / 33</td><td>45 / 48</td><td>60 / 61</td></tr>
+            <tr><td><b>H2</b></td><td>30 / 33</td><td>42 / 46</td><td>45 / 50</td></tr>
+            <tr><td><b>H3</b></td><td>30 / 33</td><td>36 / 40</td><td>42 / 46</td></tr>
+            <tr><td><b>H4</b></td><td colspan="3">21 / 26 at every size</td></tr>
+            <tr><td><b>Body</b></td><td>16 / 24</td><td>16 / 24</td><td>16 / 24 (Body M goes to 18)</td></tr>
+            <tr><td><b>List text</b></td><td>14 / 20</td><td>16 / 24</td><td>18 / 24</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ty-note">Note the pattern: sizes are <i>size / line-height</i> in pixels. In Figma the matching styles are named <code>H3 – Mark Bold 30</code>, <code>H4 – Mark Bold 21</code>, <code>P – Mark OT Book 18</code> and <code>PS – Mark Book 16</code>.</p>
+
+      <h2 id="ui-text">Labels, buttons and numbers</h2>
+      <p>Small and functional type follows its own rules. Uppercase is reserved for navigation and tiny labels and always gets wide tracking so it stays readable.</p>
+      <div class="ty-ui">
+        <div class="ty-card">
+          <span class="ty-cap">Eyebrow label</span>
+          <div class="ty-eyebrow-sm">Solutions</div>
+          <small class="mono">12 · Bold · uppercase · +0.1em · Blue</small>
+        </div>
+        <div class="ty-card">
+          <span class="ty-cap">Nav item</span>
+          <div class="ty-nav-sm">Platform</div>
+          <small class="mono">15 · Bold · uppercase · +0.1em</small>
+        </div>
+        <div class="ty-card">
+          <span class="ty-cap">Stat number</span>
+          <div class="ty-stat">268 Million</div>
+          <div class="ty-stat-c">Annual customer touchpoints</div>
+          <small class="mono">30 / 30 · Heavy 800 · -0.02em · Blue</small>
+        </div>
+        <div class="ty-card">
+          <span class="ty-cap">Link in text</span>
+          <div class="ty-p16">Explore our <a class="ty-link" href="#/type" onclick="return false">Marketplace solution</a> for details.</div>
+          <small class="mono">Inherit size · Medium · Blue → Green on hover</small>
+        </div>
+      </div>
+
+      <h3 id="buttons">Buttons</h3>
+      <p>All buttons are fully round (<code>border-radius: 9999px</code>) and use Medium weight. Padding is slightly larger at the bottom (e.g. 12 / 25 / 15) so the text looks optically centred.</p>
+      <div class="box ty-btns">
+        <div><button class="tb tb-green">Explore the Solution</button><small class="mono">Green · 18 · Medium · blue text</small></div>
+        <div><button class="tb tb-blue">Request a Demo</button><small class="mono">Blue · 18 · Medium · white text</small></div>
+        <div><button class="tb tb-black">Contact Us</button><small class="mono">Black · 14–16 · Medium / Bold</small></div>
+        <div><button class="tb tb-out">Read the Blog</button><small class="mono">Outline · 16 · Bold</small></div>
+        <div><button class="tb tb-nav">Contact Us</button><small class="mono">Nav · 12 · Bold · uppercase</small></div>
+      </div>
+
+      <h2 id="in-context">In context</h2>
+      <p>Here is the hierarchy working together, rebuilt from the Demand Response page on uplight.com. Notice there are only four decisions: a label, a headline, a paragraph, a button.</p>
+      <div class="ty-ctx">
+        <div class="ty-ctx-l">
+          <div class="ty-eyebrow-sm">Solutions</div>
+          <div class="ty-ctx-h">Cost-Effective Demand Response Programs with Reliable Performance</div>
+          <div class="ty-p18">Reach eligible customers, motivate program enrollments, and dispatch events that maximize participation.</div>
+          <button class="tb tb-blue">Request a Demo</button>
+        </div>
+        <div class="ty-ctx-d">
+          <div class="ty-ctx-dh">Demand Response, Delivered</div>
+          <div class="ty-p18" style="color:#fff">Learn how Uplight can support your demand response program needs.</div>
+          <button class="tb tb-green">Request a Demo</button>
+          <div class="ty-ctx-stats"><div><b>80+</b><span>Utility partners</span></div><div><b>8.5 GW</b><span>Flexible capacity</span></div></div>
+        </div>
+      </div>
+
+      <h2 id="colour">Colour and type</h2>
+      <p>Always use palette colours for text, and check contrast before pairing. These are the combinations seen on uplight.com.</p>
+      <div class="ty-pairs">
+        <div class="pair" style="background:#fff;color:#111;border:1px solid var(--border)"><b>Black on white</b><span>Body copy and headlines. #111 / #000</span><i>AAA</i></div>
+        <div class="pair" style="background:#fff;color:#0047ff;border:1px solid var(--border)"><b>Bright Blue on white</b><span>Links, labels, stats</span><i>AA</i></div>
+        <div class="pair" style="background:#0047ff;color:#fff"><b>White on Bright Blue</b><span>Buttons and callouts</span><i>AA</i></div>
+        <div class="pair" style="background:#000;color:#00e297"><b>Bright Green on black</b><span>Headlines on dark only</span><i>AAA</i></div>
+        <div class="pair" style="background:#00e297;color:#0047ff"><b>Blue on Bright Green</b><span>Primary button</span><i>AA</i></div>
+        <div class="pair" style="background:#fff;color:#88889c;border:1px solid var(--border)"><b>Grey on white</b><span>Secondary menu text, 14px+ only</span><i class="warn">Large only</i></div>
+      </div>
+      <p class="ty-note"><b>Never</b> put Bright Green text on white. It is only about 1.5:1 contrast. Green is a dark-background colour for type.</p>
+
+      <h2 id="rules">Rules of thumb</h2>
+      <div class="ty-dd">
+        <div class="do"><h4>Do</h4><ul>
+          <li>Write headlines in Title Case, as the website does ("Help Customers Manage Their Energy Use").</li>
+          <li>Keep body lines to about 60–75 characters.</li>
+          <li>Use one H1 per page, then step down in order.</li>
+          <li>Use size and colour for emphasis before reaching for bold.</li>
+          <li>Left-align paragraphs. Centre only short headlines.</li>
+        </ul></div>
+        <div class="dont"><h4>Don't</h4><ul>
+          <li>Don't add a second typeface or a system font for "variety".</li>
+          <li>Don't set paragraphs in Bold, Medium or Light.</li>
+          <li>Don't stretch, outline or add shadows to letters.</li>
+          <li>Don't use all caps for sentences, only for tiny labels and nav.</li>
+          <li>Don't use Bright Green text on white or Grey for anything essential.</li>
+        </ul></div>
+      </div>
+
+      <h2 id="code">Use it in code</h2>
+      <p>Copy this into any project. It mirrors the site's utility classes so what you build matches uplight.com. Fall back to a system sans if MarkOT fails to load, never to a serif.</p>
+      <div class="code">
+        <div class="codehead"><span>type.css</span><button class="copy" type="button">Copy</button></div>
+        <div class="pane on"><pre>:root{
+  --font: "Mark OT", "MarkOT", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --black:#111; --blue:#0047ff; --green:#00e297; --grey:#88889c;
+}
+body{font-family:var(--font);font-weight:400;font-size:16px;line-height:24px;color:var(--black)}
+
+/* Headings: Bold, tight tracking, ~1.1 line-height */
+.h1,.h2,.h3,.h4{font-weight:700;letter-spacing:-.02em}
+.h1{font-size:30px;line-height:33px}
+.h2{font-size:30px;line-height:33px}
+.h3{font-size:30px;line-height:33px}
+.h4{font-size:21px;line-height:26px}
+@media(min-width:800px){
+  .h1{font-size:45px;line-height:48px}
+  .h2{font-size:42px;line-height:46px}
+  .h3{font-size:36px;line-height:40px}
+}
+@media(min-width:1140px){
+  .h1{font-size:60px;line-height:61px}
+  .h2{font-size:45px;line-height:50px}
+  .h3{font-size:42px;line-height:46px}
+}
+
+/* Body */
+.p-xl{font-size:20px;line-height:24px}
+.p-lg{font-size:18px;line-height:24px}
+.p{font-size:16px;line-height:24px}
+.p-sm{font-size:14px;line-height:20px}
+.legal{font-size:12px;line-height:18px;font-weight:700}
+
+/* UI */
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.stat{font-size:30px;line-height:30px;font-weight:800;letter-spacing:-.02em;color:var(--blue)}
+a{color:var(--blue);font-weight:500}a:hover{color:var(--green)}
+.button{font-family:var(--font);font-weight:500;font-size:18px;line-height:22px;border-radius:9999px;padding:12px 25px 15px}</pre></div>
       </div>
     </section>
 
