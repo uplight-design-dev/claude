@@ -447,3 +447,12 @@ p code,.step code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-s
 @media(max-width:639px){.cu-dot em,.cu-ann{display:none}.cu-mleg{display:flex}.cu-why{grid-template-columns:1fr}.cu-plot{height:200px}}
 .cu-dot.b em{left:50%;top:32px;transform:translateX(-50%)}
 .cu-demo .tb{font-size:16px;padding:11px 20px 14px}
+
+/* map v2: true HSL map, full colour, no overlay */
+.cu-plot{background:linear-gradient(to bottom,#fff 0%,rgba(255,255,255,0) 50%,rgba(0,0,0,0) 50%,#000 100%),linear-gradient(to right,hsl(0 100% 50%),hsl(60 100% 50%),hsl(120 100% 50%),hsl(180 100% 50%),hsl(240 100% 50%),hsl(300 100% 50%),hsl(360 100% 50%))}
+.cu-plot:before{display:none}
+.cu-ln{stroke:#fff;stroke-width:2.5;opacity:1}.cu-ln.o{stroke:rgba(0,0,0,.45);stroke-width:5}
+.cu-ann{background:#fff;color:#111;border-color:rgba(0,0,0,.15);font-weight:600}
+.cu-dot em{background:#fff;color:#111;padding:2px 8px;border-radius:999px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.cu-dot.r em{left:32px}.cu-dot.l em{right:32px}.cu-dot.b em{top:34px}
+.cu-ay{background:#fff;color:#111;padding:1px 7px;border-radius:999px;left:10px}
